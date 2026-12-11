@@ -32,12 +32,21 @@ defaults:
     values:
       layout: meeting
 
+# الحماية بكلمة مرور
+# البناء المباشر من الفرع (من دون GitHub Actions) يعرض صفحة فارغة ولا ينشر أي ملف بيانات.
+# البناء الفعلي يتم في GitHub Actions مع الملف _config.build.yml ثم تُشفَّر الصفحات.
+protected_build: false
+
 exclude:
   - README.md
   - Gemfile
   - Gemfile.lock
+  - package.json
   - scripts
-  - data/raw
+  - data
+  - assets/files
+  - assets/data
   - vendor
   - node_modules
   - "_meetings/_template.md"
+  - _config.build.yml

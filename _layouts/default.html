@@ -1,3 +1,22 @@
+{%- unless site.protected_build -%}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>منصة خاصة</title>
+  <style>body{font-family:system-ui,sans-serif;background:#f5f2ec;color:#1d1b18;display:grid;place-items:center;min-height:100vh;margin:0;padding:1.5rem;text-align:center;line-height:1.9}main{max-width:34rem}h1{font-size:1.4rem}code{direction:ltr;unicode-bidi:isolate;background:#e9e4d9;padding:.1rem .4rem;border-radius:4px}@media(prefers-color-scheme:dark){body{background:#131210;color:#eeeae2}code{background:#2a2722}}</style>
+</head>
+<body>
+  <main>
+    <h1>منصة خاصة</h1>
+    <p>هذه المنصة محمية بكلمة مرور، ولا تُنشر إلا عبر GitHub Actions.</p>
+    <p>لصاحب المستودع: من <code>Settings</code> ثم <code>Pages</code> اختر <code>GitHub Actions</code> مصدراً للنشر.</p>
+  </main>
+</body>
+</html>
+{%- else -%}
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -6,6 +25,7 @@
   <title>{% if page.title and page.url != "/" %}{{ page.title }} · {% endif %}{{ site.title }}</title>
   <meta name="description" content="{{ page.lead | default: site.description | strip_html | truncate: 200 }}">
   <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex, nofollow">
   <link rel="preload" href="{{ '/assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
   {%- if page.map %}
@@ -68,3 +88,4 @@
   {%- endif %}
 </body>
 </html>
+{%- endunless -%}
