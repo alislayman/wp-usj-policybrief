@@ -46,7 +46,7 @@ layout: default
       </div>
       {%- endif %}
     </dl>
-    <p class="page-head__meta"><a class="edit-link" href="https://github.com/{{ site.repository }}/edit/main/{{ page.path }}">تعديل هذا المحضر</a></p>
+    <p class="page-head__meta"><a class="edit-link" href="https://github.com/{{ site.repository }}/edit/{{ site.edit_branch | default: 'main' }}/{{ page.path }}">تعديل هذا المحضر</a></p>
   </header>
   <div class="page-body prose">
     {{ content }}

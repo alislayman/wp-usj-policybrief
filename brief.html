@@ -63,7 +63,7 @@ lead: "ورقة السياسات حول الفوسفور الأبيض وحرائ
       </div>
       <div class="brief-toolbar">
         <button class="btn btn--primary" type="button" data-brief="save">تنزيل الملف المشفَّر</button>
-        <a class="btn btn--ghost" id="brief-upload" href="https://github.com/{{ site.repository }}/upload/main/_data" target="_blank" rel="noopener">فتح صفحة الرفع</a>
+        <a class="btn btn--ghost" id="brief-upload" href="https://github.com/{{ site.repository }}/upload/{{ site.edit_branch | default: 'main' }}/_data" target="_blank" rel="noopener">فتح صفحة الرفع</a>
         <button class="btn btn--ghost" type="button" data-brief="md">تنزيل نسخة مقروءة</button>
         <button class="btn btn--ghost" type="button" data-brief="cancel">إغلاق المحرّر</button>
       </div>

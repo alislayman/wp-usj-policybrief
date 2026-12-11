@@ -695,11 +695,11 @@ edit_hint: الأرقام تتولّد آلياً من scripts/build_stats.py، 
         <li><a href="{{ '/data/geo/yellow_line_2026_04_19.geojson' | relative_url }}">الخط كما أُعلن في 19 نيسان 2026</a></li>
         <li><a href="{{ '/assets/data/map.json' | relative_url }}">بيانات الخريطة كاملة</a></li>
       </ul>
-      <p class="card__meta">البيانات الخام (ملفات FIRMS و EFFIS كما نُزّلت) في مجلد <a href="https://github.com/{{ site.repository }}/tree/main/data/raw"><span class="ltr">data/raw</span></a> في المستودع.</p>
+      <p class="card__meta">البيانات الخام (ملفات FIRMS و EFFIS كما نُزّلت) في مجلد <a href="https://github.com/{{ site.repository }}/tree/{{ site.edit_branch | default: 'main' }}/data/raw"><span class="ltr">data/raw</span></a> في المستودع.</p>
     </div>
     <div class="card">
       <h3 class="card__title">إعادة الحساب</h3>
-      <p class="card__text">كل الأرقام المحسوبة في هذه الصفحة تتولّد من ثلاثة سكربتات في مجلد <a href="https://github.com/{{ site.repository }}/tree/main/scripts"><span class="ltr">scripts</span></a>: الأول ينزّل البيانات، والثاني يحسب الإحصاءات ويكتب ملفات الموقع، والثالث يسند خريطة الخط جغرافياً. طريقة التشغيل في صفحة <a href="{{ '/guide/' | relative_url }}">كيف أحدّث الموقع؟</a></p>
+      <p class="card__text">كل الأرقام المحسوبة في هذه الصفحة تتولّد من ثلاثة سكربتات في مجلد <a href="https://github.com/{{ site.repository }}/tree/{{ site.edit_branch | default: 'main' }}/scripts"><span class="ltr">scripts</span></a>: الأول ينزّل البيانات، والثاني يحسب الإحصاءات ويكتب ملفات الموقع، والثالث يسند خريطة الخط جغرافياً. طريقة التشغيل في صفحة <a href="{{ '/guide/' | relative_url }}">كيف أحدّث الموقع؟</a></p>
     </div>
   </div>
 </section>

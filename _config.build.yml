@@ -14,3 +14,4 @@ exclude:
   - node_modules
   - "_meetings/_template.md"
   - _config.build.yml
+  - _config.ci.yml

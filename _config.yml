@@ -36,6 +36,8 @@ defaults:
 # البناء المباشر من الفرع (من دون GitHub Actions) يعرض صفحة فارغة ولا ينشر أي ملف بيانات.
 # البناء الفعلي يتم في GitHub Actions مع الملف _config.build.yml ثم تُشفَّر الصفحات.
 protected_build: false
+# الفرع الذي تُفتح عليه روابط «تعديل». يضبطه GitHub Actions تلقائياً على الفرع الافتراضي للمستودع.
+edit_branch: main
 
 exclude:
   - README.md
@@ -50,3 +52,4 @@ exclude:
   - node_modules
   - "_meetings/_template.md"
   - _config.build.yml
+  - _config.ci.yml

@@ -1,10 +1,17 @@
 # يبني الموقع، يشفّر صفحاته وملفاته بكلمة مرور المنصة، ثم ينشره على GitHub Pages.
-# يتطلب أن يكون مصدر النشر في Settings ثم Pages هو "GitHub Actions".
+#
+# يعمل من الفرع الافتراضي للمستودع فقط، لأن بيئة github-pages لا تقبل النشر من غيره.
+# إذا كان مصدر النشر في Settings ثم Pages ما زال "Deploy from a branch" فإن GitHub ينشر أولاً
+# صفحة فارغة (البناء المباشر لا يُخرج أي محتوى)، ثم يعمل هذا الملف بعده وينشر النسخة المشفَّرة.
+# الأفضل اختيار "GitHub Actions" مصدراً للنشر كي لا تظهر الصفحة الفارغة بعد كل تعديل.
 name: Deploy protected site
 
 on:
   push:
-    branches: [main]
+    branches: [main, claude/modest-mayer-0g3qtz]
+  workflow_run:
+    workflows: ["pages-build-deployment"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -13,11 +20,12 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: protected-pages
   cancel-in-progress: false
 
 jobs:
   build:
+    if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,7 +37,9 @@ jobs:
         with:
           node-version: 20
       - name: Build
-        run: bundle exec jekyll build --config _config.yml,_config.build.yml
+        run: |
+          echo "edit_branch: \"${{ github.event.repository.default_branch }}\"" > _config.ci.yml
+          bundle exec jekyll build --config _config.yml,_config.build.yml,_config.ci.yml
         env:
           JEKYLL_ENV: production
           LANG: C.UTF-8

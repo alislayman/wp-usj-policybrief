@@ -15,7 +15,7 @@ layout: default
     <div class="doc-bar__actions">
       {%- if page.download %}<a class="btn btn--ghost" href="{{ page.download | relative_url }}">تنزيل Word</a>{% endif %}
       {%- unless page.no_print_button %}<button class="btn btn--ghost" type="button" onclick="window.print()">طباعة / PDF</button>{% endunless %}
-      <a class="btn btn--ghost" href="https://github.com/{{ site.repository }}/edit/main/{{ page.path }}">{% if page.brief %}تعديل الحالة والإصدار{% else %}تعديل{% endif %}</a>
+      <a class="btn btn--ghost" href="https://github.com/{{ site.repository }}/edit/{{ site.edit_branch | default: 'main' }}/{{ page.path }}">{% if page.brief %}تعديل الحالة والإصدار{% else %}تعديل{% endif %}</a>
     </div>
   </div>
 

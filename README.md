@@ -54,7 +54,7 @@ python3 scripts/make_docx.py       # توليد ملف Word للمقترح (يح
 
 ## الحماية بكلمة مرور والنشر
 
-- النشر يتم عبر GitHub Actions (الملف `.github/workflows/deploy.yml`): يُبنى الموقع ثم تُشفَّر كل صفحة وكل ملف بيانات بالسكربت `scripts/protect.mjs` قبل الرفع إلى GitHub Pages. يجب أن يكون مصدر النشر في `Settings` ثم `Pages` هو **GitHub Actions**.
+- النشر يتم عبر GitHub Actions (الملف `.github/workflows/deploy.yml`) من الفرع الافتراضي للمستودع: يُبنى الموقع ثم تُشفَّر كل صفحة وكل ملف بيانات بالسكربت `scripts/protect.mjs` قبل الرفع إلى GitHub Pages. يعمل النشر مع أي مصدر محدد في `Settings` ثم `Pages`، والأفضل اختيار **GitHub Actions** كي لا تظهر الصفحة الفارغة لدقيقة بعد كل تعديل.
 - البناء المباشر من الفرع (من دون Actions) يُخرج صفحة فارغة فقط، عن قصد.
 - **كلمة مرور المنصة** تفكّ المفتاح الخاص المحفوظ مشفَّراً في `_protect/platform.json`. تُغيَّر بالأمر `node scripts/protect-keys.mjs platform`.
 - **كلمة مرور الورقة** تفكّ نص الورقة المحفوظ مشفَّراً في `_data/brief_enc.json`. يُعدَّل النص وتُغيَّر كلمته من محرّر صفحة الورقة.
