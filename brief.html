@@ -20,13 +20,13 @@ lead: "ورقة السياسات حول الفوسفور الأبيض وحرائ
 {%- endcomment -%}
 <div id="brief" class="brief" data-version="{{ page.version }}" data-title="{{ page.doc_title | escape }}" data-authors="{{ page.authors | escape }}" data-series="{{ page.series | escape }}" data-repo="{{ site.repository }}">
 
-  <form id="brief-lock" class="brief-lock no-print" autocomplete="off">
+  <form id="brief-lock" class="brief-lock no-print" autocomplete="off" onsubmit="return false">
     <h2>الورقة مقفلة</h2>
     <p>نص الورقة محمي بكلمة مرور خاصة به، غير كلمة مرور المنصة. يفتحه مشرف الفريق للمشاركين عندما يحين وقت ذلك.</p>
     <label for="brief-pw">كلمة مرور الورقة</label>
     <div class="brief-lock__row">
       <input id="brief-pw" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" dir="ltr" required>
-      <button class="btn btn--primary" type="submit" id="brief-open">فتح</button>
+      <button class="btn btn--primary" type="submit" id="brief-open" disabled>فتح</button>
     </div>
     <p class="brief-lock__msg" id="brief-msg" role="alert"></p>
   </form>

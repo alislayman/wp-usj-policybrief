@@ -170,6 +170,7 @@
     return;
   }
   state.salt = b64(enc.salt); state.iter = enc.iter || ITER;
+  $("brief-open").disabled = false;
 
   lockForm.addEventListener("submit", function (ev) {
     ev.preventDefault();
