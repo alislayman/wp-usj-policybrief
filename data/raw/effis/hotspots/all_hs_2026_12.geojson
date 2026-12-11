@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "all.hs.query",
+"features": [
+{ "type": "Feature", "properties": { "id": "70783845180", "acq_at": "2026-12-03 10:55:00", "acq_date": "2026-12-03", "acq_time": "10:55:00", "lon": "36.45512", "lat": "33.31614", "frp": "3.5000000000000000", "confidence": "High", "night": "Day", "satellite": "NOAA-20/VIIRS", "scan": "430", "track": "380", "ver": "2.0NRT", "bright_mir": "331.2000000000000000", "bright_tir": "287.5000000000000000", "ndvi": "48", "glc": "0", "mask_flag": "0", "upload_at": "2026-12-03 13:43:49.543166", "gid_0": "SYR", "name_0": "Syria", "name_1": "Rif Dimashq", "name_2": "Markaz Rif Dimashq", "CLASS": "30DAYS_1" }, "geometry": { "type": "Point", "coordinates": [ 36.45512, 33.31614 ] } },
+{ "type": "Feature", "properties": { "id": "71127455635", "acq_at": "2026-12-07 10:23:00", "acq_date": "2026-12-07", "acq_time": "10:23:00", "lon": "36.57327", "lat": "33.62679", "frp": "2.3000000000000000", "confidence": "High", "night": "Day", "satellite": "NOAA-21/VIIRS", "scan": "430", "track": "380", "ver": "2.0NRT", "bright_mir": "328.3000000000000000", "bright_tir": "287.1000000000000000", "ndvi": "43", "glc": "0", "mask_flag": "-8", "upload_at": "2026-12-07 12:24:43.913319", "gid_0": "SYR", "name_0": "Syria", "name_1": "Rif Dimashq", "name_2": "Duma", "CLASS": "7DAYS_2" }, "geometry": { "type": "Point", "coordinates": [ 36.57327, 33.62679 ] } }
+]
+}

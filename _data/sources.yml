@@ -1,0 +1,613 @@
+# سجل المصادر المستخدمة في المقترح والورقة وصفحة الأدلة.
+# لكل مصدر:
+#   id     : معرّف قصير بالأحرف اللاتينية (يُستخدم في ملف wp_incidents.yml وفي الإحالات)
+#   type   : rights (منظمات حقوقية) | un (أممي ودولي) | official (رسمي وعلمي لبناني) |
+#            science (دراسات علمية) | media (إعلام) | data (بيانات) | legal (نصوص قانونية)
+#   org    : الجهة الناشرة
+#   title  : العنوان كما ورد في المصدر
+#   date   : تاريخ النشر YYYY-MM-DD (أو السنة فقط)
+#   url    : الرابط
+#   verify : read (قرأ الفريق المصدر الأصلي) | secondary (نقلاً عن مصدر وسيط، يجب فتح الأصل قبل النشر) |
+#            computed (أرقام حسبناها نحن من البيانات الخام)
+#   points : أهم ما نأخذه من المصدر (جملة أو جملتان لكل نقطة)
+#   note   : تنبيه أو قيد على الاستخدام (اختياري)
+
+# ---------------------------------------------------------------- منظمات حقوقية
+- id: amnesty-2023
+  type: rights
+  org: منظمة العفو الدولية
+  title: "Lebanon: Evidence of Israel's unlawful use of white phosphorus in southern Lebanon as cross-border hostilities escalate"
+  date: 2023-10-31
+  url: "https://www.amnesty.org/en/latest/news/2023/10/lebanon-evidence-of-israels-unlawful-use-of-white-phosphorus-in-southern-lebanon-as-cross-border-hostilities-escalate/"
+  verify: read
+  points:
+    - "توثيق استخدام قذائف الفوسفور الأبيض بين 10 و16 تشرين الأول 2023 في الضهيرة والماري وعيتا الشعب."
+    - "هجوم الضهيرة في 16 تشرين الأول أصاب 9 مدنيين على الأقل، وطالبت المنظمة بالتحقيق فيه بوصفه جريمة حرب."
+    - "بقايا الفوسفور عادت إلى الاشتعال بعد 9 أيام من الهجوم."
+
+- id: hrw-2023-10
+  type: rights
+  org: هيومن رايتس ووتش
+  title: "Israel: White Phosphorus Used in Gaza, Lebanon"
+  date: 2023-10-12
+  url: "https://www.hrw.org/news/2023/10/12/israel-white-phosphorus-used-gaza-lebanon"
+  verify: read
+  points:
+    - "القذيفة المدفعية من عيار 155 ملم تنشر 116 إسفيناً من اللباد المشبع بالفوسفور على مساحة قطرها بين 125 و250 متراً."
+    - "الفوسفور الأبيض يحترق بحرارة تقارب 815 درجة مئوية."
+    - "لبنان طرف في البروتوكول الثالث منذ 5 نيسان 2017، وإسرائيل ليست طرفاً فيه."
+
+- id: hrw-2024-06
+  type: rights
+  org: هيومن رايتس ووتش
+  title: "لبنان: استخدام إسرائيل الفسفور الأبيض يهدد المدنيين"
+  date: 2024-06-05
+  url: "https://www.hrw.org/ar/news/2024/06/05/lebanon-israels-white-phosphorous-use-risks-civilian-harm"
+  verify: read
+  points:
+    - "التحقق من استخدام ذخائر الفوسفور الأبيض في 17 بلدة جنوبية على الأقل منذ تشرين الأول 2023، خمس منها شهدت تفجيراً جوياً غير مشروع فوق مناطق سكنية."
+    - "وزارة الصحة اللبنانية: 173 إصابة على الأقل بسبب التعرض للفوسفور الأبيض حتى 28 أيار 2024."
+
+- id: hrw-2024-11
+  type: rights
+  org: هيومن رايتس ووتش والعيادة الدولية لحقوق الإنسان في كلية الحقوق بجامعة هارفارد
+  title: "Beyond Burning: The Ripple Effects of Incendiary Weapons and Increasing Calls for International Action"
+  date: 2024-11-07
+  url: "https://www.hrw.org/report/2024/11/07/beyond-burning/ripple-effects-incendiary-weapons-and-increasing-calls"
+  verify: read
+  points:
+    - "الأثر الممتد للأسلحة الحارقة في جنوب لبنان: الزيتون والتبغ والنحل ونزوح المزارعين."
+    - "بيان لبنان في اللجنة الأولى للجمعية العامة الذي استند إلى المادة 55 من البروتوكول الإضافي الأول."
+
+- id: hrw-2026-03
+  type: rights
+  org: هيومن رايتس ووتش
+  title: "Lebanon: Israel Unlawfully Using White Phosphorus"
+  date: 2026-03-09
+  url: "https://www.hrw.org/news/2026/03/09/lebanon-israel-unlawfully-using-white-phosphorus"
+  verify: read
+  points:
+    - "قذائف فوسفور أبيض مدفعية انفجرت جواً فوق منازل في يحمر الشقيف في 3 آذار 2026، مع تحديد الموقع الجغرافي لثماني صور."
+    - "اشتعال النار في منزلين وسيارة على الأقل."
+
+- id: hrw-ihrc-2026
+  type: rights
+  org: هيومن رايتس ووتش والعيادة الدولية لحقوق الإنسان في كلية الحقوق بجامعة هارفارد
+  title: "Uncontrolled Burn: The Inhumane Effects of White Phosphorus Munitions and the Need for Stronger Law"
+  date: 2026-09-09
+  url: "https://www.hrw.org/report/2026/09/09/uncontrolled-burn/the-inhumane-effects-of-white-phosphorus-munitions-and-the-need"
+  verify: read
+  points:
+    - "22 واقعة استُخدمت فيها 33 ذخيرة فوسفور أبيض في جنوب لبنان بين آذار وأيار 2026، حُدّد موقع 17 منها في الخيام وأرنون ويحمر وزوطر (البيان الصحافي يذكر 23 واقعة بإضافة يحمر في 3 آذار)."
+    - "أرشيف الباحث أحمد بيضون: 286 ضربة ضمن 189 واقعة بين تشرين الأول 2023 وأيار 2026 (لم تتحقق المنظمة من وقائع 2023 و2024 بصورة مستقلة)."
+    - "ثغرتا البروتوكول الثالث: تعريف يستثني الذخائر المتعددة الأغراض، وقيود أضعف على الذخائر المطلقة من الأرض."
+    - "التوصية: قانون دولي أقوى يسدّ الثغرتين، مع التأكيد أن «الحظر الكامل لإنتاج هذه الأسلحة ونقلها وتخزينها واستخدامها يحقق أكبر فائدة إنسانية»."
+    - "27 دولة طرفاً على الأقل طالبت بنقاش مخصص بين 2021 و2025، و10 دول على الأقل طالبت بتعديل القانون القائم أو تقويته."
+  note: "التقرير إنساني وقانوني في الأساس، ولا يستخدم مصطلح «الإبادة البيئية». لا يُستشهد به سنداً لهذا الوصف."
+
+- id: civil-society-2026-11
+  type: rights
+  org: 11 منظمة من المجتمع المدني (ألقته بوني دوكرتي باسمها)
+  title: "Joint Civil Society Statement on Protocol III and Incendiary Weapons"
+  date: 2026-11-19
+  url: "https://www.hrw.org/news/2026/11/19/joint-civil-society-statement-on-protocol-iii-and-incendiary-weapons"
+  verify: read
+  points:
+    - "الدول الأطراف لم تراجع البروتوكول الثالث منذ اعتماده قبل 46 عاماً."
+    - "إذا لم يُتفق على نقاش مخصص داخل الاتفاقية «فعلى الدول أن تعقده في مكان آخر، في منتدى مستقل أو في الجمعية العامة للأمم المتحدة»."
+    - "الحظر الكامل لهذه الأسلحة يحقق أكبر أثر إنساني."
+
+- id: amnesty-2026-07
+  type: rights
+  org: منظمة العفو الدولية وخمس منظمات حقوقية وصحافية
+  title: "Lebanon-Israel framework agreement betrays victims of war crimes"
+  date: 2026-07-03
+  url: "https://www.amnesty.org/en/latest/news/2026/07/lebanon-israel-framework-agreement-betrays-victims-of-war-crimes-in-lebanon/"
+  verify: read
+  points:
+    - "البند 13 من الاتفاق الإطاري الموقّع في 26 حزيران 2026 يلزم الحكومتين بوقف «كل الأعمال العدائية أو المناوئة في المحافل السياسية والقانونية الدولية»."
+    - "المنظمات تعدّ الاستخدام غير المشروع للفوسفور الأبيض فوق مناطق سكنية من الانتهاكات التي يهدد الاتفاق بطمسها."
+  note: "نص الاتفاق نفسه لم يُقرأ، والمعلومة مأخوذة من بيان المنظمات."
+
+- id: hrw-2026-12
+  type: rights
+  org: هيومن رايتس ووتش
+  title: "Lebanon: Serious International Crimes Require Further Investigations"
+  date: 2026-12-02
+  url: "https://www.hrw.org/news/2026/12/02/lebanon-serious-international-crimes-require-further-investigations-and"
+  verify: read
+  points:
+    - "مداخلة شفوية عند عرض المفوض السامي لحقوق الإنسان نتائج بعثة التقييم الخاصة بلبنان في 2 كانون الأول 2026."
+    - "المنظمة تطالب مجلس حقوق الإنسان بإنشاء آلية تحقيق دولية مستقلة، وتطالب لبنان بالانضمام إلى المحكمة الجنائية الدولية."
+    - "نحو 300 ألف شخص ما زالوا نازحين."
+
+- id: ceobs-2025
+  type: rights
+  org: مرصد النزاعات والبيئة (CEOBS) لصالح منظمة المساعدات الشعبية النرويجية
+  title: "Scoping conflict-linked environmental harm in southern Lebanon"
+  date: 2025-01-20
+  url: "https://ceobs.org/conflict-linked-environmental-harm-in-southern-lebanon/"
+  verify: read
+  points:
+    - "195 واقعة فوسفور أبيض متحقق منها حتى كانون الأول 2024 (خريطة أحمد بيضون)، أكثرها في ميس الجبل وكفركلا والخيام ويارون وحولا والعديسة."
+    - "وزير البيئة ناصر ياسين: نحو 5 كيلومترات مربعة احترقت مباشرة بالفوسفور الأبيض، أي نحو 10% من مجمل المساحة المحترقة."
+    - "استخدام الفوسفور الأبيض «يفسّر جزءاً فقط» من المساحات المحترقة، فهناك ذخائر حارقة أخرى."
+
+- id: publicsource-2024
+  type: media
+  org: The Public Source
+  title: "In South Lebanon, Cultivating Resistance Against Israel's 'Substance from Hell'"
+  date: 2024-03-06
+  url: "https://thepublicsource.org/israel-white-phosphorus-south-lebanon"
+  verify: read
+  points:
+    - "بيانات ACLED: 139 هجوماً بالفوسفور الأبيض بين 8 تشرين الأول 2023 و1 آذار 2024."
+    - "المجلس الوطني للبحوث العلمية: 7.95 مليون متر مربع (795 هكتاراً) احترقت حتى مطلع آذار 2024."
+    - "باحث في الجامعة الأميركية في بيروت: عيّنات بقيت سامّة ونشطة وقابلة للاشتعال بعد أسابيع."
+
+# ---------------------------------------------------------------- أممي ودولي
+- id: unsg-2026-566
+  type: un
+  org: الأمين العام للأمم المتحدة
+  title: "تقرير الأمين العام عن تنفيذ قرار مجلس الأمن 1701 (2006)، الوثيقة S/2026/566"
+  date: 2026-07-09
+  url: "https://unifil.unmissions.org/sites/default/files/2026-07/n2617597.pdf"
+  verify: read
+  points:
+    - "اليونيفيل رصدت «استخداماً ظاهراً للفوسفور الأبيض من جانب الجيش الإسرائيلي في 30 مناسبة على الأقل» بين 21 شباط و20 حزيران 2026 (الفقرة 57)."
+    - "حصيلة وزارة الصحة حتى 20 حزيران: 4,106 قتلى و12,153 جريحاً منذ 2 آذار (الفقرة 25)، ونزوح 1,049,328 شخصاً على الأقل (الفقرة 64)."
+    - "«خط الدفاع الأمامي» المعلن في 19 نيسان يمتد حتى 10 كيلومترات شمال الخط الأزرق، وهو «انتهاك مباشر لسيادة لبنان وسلامة أراضيه وللقرار 1701» (الفقرتان 31 و95)."
+  note: "التقرير لا يتناول حرائق الغطاء النباتي ولا رشّ المبيدات. رقم اليونيفيل لا يُجمع مع رقم هيومن رايتس ووتش لأن الفترتين والمنهجيتين مختلفتان."
+
+- id: unsg-2024-548
+  type: un
+  org: الأمين العام للأمم المتحدة
+  title: "تقرير الأمين العام عن تنفيذ قرار مجلس الأمن 1701 (2006)، الوثيقة S/2024/548"
+  date: 2024-07-12
+  date_label: "تموز 2024"
+  url: "https://digitallibrary.un.org/record/4054412"
+  verify: secondary
+  points:
+    - "اليونيفيل رصدت استخدام ذخائر الفوسفور الأبيض ثلاث مرات على الأقل بين 21 شباط و20 حزيران 2024، أولاها قرب دير عامص."
+  note: "لم نتمكن من فتح نص الوثيقة، والمعلومة منقولة عن مصادر وسيطة."
+
+- id: undp-2023
+  type: un
+  org: برنامج الأمم المتحدة الإنمائي في لبنان
+  title: "Gaza War: Preliminary Findings on the Socio-Economic and Environmental Impact on Lebanon"
+  date: 2023-12-18
+  url: "https://www.undp.org/sites/g/files/zskgke326/files/2023-12/gaza_war_preliminary_findings_on_the_socio-economic_and_environmental_impact_on_lebanon.pdf"
+  verify: read
+  points:
+    - "المجلس الوطني للبحوث العلمية: 1,768 اعتداء حتى 6 كانون الأول 2023، منها 85 بقذائف فوسفورية و90 بقنابل مضيئة أو حارقة."
+    - "نحو 351 حريقاً في 53 بلدة حدودية «نتيجة القصف بالفوسفور الأبيض» (نقلاً عن وزير الزراعة في 20 تشرين الثاني 2023)."
+    - "المساحة المحترقة نحو 637 هكتاراً، 90% منها أحراج: علما الشعب 315 هكتاراً، الناقورة 112، مروحين 111."
+  note: "التقرير يصف الفوسفور الأبيض بأنه «محرّم دولياً»، وهو وصف غير دقيق قانونياً."
+
+- id: escwa-2024
+  type: un
+  org: لجنة الأمم المتحدة الاقتصادية والاجتماعية لغربي آسيا (الإسكوا)
+  title: "The multidimensional impact of Israeli attacks on Lebanon"
+  date: 2024-09-27
+  url: "https://reliefweb.int/report/lebanon/multidimensional-impact-israeli-attacks-lebanon-enar"
+  verify: read
+  points:
+    - "290 إصابة بقذائف فوسفورية حتى 12 أيلول 2024: مرجعيون 169، صور 54، بنت جبيل 45، حاصبيا 19، النبطية 3."
+    - "تضرر نحو 1,879 هكتاراً من الأراضي الزراعية الخصبة وتدمير نحو 1,200 هكتار من أحراج السنديان وأكثر من 47 ألف شجرة زيتون."
+    - "وزارة البيئة: فوسفور في التربة يصل إلى 900 ضعف المعدل."
+
+- id: worldbank-2025
+  type: un
+  org: البنك الدولي
+  title: "Lebanon Rapid Damage and Needs Assessment (RDNA)"
+  date: 2025-03-07
+  date_label: "آذار 2025"
+  url: "https://reliefweb.int/attachments/c119eb48-3e35-447f-9084-35e2d093ed70/P5063801f58e97062197c31ebf5a511c4e1.pdf"
+  verify: read
+  points:
+    - "قطاع البيئة: أضرار بقيمة 512 مليون دولار وخسائر بقيمة 790 مليون دولار، وتضرر 9,700 هكتار من الغابات والأحراج."
+    - "قطاع الزراعة: أضرار بقيمة 79 مليون دولار وخسائر بقيمة 742 مليون دولار."
+  note: "التقييم لا يذكر الفوسفور الأبيض، والتقييم المرحلي السابق له وصف استخدامه بأنه «مزعوم»."
+
+- id: fao-2025
+  type: un
+  org: منظمة الأغذية والزراعة (الفاو) ووزارة الزراعة اللبنانية
+  title: "Lebanon: Agricultural damage and loss assessment"
+  date: 2025-04-01
+  date_label: "نيسان 2025"
+  url: "https://www.fao.org/lebanon/news/detail/fao-and-ministry-of-agriculture-launch-the-lebanon-agricultural-damage-and-loss-assessment-report/en"
+  verify: read
+  points:
+    - "أضرار القطاع الزراعي 118 مليون دولار وخسائره 586 مليون دولار."
+
+- id: ocha-2026-08
+  type: un
+  org: مكتب الأمم المتحدة لتنسيق الشؤون الإنسانية (أوتشا)
+  title: "Lebanon: Flash Update #52, Escalation of hostilities in Lebanon"
+  date: 2026-09-02
+  url: "https://reliefweb.int/report/lebanon/lebanon-flash-update-52-escalation-hostilities-lebanon-31-august-2026"
+  verify: read
+  points:
+    - "إطلاق نار على فرق إطفاء قرب دير ميماس في 26 آب 2026."
+    - "334,353 شخصاً ما زالوا نازحين حتى 26 آب 2026."
+
+- id: ohchr-2026-12
+  type: un
+  org: مفوضية الأمم المتحدة السامية لحقوق الإنسان
+  title: "تقرير بعثة التقييم الخاصة بلبنان (Lebanon Assessment)"
+  date: 2026-12-01
+  url: "https://reliefweb.int/report/lebanon/lebanon-un-finds-serious-crimes-during-hostilities"
+  verify: secondary
+  points:
+    - "مساحة المنطقة التي تحتلها إسرائيل نحو 700 كيلومتر مربع، أي 7% من مساحة لبنان (نقلاً عن المفكرة القانونية)."
+    - "وزارة الزراعة: تضرر نحو 22.5% من الأراضي الزراعية في لبنان حتى أيلول 2026."
+    - "جزء كبير من الضرر الزراعي في الجنوب وقع عمداً بعد 17 نيسان في مناطق تحت السيطرة الإسرائيلية الكاملة."
+  note: "موقع المفوضية لم يكن متاحاً، والمعلومات منقولة عن هيومن رايتس ووتش والمفكرة القانونية. يجب فتح التقرير والتحقق مما يقوله عن الفوسفور الأبيض والبيئة."
+
+- id: ccw-revcon-2026
+  type: un
+  org: مكتب الأمم المتحدة لشؤون نزع السلاح
+  title: "الوثيقة الختامية للمؤتمر الاستعراضي السابع لاتفاقية الأسلحة التقليدية، CCW/CONF.VII/CRP.1/Rev.3"
+  date: 2026-11-20
+  url: "https://meetings.unoda.org/ccw-revcon/convention-on-certain-conventional-weapons-seventh-review-conference-2026"
+  verify: read
+  points:
+    - "المؤتمر (جنيف، 16 إلى 20 تشرين الثاني 2026) لم يتمكن من إقرار جدول أعماله ولا نظامه الداخلي (الفقرة 16)."
+    - "الإعلان الختامي يكتفي في الفقرات 102 إلى 104 بالإشارة إلى القلق وإدانة أي استخدام للأسلحة الحارقة «بما ينتهك البروتوكول الثالث أو قواعد القانون الدولي الإنساني الأخرى»."
+    - "مشروع القرار القاضي بإجراء مشاورات غير رسمية حول البروتوكول الثالث وإدراجه بنداً في جدول أعمال 2027 ورد في مسودات 13 و19 تشرين الثاني ثم سقط من النص المعتمد."
+    - "الاجتماع المقبل للأطراف المتعاقدة: 10 إلى 12 تشرين الثاني 2027."
+  note: "النص المعتمد ورقة غرفة اجتماعات ستصدر لاحقاً بالرمز CCW/CONF.VII/11، وقد تتغير أرقام الفقرات. السجل الرسمي لا يذكر من عطّل القرار."
+
+- id: lebanon-wp20
+  type: official
+  org: الجمهورية اللبنانية
+  title: "Civilian protection, the humanitarian consequences of conventional weapons, and emerging technologies. Working paper submitted by Lebanon, CCW/CONF.VII/WP.20"
+  date: 2026-11-25
+  url: "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-SeventhReview_Conference_(2026)/CCW-CONF.VII-WP.20.pdf"
+  verify: read
+  points:
+    - "لبنان يسمّي استخدام إسرائيل الفوسفور الأبيض ويستشهد بالوقائع الـ22 التي تحققت منها هيومن رايتس ووتش."
+    - "يطلب «بحثاً مركّزاً في الأسلحة الحارقة في اجتماعات الاتفاقية المقبلة، بما يشمل تقييم مدى كفاية البروتوكول الثالث»."
+    - "حصيلة وزارة الصحة حتى 5 تشرين الثاني 2026: نحو 4,400 قتيل وأكثر من 12,400 جريح منذ 2 آذار."
+  note: "الورقة لا تطلب تعديلاً ولا حظراً، ولا تذكر البيئة ولا حرائق الأحراج."
+
+- id: arab-group-2024
+  type: un
+  org: المجموعة العربية (قدّمها العراق)
+  title: "Working paper submitted by Iraq on behalf of the Arab States, CCW/MSP/2024/WP.24"
+  date: 2024-11-19
+  url: "https://docs-library.unoda.org/Convention_on_Certain_Conventional_Weapons_-Meeting_of_High_Contracting_Parties_(2024)/CCW-MSP-2024-WP.24.pdf"
+  verify: read
+  points:
+    - "إدانة استخدام الفوسفور الأبيض في غزة ولبنان وما نتج عنه من «حرائق واسعة في الأراضي الزراعية والغابات سبّبت ضرراً بيئياً طويل الأمد» (الفقرة 14)."
+
+- id: icrc-wp9-2026
+  type: un
+  org: اللجنة الدولية للصليب الأحمر
+  title: "ورقة عمل اللجنة الدولية إلى المؤتمر الاستعراضي السابع، CCW/CONF.VII/WP.9"
+  date: 2026-11-18
+  url: "https://meetings.unoda.org/ccw-revcon/convention-on-certain-conventional-weapons-seventh-review-conference-2026"
+  verify: read
+  points:
+    - "دعوة إلى نقاش مخصص لتنفيذ البروتوكول الثالث في الاجتماع المقبل، وإلى عمل لاحق يدرس «الجوانب العسكرية والتقنية والقانونية والإنسانية والبيئية» للأسلحة الحارقة والأسلحة ذات الآثار الحارقة العرضية (الفقرة 24)."
+  note: "اللجنة الدولية لا تطالب بحظر الفوسفور الأبيض."
+
+- id: icc-asp-2026
+  type: un
+  org: جمعية الدول الأطراف في المحكمة الجنائية الدولية
+  title: "Report of the Working Group on Amendments, ICC-ASP/25/32"
+  date: 2026-11-20
+  url: "https://asp.icc-cpi.int/sites/default/files/asp_docs/ICC-ASP-25-32-ENG-Report%20of%20the%20WGA_0.pdf"
+  verify: read
+  points:
+    - "اقتراح فانواتو (مع فيجي وساموا، أيلول 2024) إدراج الإبادة البيئية جريمة خامسة في نظام روما ما زال قيد الدرس، ولم تطلب فانواتو قراراً في دورة كانون الأول 2026."
+    - "قرار الجمعية في 7 كانون الأول 2026 اكتفى بدعوة الفريق العامل إلى متابعة النظر في كل اقتراحات التعديل."
+
+# ---------------------------------------------------------------- رسمي وعلمي لبناني
+- id: cnrs-moe-2026
+  type: official
+  org: المجلس الوطني للبحوث العلمية ووزارة البيئة
+  title: "Guiding the Steps Towards a Post-War Recovery of Lebanon's Natural Ecosystems: Understanding the Stakes and Looking Forward"
+  date: 2026-04-22
+  date_label: "نيسان 2026"
+  url: "https://www.cnrs.edu.lb/wp-content/uploads/2026/04/FINAL-Post-War-Recovery-Report.pdf"
+  verify: read
+  points:
+    - "مقدمة وزيرة البيئة: حجم الضرر وتعمّده «يشكّلان ما يجب الاعتراف به فعلَ إبادة بيئية»."
+    - "تدمير نحو 5,000 هكتار من الغطاء الحرجي واحتراق 2,154 هكتاراً من البساتين (814 هكتاراً منها زيتون)."
+    - "انتشار الحرائق وشدتها وتركّزها الجغرافي «لا تتوافق مع أنماط الحرائق الموسمية»، ما يرجّح أن الحرب هي السبب الغالب."
+  note: "التقرير يغطي حتى نهاية 2024 فقط، ويقول إن تلوث التربة بالفوسفور الأبيض «ما زال غير محدَّد بما يكفي». لا يحدد حصة الفوسفور الأبيض من المساحة المحترقة."
+
+- id: cnrs-afp-2026
+  type: official
+  org: المجلس الوطني للبحوث العلمية والدفاع المدني (عبر وكالة الصحافة الفرنسية)
+  title: "Lebanon accuses Israel of burning forest, farmland in south"
+  date: 2026-08-26
+  url: "https://www.al-monitor.com/originals/2026/08/lebanon-accuses-israel-burning-forest-farmland-south"
+  verify: read
+  points:
+    - "الأمين العام للمجلس شادي عبدالله: نحو 8,500 هكتار احترقت في الحرب السابقة ونحو 7,500 هكتار في 2026، والمجموع 160 كيلومتراً مربعاً منذ تشرين الأول 2023 نصفها زراعي."
+    - "رئيس الدفاع المدني في النبطية حسين فقيه: حرائق داخل المناطق التي تتمركز فيها القوات الإسرائيلية وبمحاذاتها منذ تموز، سببها «قنابل ومسيّرات» وأحياناً قذائف فوسفورية حارقة وذخائر عنقودية."
+    - "وزيرة البيئة تمارا الزين تصف ما يجري بالإبادة البيئية، ورئيس الحكومة يتحدث عن «سياسة أرض محروقة»."
+    - "ردّ الجيش الإسرائيلي: «يدرك الأثر البيئي المحتمل لعملياته» ويتخذ «تدابير احتياطية»."
+
+- id: lebanon-un-letters
+  type: official
+  org: الجمهورية اللبنانية
+  title: "رسالتان إلى الأمين العام ومجلس الأمن: A/78/956-S/2024/525 (3 تموز 2024) و A/79/703-S/2024/933 (17 كانون الأول 2024)"
+  date: 2024-12-17
+  date_label: "تموز وكانون الأول 2024"
+  url: "https://docs.un.org/en/A/78/956"
+  verify: secondary
+  points:
+    - "شكويان رسميتان عن الاعتداءات على القطاع الزراعي والحرائق استناداً إلى تقارير وزارة الزراعة."
+  note: "لم نتمكن من فتح نص الرسالتين. الأرقام المتداولة عنهما (683 و653 و«أكثر من 600» حريق) منقولة عن الصحافة فقط، ولا تُستخدم قبل قراءة الأصل."
+
+- id: legal-agenda-2023
+  type: media
+  org: المفكرة القانونية
+  title: "إسرائيل تمطر جنوب لبنان بالفسفور: 49 قذيفة وأكثر من 100 مصاب"
+  date: 2023-11-21
+  url: "https://legal-agenda.com/إسرائيل-تمطر-جنوب-لبنان-بالفسفور-49-قذي/"
+  verify: read
+  points:
+    - "منصة المجلس الوطني للبحوث العلمية: 38 قذيفة فوسفورية و11 قذيفة مرفقة بقصف حتى 21 تشرين الثاني 2023."
+    - "الأمينة العامة للمجلس: أكثر من 514 هكتاراً احترقت حتى 17 تشرين الثاني 2023."
+
+- id: legal-agenda-2024-01
+  type: media
+  org: المفكرة القانونية
+  title: "حرب ضدّ الأرض"
+  date: 2024-01-15
+  url: "https://legal-agenda.com/حرب-ضدّ-الأرض/"
+  verify: read
+  points:
+    - "وزارة الزراعة حتى 12 كانون الأول 2023: 55 بلدة حدودية وأكثر من 584 حريقاً و6,820 دونماً (682 هكتاراً) وأكثر من 63 ألف شجرة زيتون."
+
+- id: legal-agenda-2024-07
+  type: media
+  org: المفكرة القانونية
+  title: "«عدوان الفسفور الأبيض»: تدمير وإيذاء وسلاح نفسيّ"
+  date: 2024-07-04
+  url: "https://legal-agenda.com/عدوان-الفسفور-الأبيض-تدمير-وإيذاء-وس/"
+  verify: read
+  points:
+    - "المجلس الوطني للبحوث العلمية حتى مطلع حزيران 2024: 175 هجوماً بقذائف فوسفورية و37 هجوماً بقذائف فوسفورية وعادية و196 هجوماً بقنابل حارقة."
+    - "وزارة الزراعة: 841 «حريقاً واستهدافاً بالفسفور الأبيض» واحتراق 17 مليون متر مربع (1,700 هكتار) من المساحات الخضراء."
+
+- id: legal-agenda-2026-09
+  type: science
+  org: المفكرة القانونية (عن دراسة الجامعة الأميركية في بيروت)
+  title: "من الحقل إلى المختبر: ماذا تركت الحرب في أرض الجنوب؟"
+  date: 2026-09-24
+  url: "https://legal-agenda.com/من-الحقل-إلى-المختبر-ماذا-تركت-الحرب-في/"
+  verify: read
+  points:
+    - "230 عيّنة مركّبة من نحو 190 موقعاً في 40 قرية: التجاوزات الأبرز في النيكل والكادميوم."
+    - "معظم ترب الجنوب كلسية تثبّت الفوسفور، فسقوط الفوسفور الأبيض لا يعني بالضرورة تلوثاً يدوم سنوات. الضرر الأوضح هو في الغطاء النباتي."
+
+- id: amel-2026
+  type: science
+  org: مؤسسة عامل ومنظمة Source International
+  title: "Legacy of conflict in South Lebanon's soils"
+  date: 2026-05-01
+  date_label: "أيار 2026"
+  url: "https://reliefweb.int/report/lebanon/legacy-conflict-south-lebanons-soils"
+  verify: read
+  points:
+    - "40 عيّنة تربة سطحية (آب 2025) من قضاءَي مرجعيون والنبطية: ارتفاع الرصاص والأنتيمون والنحاس والزنك مقارنة بعام 2001."
+    - "«لم نجد دليلاً وازناً على تلوث في التربة يمكن أن يُنسب حصراً إلى استخدام الفوسفور الأبيض»."
+  note: "أُخذت العيّنات بعد أكثر من ستة أشهر على آخر ضربة مبلَّغ عنها، في مواقع قليلة مؤكدة الاستهداف."
+
+- id: aljazeera-2024-03
+  type: media
+  org: الجزيرة الإنكليزية
+  title: "Israel's toxic legacy: Bombing southern Lebanon with white phosphorus"
+  date: 2024-03-25
+  url: "https://www.aljazeera.com/features/longform/2024/3/25/israels-toxic-legacy-bombing-southern-lebanon-with-white-phosphorus"
+  verify: read
+  points:
+    - "المجلس الوطني للبحوث العلمية: 117 قنبلة فوسفورية حتى 6 آذار 2024، ونحو 10 ملايين متر مربع (1,000 هكتار) احترقت «بالفوسفور الأبيض وأسلحة حارقة أخرى»."
+    - "القذائف طالت 32 بلدة على الأقل على امتداد الحدود."
+    - "عيّنات جُمعت في كفركلا بعد سقوطها في 17 تشرين الأول 2023 بقيت قابلة للاشتعال بعد أسابيع وبعد هطول المطر."
+
+- id: annahar-2026-06
+  type: media
+  org: النهار (النسخة الإنكليزية)
+  title: "White Phosphorus in Southern Lebanon: A Silent Threat"
+  date: 2026-06-16
+  url: "https://en.annahar.com/en/320981/israel-uses-white-phosphorus-again-in-southern-lebanon-evidence-accumulates-and-international-accountability-stalled"
+  verify: read
+  points:
+    - "توثيق المجلس الوطني للبحوث العلمية: 284 قذيفة فوسفورية بين 8 تشرين الأول 2023 و27 تشرين الثاني 2024."
+    - "وزارة الزراعة: أكثر من 134 عيّنة تربة، بعضها أظهر آثار فوسفور أبيض."
+
+- id: rosalux-2025
+  type: media
+  org: مؤسسة روزا لوكسمبورغ، مكتب بيروت
+  title: "The Agricultural Sector Faces an Existential Crisis in a Post-War South Lebanon"
+  date: 2025-08-04
+  url: "https://rosalux-lb.org/publications/agricultural-sector"
+  verify: secondary
+  points:
+    - "أضرار القطاع الزراعي وسبل عيش المزارعين في الجنوب بعد الحرب الأولى."
+  note: "ورد في المقترح الأصلي. لم نتحقق من أرقامه، فلا تُنقل قبل قراءة النص."
+
+- id: nna-relay
+  type: media
+  org: الوكالة الوطنية للإعلام (منقولة عبر وسائل إعلام أخرى)
+  title: "أخبار ميدانية عن قصف بقذائف فوسفورية، أيار إلى تشرين الثاني 2026"
+  date: 2026-11-30
+  date_label: "2026"
+  url: "https://www.middleeastmonitor.com/20260822-israeli-forces-used-phosphorus-shells-in-southern-lebanon-reports-lebanese-media/"
+  verify: secondary
+  points:
+    - "كونين وبيت ياحون (5 أيار)، أرنون (18 أيار)، أطراف دوحة كفررمان وحرج علي الطاهر (22 آب)، أطراف النبطية الفوقا وزوطر الشرقية (25 أيلول)."
+  note: "أخبار لم نفتح نصوصها الأصلية ولم يتحقق منها طرف مستقل. تُعرض في السجل بصفة «مُبلَّغ عنها» ولا يُبنى عليها استنتاج."
+
+- id: media-relay
+  type: media
+  org: مصادر إعلامية منفردة
+  title: "أخبار منقولة عن مصدر واحد (أمني أو ميداني أو صحافي محلي)، 2025 و2026"
+  date: 2026-10-08
+  date_label: "2025 و2026"
+  url: "https://sputnikglobe.com/20260826/lebanese-military-source-claims-israel-used-white-phosphorus-in-countrys-south-1124633090.html"
+  verify: secondary
+  points:
+    - "الخيام (آذار 2025)، بنت جبيل (12 نيسان 2026)، علي الطاهر (16 آب)، بني حيان (نحو 26 آب)، زوطر الشرقية (نحو 7 تشرين الأول)."
+  note: "أضعف درجات التوثيق في السجل."
+
+- id: aljazeera-2026-10
+  type: media
+  org: الجزيرة الإنكليزية
+  title: "How Israel's 'yellow line' is reshaping southern Lebanon"
+  date: 2026-10-14
+  url: "https://www.aljazeera.com/news/2026/10/14/how-israels-yellow-line-is-reshaping-southern-lebanon"
+  verify: read
+  points:
+    - "وصف المنطقة الواقعة جنوب الخط الأصفر وأثرها على السكان والأرض."
+
+- id: annahar-2026-map
+  type: media
+  org: النهار
+  title: "A documented map of the occupied southern strip 2026: a yellow line for a 650 km² security zone without residents"
+  date: 2026-06-30
+  date_label: "2026"
+  url: "https://en.annahar.com/en/330290/a-documented-map-of-the-occupied-southern-strip-2026-a-yellow-line-for-a-650-km-security-zone-without-residents"
+  verify: read
+  points:
+    - "مساحة المنطقة نحو 650 كيلومتراً مربعاً. المساحة في مصادر أخرى تتراوح بين 570 و700 كيلومتر مربع."
+
+# ---------------------------------------------------------------- بيانات
+- id: firms
+  type: data
+  org: وكالة الفضاء الأميركية (ناسا)، نظام FIRMS
+  title: "أرشيف نقاط الحرائق النشطة لكل بلد (VIIRS و MODIS)، لبنان 2003 إلى 2025"
+  date: 2025-12-31
+  date_label: "2003 إلى 2025"
+  url: "https://firms.modaps.eosdis.nasa.gov/country/"
+  verify: computed
+  points:
+    - "45 ملفاً سنوياً للبنان: VIIRS S-NPP منذ 2012، و VIIRS NOAA-20 منذ 2018، و MODIS منذ 2003."
+    - "ملف عام 2026 غير منشور بعد في الأرشيف المفتوح بلا مفتاح."
+
+- id: effis
+  type: data
+  org: المفوضية الأوروبية، نظام EFFIS و GWIS (كوبرنيكوس)
+  title: "المساحات المحترقة (منذ 2019) ونقاط الحرائق النشطة (آخر 12 شهراً) عبر خدمة WFS"
+  date: 2026-12-11
+  url: "https://forest-fire.emergency.copernicus.eu/"
+  verify: computed
+  points:
+    - "1,599 مضلّع مساحة محترقة للبنان، منها 392 في 2026 (حتى 25 تشرين الأول)."
+    - "نقاط الحرائق النشطة للبنان من 14 كانون الأول 2025 إلى 26 تشرين الثاني 2026."
+
+- id: aj-maps
+  type: data
+  org: الجزيرة (AJ Labs)
+  title: "خريطتا «الخط الأصفر»: 19 نيسان 2026 و18 حزيران 2026 (نسخة 28 آب 2026)"
+  date: 2026-08-28
+  url: "https://www.aljazeera.com/news/2026/4/19/does-israels-yellow-line-violate-the-lebanon-ceasefire"
+  verify: computed
+  points:
+    - "رسمنا حدود المنطقة رقمياً عن الخريطتين بعد إسنادهما جغرافياً إلى الحدود الدولية للبنان (خطأ وسيط نحو 0.4 كيلومتر)."
+  note: "الخريطتان مرخّصتان برخصة المشاع الإبداعي للاستخدام غير التجاري مع نسب المصدر. لا نعيد نشر الصورتين، بل المضلّع المشتق منهما فقط."
+
+- id: geoboundaries
+  type: data
+  org: geoBoundaries (مختبر William & Mary geoLab)
+  title: "الحدود الإدارية للبنان: الدولة والمحافظات والأقضية (gbOpen)"
+  date: 2023-01-01
+  date_label: "نسخة gbOpen"
+  url: "https://www.geoboundaries.org/"
+  verify: computed
+  points:
+    - "رخصة CC BY 4.0. مساحة لبنان في هذه البيانات 10,186 كيلومتراً مربعاً."
+
+# ---------------------------------------------------------------- نصوص قانونية
+- id: ccw-p3
+  type: legal
+  org: اللجنة الدولية للصليب الأحمر، قاعدة بيانات القانون الدولي الإنساني
+  title: "البروتوكول الثالث لاتفاقية الأسلحة التقليدية بشأن حظر أو تقييد استعمال الأسلحة المحرقة (1980)"
+  date: 1980-10-10
+  date_label: "1980"
+  url: "https://ihl-databases.icrc.org/en/ihl-treaties/ccw-protocol-iii-1980"
+  verify: read
+  points:
+    - "المادة 1: السلاح المحرق هو المصمَّم «أساساً» لإشعال النار أو إحداث حروق، ولا يشمل الذخائر التي لها آثار محرقة عرضية كالمضيئة والدخانية."
+    - "المادة 2 (4): يُحظر جعل الغابات وغيرها من أنواع الكساء النباتي هدفاً للهجوم بأسلحة محرقة، إلا إذا استُخدمت للتغطية أو الإخفاء أو كانت هي نفسها أهدافاً عسكرية."
+    - "117 دولة طرفاً. لبنان طرف منذ 5 نيسان 2017. إسرائيل طرف في الاتفاقية الأم وليست طرفاً في البروتوكول الثالث."
+  note: "قرأنا النص الإنكليزي. لم نحصل على النص العربي الرسمي، فالصياغة العربية هنا شرح وليست اقتباساً من النص ذي الحجية."
+
+- id: ccw-art8
+  type: legal
+  org: اللجنة الدولية للصليب الأحمر، قاعدة بيانات القانون الدولي الإنساني
+  title: "اتفاقية الأسلحة التقليدية (1980)، المادة 8: المراجعة والتعديل"
+  date: 1980-10-10
+  date_label: "1980"
+  url: "https://ihl-databases.icrc.org/en/ihl-treaties/ccw-1980"
+  verify: read
+  points:
+    - "يحق لأي طرف ملتزم ببروتوكول أن يقترح تعديله، ويُعقد مؤتمر إذا وافقت أغلبية لا تقل عن 18 طرفاً."
+    - "تعديلات البروتوكول لا يعتمدها إلا الأطراف الملتزمون به."
+
+- id: api-1977
+  type: legal
+  org: اللجنة الدولية للصليب الأحمر، قاعدة بيانات القانون الدولي الإنساني
+  title: "البروتوكول الإضافي الأول لاتفاقيات جنيف (1977)، المواد 35 (3) و54 و55"
+  date: 1977-06-08
+  date_label: "1977"
+  url: "https://ihl-databases.icrc.org/en/ihl-treaties/api-1977"
+  verify: read
+  points:
+    - "حظر وسائل القتال التي يُقصد بها أو يُتوقع منها أن تلحق بالبيئة الطبيعية أضراراً «بالغة واسعة الانتشار وطويلة الأمد» (شروط ثلاثة مجتمعة)."
+    - "حماية الأعيان التي لا غنى عنها لبقاء السكان المدنيين، ومنها المناطق الزراعية والمحاصيل."
+  note: "إسرائيل ليست طرفاً في البروتوكول الإضافي الأول، فلا تلزمها هذه المواد إلا بقدر ما تعكس عرفاً دولياً."
+
+- id: icrc-customary
+  type: legal
+  org: اللجنة الدولية للصليب الأحمر
+  title: "دراسة القانون الدولي الإنساني العرفي: القواعد 43 إلى 45 (البيئة الطبيعية) و84 و85 (الأسلحة المحرقة)"
+  date: 2005-01-01
+  date_label: "2005"
+  url: "https://ihl-databases.icrc.org/en/customary-ihl/v1/rule43"
+  verify: read
+  points:
+    - "القاعدة 43: لا يجوز مهاجمة أي جزء من البيئة الطبيعية ما لم يكن هدفاً عسكرياً، ويُحظر تدميره إلا لضرورة عسكرية قهرية."
+    - "القاعدة 84: عند استخدام أسلحة محرقة تُتخذ عناية خاصة لتجنب الخسائر العرضية في أرواح المدنيين والأضرار بالأعيان المدنية أو تقليلها."
+
+- id: icrc-guidelines-2020
+  type: legal
+  org: اللجنة الدولية للصليب الأحمر
+  title: "Guidelines on the Protection of the Natural Environment in Armed Conflict"
+  date: 2020-09-25
+  date_label: "2020"
+  url: "https://www.icrc.org/en/publication/4382"
+  verify: read
+  points:
+    - "القاعدة 23 تعيد صياغة حظر مهاجمة الغابات والكساء النباتي بالأسلحة المحرقة."
+
+- id: ecocide-def-2021
+  type: legal
+  org: فريق الخبراء المستقل المعني بالتعريف القانوني للإبادة البيئية (Stop Ecocide Foundation)
+  title: "التعريف المقترح لجريمة الإبادة البيئية (المادة 8 مكرر ثانياً المقترحة لنظام روما)"
+  date: 2021-06-22
+  date_label: "حزيران 2021"
+  url: "https://www.stopecocide.earth/legal-definition"
+  verify: read
+  points:
+    - "«أفعال غير مشروعة أو متهورة تُرتكب مع العلم بوجود احتمال كبير بأن تسبّب ضرراً جسيماً للبيئة، ويكون واسع الانتشار أو طويل الأمد»."
+    - "العتبة هنا أدنى من عتبة البروتوكول الإضافي الأول ونظام روما اللذين يشترطان اجتماع الصفات الثلاث."
+  note: "تعريف مقترح وليس قانوناً نافذاً. الترجمة العربية أعلاه ترجمتنا."
+
+- id: rome-statute
+  type: legal
+  org: اللجنة الدولية للصليب الأحمر، قاعدة بيانات القانون الدولي الإنساني
+  title: "نظام روما الأساسي للمحكمة الجنائية الدولية، المادتان 8 (2) (ب) (4) و12 (3)"
+  date: 1998-07-17
+  date_label: "1998"
+  url: "https://ihl-databases.icrc.org/en/ihl-treaties/icc-statute-1998/article-8"
+  verify: read
+  points:
+    - "جريمة حرب: تعمّد شنّ هجوم مع العلم بأنه سيسبّب ضرراً واسع الانتشار وطويل الأمد وبالغاً للبيئة الطبيعية يكون إفراطه واضحاً قياساً إلى الميزة العسكرية."
+    - "المادة 12 (3) تتيح لدولة غير طرف أن تقبل اختصاص المحكمة بإعلان. لبنان وإسرائيل ليسا طرفين، وقرار مجلس الوزراء اللبناني في 26 نيسان 2024 بإيداع إعلان جرى التراجع عنه بعد نحو شهر."

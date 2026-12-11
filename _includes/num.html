@@ -1,0 +1,3 @@
+{%- comment -%} يعرض عدداً صحيحاً بفاصلة الآلاف. الاستخدام: {% include num.html n=9237 %} {%- endcomment -%}
+{%- assign _s = include.n | round | append: "" -%}
+{%- if _s.size > 3 -%}{%- assign _cut = _s.size | minus: 3 -%}{{ _s | slice: 0, _cut }},{{ _s | slice: _cut, 3 }}{%- else -%}{{ _s }}{%- endif -%}

@@ -1,0 +1,18 @@
+---
+layout: default
+---
+<div class="wrap">
+  <header class="page-head">
+    {%- if page.kicker %}<p class="kicker">{{ page.kicker }}</p>{% endif %}
+    <h1>{{ page.title }}</h1>
+    {%- if page.lead %}<p class="lead">{{ page.lead }}</p>{% endif %}
+    {%- assign edit_path = page.edit_path | default: page.path %}
+    <p class="page-head__meta">
+      <a class="edit-link" href="https://github.com/{{ site.repository }}/edit/main/{{ edit_path }}">تعديل هذه الصفحة</a>
+      {%- if page.edit_hint %}<span class="muted"> ({{ page.edit_hint }})</span>{% endif %}
+    </p>
+  </header>
+  <div class="page-body">
+    {{ content }}
+  </div>
+</div>

@@ -1,0 +1,54 @@
+---
+layout: default
+---
+<div class="wrap wrap--narrow">
+  <p class="crumbs"><a href="{{ '/meetings/' | relative_url }}">الاجتماعات</a> <span aria-hidden="true">‹</span> محضر</p>
+  <header class="page-head">
+    <p class="kicker">محضر اجتماع {% include badge.html group="meeting" key=page.status %}</p>
+    <h1>{{ page.title }}</h1>
+    <dl class="meta-grid">
+      <div>
+        <dt>التاريخ</dt>
+        <dd>{% include date_ar.html date=page.date %}{% if page.time %}، {{ page.time }}{% endif %}</dd>
+      </div>
+      {%- if page.location %}
+      <div>
+        <dt>المكان / الوسيلة</dt>
+        <dd>{{ page.location }}</dd>
+      </div>
+      {%- endif %}
+      <div>
+        <dt>المشاركون</dt>
+        <dd>
+          {%- if page.participants and page.participants.size > 0 %}
+          <ul class="chip-list">
+            {%- for pid in page.participants %}
+            {%- assign person = site.data.participants | where: "id", pid | first %}
+            <li class="chip">{{ person.name | default: pid }}</li>
+            {%- endfor %}
+          </ul>
+          {%- else %}
+          <span class="muted">لم يُسجَّل بعد</span>
+          {%- endif %}
+        </dd>
+      </div>
+      {%- if page.absent and page.absent.size > 0 %}
+      <div>
+        <dt>المعتذرون</dt>
+        <dd>
+          <ul class="chip-list">
+            {%- for pid in page.absent %}
+            {%- assign person = site.data.participants | where: "id", pid | first %}
+            <li class="chip chip--muted">{{ person.name | default: pid }}</li>
+            {%- endfor %}
+          </ul>
+        </dd>
+      </div>
+      {%- endif %}
+    </dl>
+    <p class="page-head__meta"><a class="edit-link" href="https://github.com/{{ site.repository }}/edit/main/{{ page.path }}">تعديل هذا المحضر</a></p>
+  </header>
+  <div class="page-body prose">
+    {{ content }}
+  </div>
+</div>

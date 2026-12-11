@@ -1,0 +1,58 @@
+# سجل حوادث الفوسفور الأبيض المؤرَّخة التي أمكن ربطها ببلدة محددة.
+# level:
+#   verified  = تحقُّق بصري من منظمة دولية (العفو الدولية، هيومن رايتس ووتش) أو رصد أممي
+#   reported  = خبر منقول (الوكالة الوطنية للإعلام أو مصدر واحد)، لم نتحقق منه بصورة مستقلة
+# verify:
+#   read      = قرأ الفريق المصدر الأصلي مباشرة
+#   secondary = المعلومة مأخوذة من مصدر وسيط أو من مقتطف بحث ويجب فتح الأصل قبل النشر
+# date_approx: true عندما يكون التاريخ تقريبياً (± يوم).
+- {id: wp01, date: 2023-10-10, loc: meri, level: verified, verify: read, source: amnesty-2023,
+   what: "مقطعا فيديو تحققت منهما منظمة العفو الدولية يظهران سقوط أسافين لباد مشتعلة وإشعالها حرائق واسعة في محيط البلدة."}
+- {id: wp02, date: 2023-10-10, loc: dhayra, level: verified, verify: read, source: amnesty-2023,
+   what: "لقطات صحافية تحققت منها منظمة العفو الدولية لقصف بذخائر الفوسفور الأبيض."}
+- {id: wp03, date: 2023-10-13, loc: dhayra, level: verified, verify: read, source: amnesty-2023,
+   what: "فيديو مؤرخ في 13 تشرين الأول تحققت منه منظمة العفو الدولية."}
+- {id: wp04, date: 2023-10-15, loc: aita, level: verified, verify: read, source: amnesty-2023,
+   what: "فيديو وخمس صور تُظهر على الأرجح مزيجاً من قذائف الفوسفور الأبيض وقذائف مدفعية شديدة الانفجار."}
+- {id: wp05, date: 2023-10-15, loc: boustane, level: verified, verify: read, source: hrw-2024-06,
+   what: "تفجير جوي فوق مبانٍ سكنية؛ إدخال شخصين إلى المستشفى بحسب هيومن رايتس ووتش."}
+- {id: wp06, date: 2023-10-16, loc: dhayra, level: verified, verify: read, source: amnesty-2023,
+   what: "الهجوم الأبرز: إصابة 9 مدنيين على الأقل، منازل بقيت مشتعلة يومين، وبقايا عادت إلى الاشتعال بعد 9 أيام. طالبت العفو الدولية بالتحقيق فيه كجريمة حرب."}
+- {id: wp07, date: 2023-10-17, loc: kfarkila, level: verified, verify: read, source: aljazeera-2024-03,
+   what: "عيّنات جمعها باحث من الجامعة الأميركية في بيروت في 10 تشرين الثاني من قذائف سقطت في هذا التاريخ، وبقيت قابلة للاشتعال بعد أسابيع وبعد هطول المطر."}
+- {id: wp08, date: 2023-11-12, loc: kfarkila, level: verified, verify: read, source: hrw-2024-06,
+   what: "أسافين مشتعلة سقطت مباشرة على مبانٍ سكنية."}
+- {id: wp09, date: 2023-11-12, loc: mays, level: verified, verify: read, source: hrw-2024-06,
+   what: "أسافين مشتعلة سقطت مباشرة على مبانٍ سكنية."}
+- {id: wp10, date: 2024-01-14, loc: kfarkila, level: verified, verify: read, source: hrw-2024-06,
+   what: "أسافين مشتعلة سقطت مباشرة على مبانٍ سكنية."}
+- {id: wp11, date: 2024-01-31, loc: kfarkila, level: verified, verify: read, source: hrw-2024-06,
+   what: "أسافين مشتعلة سقطت مباشرة على مبانٍ سكنية."}
+- {id: wp12, date: 2024-03-03, loc: deiraames, level: verified, verify: secondary, source: unsg-2024-548,
+   what: "أول ثلاث مرات على الأقل رصدت فيها اليونيفيل استخدام ذخائر الفوسفور الأبيض بين 21 شباط و20 حزيران 2024 (قرب دير عامص)."}
+- {id: wp13, date: 2024-03-04, loc: markaba, level: verified, verify: read, source: hrw-2024-06,
+   what: "أسافين مشتعلة سقطت مباشرة على مبانٍ سكنية."}
+- {id: wp14, date: 2024-04-03, loc: aita, level: verified, verify: read, source: hrw-2024-06,
+   what: "أسافين مشتعلة سقطت مباشرة على مبانٍ سكنية."}
+- {id: wp15, date: 2025-03-28, date_approx: true, loc: khiam, level: reported, verify: secondary, source: media-relay,
+   what: "قذائف فوسفورية على الأطراف الشرقية للبلدة بعد وقف إطلاق النار (خبر إعلامي)."}
+- {id: wp16, date: 2025-11-25, loc: rmeish, level: reported, verify: secondary, source: nna-relay,
+   what: "قذائف فوسفورية بين رميش ويارون بحسب الوكالة الوطنية للإعلام."}
+- {id: wp17, date: 2026-03-03, loc: yohmor, level: verified, verify: read, source: hrw-2026-03,
+   what: "قذيفتان مدفعيتان على الأقل انفجرتا جواً فوق حي سكني؛ حرائق في منزلين وسيارة؛ 8 صور حُدّد موقعها الجغرافي."}
+- {id: wp18, date: 2026-04-12, loc: bintjbeil, level: reported, verify: secondary, source: media-relay,
+   what: "مصدر أمني لبناني: قصف البلدة المحاصرة بغارات وقذائف مدفعية وقنابل فوسفورية."}
+- {id: wp19, date: 2026-05-05, loc: kounine, level: reported, verify: secondary, source: nna-relay,
+   what: "قصف كونين وبيت ياحون بقذائف مدفعية فوسفورية بحسب الوكالة الوطنية للإعلام."}
+- {id: wp20, date: 2026-05-18, loc: arnoun, level: reported, verify: secondary, source: nna-relay,
+   what: "قذائف فوسفورية على البلدة بحسب الوكالة الوطنية للإعلام."}
+- {id: wp21, date: 2026-08-16, loc: alitaher, level: reported, verify: secondary, source: media-relay,
+   what: "قصف مدفعي بقذائف فوسفورية (خبر منقول عن مصدر إعلامي واحد)."}
+- {id: wp22, date: 2026-08-22, loc: kfarrumman, level: reported, verify: secondary, source: nna-relay,
+   what: "قصف مركّز حتى الفجر على أطراف دوحة كفررمان ومحيط تلة الدبشة وحرج علي الطاهر بقذائف فوسفورية."}
+- {id: wp23, date: 2026-08-26, date_approx: true, loc: banihayyan, level: reported, verify: secondary, source: media-relay,
+   what: "مصدر عسكري ميداني لبناني: قصف بالفوسفور الأبيض سبّب حرائق كبيرة وأضراراً في أراضٍ زراعية وأحراج."}
+- {id: wp24, date: 2026-09-25, loc: zawtar, level: reported, verify: secondary, source: nna-relay,
+   what: "قذائف فوسفورية على أطراف النبطية الفوقا وزوطر الشرقية وعين السماحية بحسب الوكالة الوطنية للإعلام."}
+- {id: wp25, date: 2026-10-07, date_approx: true, loc: zawtar, level: reported, verify: secondary, source: media-relay,
+   what: "قصف فوسفوري ليلاً على البلدة (خبر صحافي محلي)."}

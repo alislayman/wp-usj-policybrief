@@ -1,0 +1,40 @@
+---
+layout: default
+---
+{%- comment -%} تخطيط القراءة: للمقترح ولورقة السياسات. {%- endcomment -%}
+<div class="wrap wrap--doc">
+  <div class="doc-bar no-print">
+    <div class="doc-bar__status">
+      {%- if page.status %}
+      <span class="doc-bar__label">الحالة:</span>
+      {% include badge.html group="brief" key=page.status %}
+      {%- endif %}
+      {%- if page.version %}<span class="doc-bar__item">الإصدار {{ page.version }}</span>{% endif %}
+      {%- if page.updated %}<span class="doc-bar__item">آخر تحديث: {% include date_ar.html date=page.updated %}</span>{% endif %}
+    </div>
+    <div class="doc-bar__actions">
+      {%- if page.download %}<a class="btn btn--ghost" href="{{ page.download | relative_url }}">تنزيل Word</a>{% endif %}
+      <button class="btn btn--ghost" type="button" onclick="window.print()">طباعة / PDF</button>
+      <a class="btn btn--ghost" href="https://github.com/{{ site.repository }}/edit/main/{{ page.path }}">تعديل</a>
+    </div>
+  </div>
+
+  <article class="doc{% if page.compact %} doc--compact{% endif %}">
+    <header class="doc__head">
+      {%- if page.series %}<p class="doc__series">{{ page.series }}</p>{% endif %}
+      {%- if page.genre %}<p class="doc__genre">{{ page.genre }}</p>{% endif %}
+      <h1 class="doc__title">{{ page.doc_title | default: page.title }}</h1>
+      {%- if page.subtitle %}<p class="doc__subtitle">{{ page.subtitle }}</p>{% endif %}
+      {%- if page.authors %}<p class="doc__authors">إعداد: {{ page.authors }}</p>{% endif %}
+      {%- if page.year %}<p class="doc__year">{{ page.year }}</p>{% endif %}
+    </header>
+    <div class="doc__body">
+      {{ content }}
+    </div>
+  </article>
+  {%- if page.appendix %}
+  <div class="doc-appendix no-print">
+    {% include {{ page.appendix }} %}
+  </div>
+  {%- endif %}
+</div>

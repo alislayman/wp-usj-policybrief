@@ -1,0 +1,17 @@
+# روابط شريط التنقل. لإضافة صفحة جديدة أضف سطراً هنا.
+- title: الرئيسية
+  url: /
+- title: المقترح
+  url: /proposal/
+- title: الخطوات والمهام
+  url: /tasks/
+- title: الجدول الزمني
+  url: /timeline/
+- title: المشاركون
+  url: /team/
+- title: الاجتماعات
+  url: /meetings/
+- title: ورقة السياسات
+  url: /brief/
+- title: الأدلة والبيانات
+  url: /evidence/

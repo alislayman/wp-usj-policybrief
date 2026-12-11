@@ -1,0 +1,4 @@
+{%- comment -%} يعرض التاريخ بصيغة: 10 كانون الأول 2026. الاستخدام: {% include date_ar.html date=some_date %} {%- endcomment -%}
+{%- assign _months = "كانون الثاني,شباط,آذار,نيسان,أيار,حزيران,تموز,آب,أيلول,تشرين الأول,تشرين الثاني,كانون الأول" | split: "," -%}
+{%- assign _m = include.date | date: "%-m" | minus: 1 -%}
+{{- include.date | date: "%-d" }} {{ _months[_m] }} {{ include.date | date: "%Y" -}}

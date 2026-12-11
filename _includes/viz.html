@@ -1,0 +1,16 @@
+{%- comment -%} رسم بياني من ملف _data/fire_stats.json. الاستخدام: {% include viz.html key="annual_zone" sub="..." note="..." %} {%- endcomment -%}
+{%- assign _c = site.data.fire_stats.charts[include.key] -%}
+<figure class="viz" data-viz="columns" data-view="chart">
+  <div class="viz__head">
+    <div>
+      <h3 class="viz__title">{{ _c.title }}</h3>
+      {%- if include.sub %}<p class="viz__sub">{{ include.sub }}</p>{% endif %}
+    </div>
+    <button class="viz__toggle" type="button" aria-pressed="false">عرض الجدول</button>
+  </div>
+  <ul class="viz__legend"></ul>
+  <div class="viz__plot"></div>
+  <div class="viz__table"></div>
+  {%- if include.note %}<p class="viz__note">{{ include.note }}</p>{% endif %}
+  <script type="application/json">{{ _c | jsonify }}</script>
+</figure>

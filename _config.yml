@@ -1,0 +1,43 @@
+# إعدادات الموقع (GitHub Pages / Jekyll)
+title: "أما آن أوان تحريم الفوسفور الأبيض؟"
+tagline: "منصة متابعة ورقة السياسات"
+description: "منصة عمل فريق ورقة السياسات حول الفوسفور الأبيض وحرائق جنوب لبنان، ضمن سلسلة «الحرب على المناخ» في جامعة القديس يوسف في بيروت."
+lang: ar
+url: "https://alislayman.github.io"
+baseurl: "/wp-usj-policybrief"
+repository: "alislayman/wp-usj-policybrief"
+timezone: Asia/Beirut
+# إظهار الاجتماعات المقترحة ذات التاريخ المستقبلي
+future: true
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+  hard_wrap: false
+
+collections:
+  meetings:
+    output: true
+    permalink: /meetings/:name/
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: page
+  - scope:
+      path: ""
+      type: meetings
+    values:
+      layout: meeting
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - scripts
+  - data/raw
+  - vendor
+  - node_modules
+  - "_meetings/_template.md"

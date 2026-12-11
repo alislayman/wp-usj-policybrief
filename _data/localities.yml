@@ -1,0 +1,31 @@
+# بلدات مرجعية للتحليل المكاني (مراكز تقريبية للبلدات، لا حدودها العقارية).
+# hrw17: البلديات الـ17 التي تحققت هيومن رايتس ووتش من استخدام الفوسفور الأبيض فيها
+# بين تشرين الأول 2023 وحزيران 2024 (الأسماء مقروءة من خريطة المنظمة).
+# airburst: البلدات الخمس التي وُثّق فيها تفجير جوي فوق مناطق سكنية مأهولة.
+- {id: alma, name: "علما الشعب", en: "Alma al-Chaab", district: "صور", lat: 33.1030, lon: 35.1820, hrw17: true}
+- {id: dhayra, name: "الضهيرة", en: "Dhayra", district: "صور", lat: 33.1016, lon: 35.2270, hrw17: true}
+- {id: boustane, name: "البستان", en: "Boustane", district: "صور", lat: 33.0999, lon: 35.2562, hrw17: true, airburst: true}
+- {id: aita, name: "عيتا الشعب", en: "Aita al-Chaab", district: "بنت جبيل", lat: 33.0987, lon: 35.3406, hrw17: true, airburst: true}
+- {id: rmeish, name: "رميش", en: "Rmeish", district: "بنت جبيل", lat: 33.0790, lon: 35.3680, hrw17: true}
+- {id: yaroun, name: "يارون", en: "Yaroun", district: "بنت جبيل", lat: 33.0806, lon: 35.4223, hrw17: true}
+- {id: blida, name: "بليدا", en: "Blida", district: "مرجعيون", lat: 33.1400, lon: 35.5150, hrw17: true}
+- {id: mays, name: "ميس الجبل", en: "Mays al-Jabal", district: "مرجعيون", lat: 33.1700, lon: 35.5245, hrw17: true, airburst: true}
+- {id: houla, name: "حولا", en: "Houla", district: "مرجعيون", lat: 33.2100, lon: 35.5160, hrw17: true}
+- {id: markaba, name: "مركبا", en: "Markaba", district: "مرجعيون", lat: 33.2348, lon: 35.5167, hrw17: true, airburst: true}
+- {id: adaisseh, name: "العديسة", en: "Adaisseh", district: "مرجعيون", lat: 33.2547, lon: 35.5459, hrw17: true}
+- {id: kfarkila, name: "كفركلا", en: "Kafr Kila", district: "مرجعيون", lat: 33.2832, lon: 35.5587, hrw17: true, airburst: true}
+- {id: burjmuluk, name: "برج الملوك", en: "Bourj al-Molouk", district: "مرجعيون", lat: 33.3229, lon: 35.5630, hrw17: true}
+- {id: khiam, name: "الخيام", en: "Khiam", district: "مرجعيون", lat: 33.3275, lon: 35.6079, hrw17: true}
+- {id: meri, name: "الماري", en: "El Meri", district: "حاصبيا", lat: 33.3207, lon: 35.6424, hrw17: true}
+- {id: kfarchouba, name: "كفرشوبا", en: "Kfarchouba", district: "حاصبيا", lat: 33.3281, lon: 35.6925, hrw17: true}
+- {id: shebaa, name: "شبعا", en: "Shebaa", district: "حاصبيا", lat: 33.3486, lon: 35.7486, hrw17: true}
+- {id: deiraames, name: "دير عامص", en: "Deir Aames", district: "صور", lat: 33.1971, lon: 35.3386}
+- {id: yohmor, name: "يحمر الشقيف", en: "Yohmor", district: "النبطية", lat: 33.3125, lon: 35.5175}
+- {id: arnoun, name: "أرنون", en: "Arnoun", district: "النبطية", lat: 33.3333, lon: 35.5333}
+- {id: zawtar, name: "زوطر الشرقية", en: "Zawtar al-Sharqiyah", district: "النبطية", lat: 33.3258, lon: 35.4761}
+- {id: alitaher, name: "تلة علي الطاهر", en: "Ali al-Taher", district: "النبطية", lat: 33.3724, lon: 35.5148}
+- {id: kfarrumman, name: "كفررمان", en: "Kfar Rumman", district: "النبطية", lat: 33.3898, lon: 35.5033}
+- {id: nabatiehfawqa, name: "النبطية الفوقا", en: "Nabatieh al-Fawqa", district: "النبطية", lat: 33.3830, lon: 35.5050, approx: true}
+- {id: banihayyan, name: "بني حيان", en: "Bani Hayyan", district: "مرجعيون", lat: 33.2435, lon: 35.4925}
+- {id: bintjbeil, name: "بنت جبيل", en: "Bint Jbeil", district: "بنت جبيل", lat: 33.1203, lon: 35.4325}
+- {id: kounine, name: "كونين", en: "Kounine", district: "بنت جبيل", lat: 33.1504, lon: 35.4390}

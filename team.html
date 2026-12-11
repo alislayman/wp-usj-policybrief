@@ -1,0 +1,41 @@
+---
+title: المشاركون
+permalink: /team/
+lead: فريق الورقة مكوَّن من أربعة مشاركين بخلفيات متكاملة في الصحافة والاقتصاد والقانون البيئي والجيولوجيا البيئية.
+edit_path: _data/participants.yml
+edit_hint: تُحدَّث البيانات من ملف participants.yml
+---
+<section class="section">
+  <div class="people">
+    {%- for p in site.data.participants %}
+    {%- assign open_tasks = 0 -%}{%- assign done_tasks = 0 -%}
+    {%- for ph in site.data.tasks -%}{%- for t in ph.tasks -%}
+      {%- if t.owners contains p.id or t.owners contains "all" -%}
+        {%- if t.status == "done" -%}{%- assign done_tasks = done_tasks | plus: 1 -%}{%- else -%}{%- assign open_tasks = open_tasks | plus: 1 -%}{%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}{%- endfor %}
+    <article class="person{% if p.lead %} person--lead{% endif %}">
+      <div class="person__top">
+        <div class="person__avatar" aria-hidden="true">{{ p.initial }}</div>
+        <div>
+          <h2 class="person__name">{{ p.name }}</h2>
+          <p class="person__role">{{ p.role }}</p>
+        </div>
+      </div>
+      <p class="person__bg">{{ p.background }}</p>
+      <h4>محاور العمل المقترحة</h4>
+      <ul>
+        {%- for f in p.focus %}
+        <li>{{ f }}</li>
+        {%- endfor %}
+      </ul>
+      <p class="card__meta">المهام: {{ open_tasks }} مفتوحة، {{ done_tasks }} منجزة · <a href="{{ '/tasks/' | relative_url }}">عرض المهام</a></p>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+
+<div class="callout">
+  <p class="callout__title">ملاحظة حول الخصوصية</p>
+  <p>هذا الموقع والمستودع عامّان، لذلك لا تُنشر هنا عناوين البريد الإلكتروني ولا أرقام الهواتف. بيانات التواصل محفوظة لدى منسّق الفريق. توزيع محاور العمل أعلاه مُقترح ويُثبَّت في اجتماع الانطلاق.</p>
+</div>

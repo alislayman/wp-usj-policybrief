@@ -1,0 +1,62 @@
+---
+title: الجدول الزمني
+permalink: /timeline/
+lead: محطات العمل من إطلاق المنصة حتى التسليم النهائي. يُحدَّث هذا الجدول باستمرار.
+edit_path: _data/timeline.yml
+edit_hint: يُحدَّث من ملف البيانات timeline.yml
+---
+{%- assign now_s = site.time | date: "%s" | plus: 0 -%}
+{%- assign items = site.data.timeline | sort: "date" -%}
+{%- assign n_total = items | size -%}
+{%- assign n_done = items | where: "status", "done" | size -%}
+{%- assign next = nil -%}
+{%- for it in items -%}{%- if it.status != "done" and next == nil -%}{%- assign next = it -%}{%- endif -%}{%- endfor -%}
+{%- assign type_labels = "milestone:محطة,meeting:اجتماع,deliverable:تسليم" | split: "," -%}
+
+<section class="section">
+  <div class="tiles">
+    <div class="tile">
+      <p class="tile__label">المحطات المنجزة</p>
+      <p class="tile__value">{{ n_done }} <small>من {{ n_total }}</small></p>
+    </div>
+    {%- if next %}
+    <div class="tile tile--accent">
+      <p class="tile__label">المحطة التالية</p>
+      <p class="tile__value" style="font-size:1.25rem">{{ next.title }}</p>
+      <p class="tile__note">{% include date_ar.html date=next.date %}</p>
+    </div>
+    {%- endif %}
+    {%- assign last = items | last %}
+    <div class="tile">
+      <p class="tile__label">الموعد النهائي المقترح</p>
+      <p class="tile__value" style="font-size:1.25rem">{% include date_ar.html date=last.date %}</p>
+      <p class="tile__note">{{ last.title }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <ol class="tl">
+    {%- for it in items %}
+    {%- assign st = it.status -%}
+    {%- if st == "upcoming" -%}
+      {%- assign d_s = it.date | date: "%s" | plus: 86400 -%}
+      {%- if d_s < now_s -%}{%- assign st = "late" -%}{%- endif -%}
+    {%- endif %}
+    <li class="tl__item is-{{ st }}">
+      <span class="tl__dot" aria-hidden="true"></span>
+      <div class="tl__card">
+        <div class="tl__date">
+          <span>{% include date_ar.html date=it.date %}</span>
+          {% include badge.html group="milestone" key=st %}
+          {%- for tl in type_labels %}{% assign pair = tl | split: ":" %}{% if pair[0] == it.type %}<span class="tag">{{ pair[1] }}</span>{% endif %}{% endfor %}
+        </div>
+        <h2 class="tl__title">{{ it.title }}</h2>
+        {%- if it.desc %}<p class="tl__desc">{{ it.desc }}</p>{% endif %}
+      </div>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+
+<p class="muted small">المواعيد غير المنجزة مُقترحة. المحطة التي يمرّ تاريخها من دون تعليمها «تمّت» تظهر تلقائياً بحالة «متأخرة» عند البناء التالي للموقع.</p>

@@ -1,0 +1,97 @@
+---
+title: الخطوات والمهام
+permalink: /tasks/
+lead: مراحل العمل على الورقة والمهام داخل كل مرحلة، مع المسؤول عن كل مهمة وموعدها وحالتها.
+edit_path: _data/tasks.yml
+edit_hint: تُحدَّث المهام من ملف البيانات tasks.yml
+---
+{%- assign total = 0 -%}{%- assign done = 0 -%}{%- assign doing = 0 -%}{%- assign blocked = 0 -%}
+{%- for ph in site.data.tasks -%}{%- for t in ph.tasks -%}
+  {%- assign total = total | plus: 1 -%}
+  {%- if t.status == "done" -%}{%- assign done = done | plus: 1 -%}{%- endif -%}
+  {%- if t.status == "doing" -%}{%- assign doing = doing | plus: 1 -%}{%- endif -%}
+  {%- if t.status == "blocked" -%}{%- assign blocked = blocked | plus: 1 -%}{%- endif -%}
+{%- endfor -%}{%- endfor -%}
+{%- assign pct = done | times: 100 | divided_by: total -%}
+{%- assign now_s = site.time | date: "%s" | plus: 0 -%}
+
+<section class="section">
+  <div class="tiles">
+    <div class="tile">
+      <p class="tile__label">المهام المنجزة</p>
+      <p class="tile__value">{{ done }} <small>من {{ total }}</small></p>
+      <div class="progress" style="margin-top:.5rem">
+        <div class="progress__track" role="img" aria-label="نسبة الإنجاز {{ pct }}%"><div class="progress__bar" style="width: {{ pct }}%"></div></div>
+        <span class="progress__label">{{ pct }}%</span>
+      </div>
+    </div>
+    <div class="tile">
+      <p class="tile__label">قيد التنفيذ</p>
+      <p class="tile__value">{{ doing }}</p>
+    </div>
+    <div class="tile">
+      <p class="tile__label">لم تبدأ</p>
+      <p class="tile__value">{{ total | minus: done | minus: doing | minus: blocked }}</p>
+    </div>
+    <div class="tile">
+      <p class="tile__label">متعثرة</p>
+      <p class="tile__value">{{ blocked }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  {%- for ph in site.data.tasks %}
+  {%- assign ph_total = ph.tasks | size -%}
+  {%- assign ph_done = ph.tasks | where: "status", "done" | size -%}
+  {%- assign ph_pct = ph_done | times: 100 | divided_by: ph_total %}
+  <div class="phase">
+    <div class="phase__head">
+      <div>
+        <h2 class="phase__title">{{ ph.phase }}</h2>
+        {%- if ph.start and ph.end %}
+        <span class="phase__dates">{% include date_ar.html date=ph.start %} إلى {% include date_ar.html date=ph.end %}</span>
+        {%- endif %}
+      </div>
+      <div class="progress">
+        <div class="progress__track" role="img" aria-label="أُنجز {{ ph_done }} من {{ ph_total }}"><div class="progress__bar" style="width: {{ ph_pct }}%"></div></div>
+        <span class="progress__label">{{ ph_done }} / {{ ph_total }}</span>
+      </div>
+    </div>
+    <ul class="task-list">
+      {%- for t in ph.tasks %}
+      {%- assign overdue = false -%}
+      {%- if t.due and t.status != "done" -%}
+        {%- assign due_s = t.due | date: "%s" | plus: 86400 -%}
+        {%- if due_s < now_s -%}{%- assign overdue = true -%}{%- endif -%}
+      {%- endif %}
+      <li class="task is-{{ t.status }}">
+        <div>{% include badge.html group="task" key=t.status %}</div>
+        <div>
+          <p class="task__title">{{ t.title }}</p>
+          {%- if t.note %}<p class="task__note">{{ t.note }}</p>{% endif %}
+        </div>
+        <div class="task__meta">
+          <ul class="chip-list">
+            {%- for o in t.owners %}
+            {%- if o == "all" %}
+            <li class="chip">الفريق كاملاً</li>
+            {%- else %}
+            {%- assign person = site.data.participants | where: "id", o | first %}
+            <li class="chip">{{ person.name | split: " " | first | default: o }}</li>
+            {%- endif %}
+            {%- endfor %}
+          </ul>
+          {%- if t.due %}
+          <span class="task__due">{% include date_ar.html date=t.due %}</span>
+          {%- endif %}
+          {%- if overdue %}<span class="badge badge--bad">تجاوزت الموعد</span>{% endif %}
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+  {%- endfor %}
+</section>
+
+<p class="muted small">المواعيد غير المنجزة مُقترحة وتُعدَّل بعد اجتماع الانطلاق. تُحتسب «تجاوزت الموعد» بحسب تاريخ آخر بناء للموقع.</p>

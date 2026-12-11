@@ -1,0 +1,1866 @@
+{
+ "generated": "2026-12-11",
+ "zone": {
+  "area_km2_digitised": 583,
+  "area_km2_april19": 507,
+  "area_km2_pilots": 23.7,
+  "area_km2_primary": 637,
+  "pct_of_lebanon": 6.3,
+  "lebanon_km2": 10186
+ },
+ "kpi": {
+  "base_zone": 25,
+  "base_sd": 15,
+  "base_max": 53,
+  "base_share": 4.8,
+  "zone_2023": 119,
+  "zone_2024": 397,
+  "zone_2025": 41,
+  "ratio_2024": 15.7,
+  "ratio_2023": 4.7,
+  "share_2024": 34.3,
+  "share_2023": 20.2,
+  "leb_2024": 1159,
+  "south_2024": 729,
+  "war1_zone": 479,
+  "war1_leb": 1273,
+  "war1_base": 33,
+  "war1_ratio": 14.6,
+  "war1_share": 37.6,
+  "war1_ba_zone": 9667,
+  "war1_ba_total": 16834,
+  "ba_2024_zone": 9237,
+  "ba_2024_total": 16358,
+  "ba_2024_share": 56.5,
+  "ba_2026_zone": 6401,
+  "ba_2026_total": 9260,
+  "ba_2026_share": 69.1,
+  "ba_2026_south_share": 94.7,
+  "ba_2026_fires": 392,
+  "ba_2026_fires_zone": 200,
+  "ba_base_zone": 147,
+  "ba_base_total": 2117,
+  "ba_2026_ratio": 43.5,
+  "ba_2024_ratio": 62.8,
+  "ba_zone_pct_of_zone_2026": 10.0,
+  "ba_zone_pct_of_zone_2024": 14.5,
+  "ba_two_wars_zone": 16690,
+  "ba_last": "2026-10-25",
+  "hs_first": "2025-12-14",
+  "hs_last": "2026-11-26",
+  "hs_2026_viirs": 1492,
+  "hs_2026_zone": 573,
+  "hs_2026_zone_share": 38.4,
+  "hs_2026_south": 1079,
+  "hs_2026_south_share": 72.3,
+  "hrw_war": 60,
+  "hrw_base": 6.3,
+  "hrw_base_max": 18,
+  "hrw_ratio": 9.5,
+  "hrw_rest_war": 36,
+  "hrw_rest_base": 5.4,
+  "hrw_rest_ratio": 6.7,
+  "hrw_circle_km2": 387,
+  "radius_km": 3.0,
+  "p1_zone": 195,
+  "p1_base": 23.9,
+  "p1_ratio": 8.2,
+  "p1_ba_zone": 5410,
+  "p1_ba_south": 6167,
+  "oct23_zone": 81,
+  "oct23_base": 6.4,
+  "oct23_base_max": 20,
+  "oct23_ratio": 12.7,
+  "oct23_ba_zone": 430,
+  "ba_union_zone": 14701,
+  "ba_union_pct": 23.1,
+  "ba_geom_sum_zone": 16597,
+  "firms_dropped_outside": {
+   "viirs-snpp": 39,
+   "viirs-jpss1": 21,
+   "modis": 10
+  }
+ },
+ "match": {
+  "verified": 15,
+  "verified_hit": 0,
+  "verified_hit_hotspot": 0,
+  "reported": 10,
+  "reported_hit": 2,
+  "mean_base_rate_verified": 0.5,
+  "mean_base_rate_all": 0.9
+ },
+ "charts": {
+  "annual_zone": {
+   "title": "نقاط الحرائق النشطة سنوياً داخل منطقة الخط الأصفر، 2012 إلى 2025",
+   "categories": [
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "series": [
+    {
+     "name": "نقاط حرائق نشطة",
+     "color": "1",
+     "values": [
+      17,
+      24,
+      10,
+      21,
+      38,
+      13,
+      9,
+      41,
+      39,
+      53,
+      14,
+      119,
+      397,
+      41
+     ]
+    }
+   ],
+   "highlight": [
+    11,
+    12
+   ],
+   "highlightName": "سنتا الحرب الأولى (2023 و2024)",
+   "restName": "باقي السنوات",
+   "ref": {
+    "value": 25,
+    "label": "متوسط 2012 إلى 2022"
+   },
+   "unit": "نقطة حرارية (VIIRS S-NPP)",
+   "catLabel": "السنة",
+   "valueName": "نقاط الحرائق"
+  },
+  "war1_months": {
+   "title": "نقاط الحرائق شهرياً داخل المنطقة خلال الحرب الأولى مقابل متوسط الشهر نفسه في 2012 إلى 2022",
+   "categories": [
+    "تشرين الأول 2023",
+    "تشرين الثاني 2023",
+    "كانون الأول 2023",
+    "كانون الثاني 2024",
+    "شباط 2024",
+    "آذار 2024",
+    "نيسان 2024",
+    "أيار 2024",
+    "حزيران 2024",
+    "تموز 2024",
+    "آب 2024",
+    "أيلول 2024",
+    "تشرين الأول 2024",
+    "تشرين الثاني 2024"
+   ],
+   "tickLabels": [
+    "10/23",
+    "11/23",
+    "12/23",
+    "1/24",
+    "2/24",
+    "3/24",
+    "4/24",
+    "5/24",
+    "6/24",
+    "7/24",
+    "8/24",
+    "9/24",
+    "10/24",
+    "11/24"
+   ],
+   "series": [
+    {
+     "name": "متوسط الشهر نفسه 2012 إلى 2022",
+     "color": "muted",
+     "values": [
+      4.1,
+      2.5,
+      0.5,
+      0.5,
+      0.1,
+      0.4,
+      0.4,
+      1.4,
+      2.1,
+      6.0,
+      3.3,
+      4.3,
+      4.1,
+      2.5
+     ]
+    },
+    {
+     "name": "الزيادة فوق المتوسط",
+     "color": "1",
+     "values": [
+      76.9,
+      0,
+      0.5,
+      0,
+      0,
+      0,
+      0.6,
+      7.6,
+      48.9,
+      3.0,
+      28.7,
+      36.7,
+      240.9,
+      6.5
+     ]
+    }
+   ],
+   "unit": "نقطة حرارية (VIIRS S-NPP)",
+   "catLabel": "الشهر"
+  },
+  "ba_years": {
+   "title": "المساحة المحترقة سنوياً في لبنان بحسب EFFIS، 2019 إلى 2026",
+   "categories": [
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "series": [
+    {
+     "name": "داخل منطقة الخط الأصفر",
+     "color": "1",
+     "values": [
+      199,
+      386,
+      2,
+      2,
+      528,
+      9237,
+      524,
+      6401
+     ]
+    },
+    {
+     "name": "باقي لبنان",
+     "color": "2",
+     "values": [
+      2117,
+      2905,
+      2611,
+      247,
+      1361,
+      7121,
+      2627,
+      2859
+     ]
+    }
+   ],
+   "unit": "هكتار",
+   "catLabel": "السنة"
+  },
+  "hs_2026": {
+   "title": "نقاط الحرائق النشطة شهرياً في لبنان بحسب EFFIS، داخل المنطقة وخارجها",
+   "categories": [
+    "كانون الأول 2025",
+    "كانون الثاني 2026",
+    "شباط 2026",
+    "آذار 2026",
+    "نيسان 2026",
+    "أيار 2026",
+    "حزيران 2026",
+    "تموز 2026",
+    "آب 2026",
+    "أيلول 2026",
+    "تشرين الأول 2026",
+    "تشرين الثاني 2026"
+   ],
+   "tickLabels": [
+    "12/25",
+    "1/26",
+    "2/26",
+    "3/26",
+    "4/26",
+    "5/26",
+    "6/26",
+    "7/26",
+    "8/26",
+    "9/26",
+    "10/26",
+    "11/26"
+   ],
+   "events": [
+    {
+     "at": 3,
+     "label": "2 آذار: اندلاع الحرب"
+    },
+    {
+     "at": 4,
+     "label": "19 نيسان: خريطة الخط الأصفر"
+    },
+    {
+     "at": 6,
+     "label": "19 حزيران: وقف إطلاق النار"
+    }
+   ],
+   "series": [
+    {
+     "name": "داخل منطقة الخط الأصفر",
+     "color": "1",
+     "values": [
+      1,
+      0,
+      0,
+      0,
+      2,
+      7,
+      81,
+      131,
+      270,
+      67,
+      11,
+      4
+     ]
+    },
+    {
+     "name": "باقي لبنان",
+     "color": "2",
+     "values": [
+      11,
+      4,
+      3,
+      8,
+      10,
+      24,
+      105,
+      221,
+      299,
+      176,
+      50,
+      19
+     ]
+    }
+   ],
+   "unit": "نقطة حرارية (VIIRS، ثلاثة أقمار)",
+   "catLabel": "الشهر"
+  },
+  "ba_2026": {
+   "title": "المساحة المحترقة شهرياً في لبنان عام 2026 بحسب EFFIS",
+   "categories": [
+    "كانون الثاني",
+    "شباط",
+    "آذار",
+    "نيسان",
+    "أيار",
+    "حزيران",
+    "تموز",
+    "آب",
+    "أيلول",
+    "تشرين الأول"
+   ],
+   "tickLabels": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "series": [
+    {
+     "name": "داخل منطقة الخط الأصفر",
+     "color": "1",
+     "values": [
+      0,
+      0,
+      3,
+      0,
+      31,
+      1147,
+      2126,
+      2340,
+      583,
+      172
+     ]
+    },
+    {
+     "name": "باقي لبنان",
+     "color": "2",
+     "values": [
+      0,
+      0,
+      13,
+      0,
+      40,
+      641,
+      938,
+      997,
+      200,
+      29
+     ]
+    }
+   ],
+   "unit": "هكتار",
+   "catLabel": "الشهر (2026)"
+  }
+ },
+ "tables": {
+  "annual": [
+   {
+    "year": 2012,
+    "zone": 17,
+    "south_rest": 146,
+    "rest": 226
+   },
+   {
+    "year": 2013,
+    "zone": 24,
+    "south_rest": 161,
+    "rest": 508
+   },
+   {
+    "year": 2014,
+    "zone": 10,
+    "south_rest": 71,
+    "rest": 309
+   },
+   {
+    "year": 2015,
+    "zone": 21,
+    "south_rest": 126,
+    "rest": 297
+   },
+   {
+    "year": 2016,
+    "zone": 38,
+    "south_rest": 169,
+    "rest": 396
+   },
+   {
+    "year": 2017,
+    "zone": 13,
+    "south_rest": 71,
+    "rest": 258
+   },
+   {
+    "year": 2018,
+    "zone": 9,
+    "south_rest": 70,
+    "rest": 251
+   },
+   {
+    "year": 2019,
+    "zone": 41,
+    "south_rest": 137,
+    "rest": 330
+   },
+   {
+    "year": 2020,
+    "zone": 39,
+    "south_rest": 117,
+    "rest": 448
+   },
+   {
+    "year": 2021,
+    "zone": 53,
+    "south_rest": 149,
+    "rest": 614
+   },
+   {
+    "year": 2022,
+    "zone": 14,
+    "south_rest": 88,
+    "rest": 293
+   },
+   {
+    "year": 2023,
+    "zone": 119,
+    "south_rest": 92,
+    "rest": 379
+   },
+   {
+    "year": 2024,
+    "zone": 397,
+    "south_rest": 332,
+    "rest": 430
+   },
+   {
+    "year": 2025,
+    "zone": 41,
+    "south_rest": 168,
+    "rest": 303
+   }
+  ],
+  "war1_months": [
+   {
+    "year": 2023,
+    "month": 10,
+    "zone": 81,
+    "baseline": 4.1
+   },
+   {
+    "year": 2023,
+    "month": 11,
+    "zone": 0,
+    "baseline": 2.5
+   },
+   {
+    "year": 2023,
+    "month": 12,
+    "zone": 1,
+    "baseline": 0.5
+   },
+   {
+    "year": 2024,
+    "month": 1,
+    "zone": 0,
+    "baseline": 0.5
+   },
+   {
+    "year": 2024,
+    "month": 2,
+    "zone": 0,
+    "baseline": 0.1
+   },
+   {
+    "year": 2024,
+    "month": 3,
+    "zone": 0,
+    "baseline": 0.4
+   },
+   {
+    "year": 2024,
+    "month": 4,
+    "zone": 1,
+    "baseline": 0.4
+   },
+   {
+    "year": 2024,
+    "month": 5,
+    "zone": 9,
+    "baseline": 1.4
+   },
+   {
+    "year": 2024,
+    "month": 6,
+    "zone": 51,
+    "baseline": 2.1
+   },
+   {
+    "year": 2024,
+    "month": 7,
+    "zone": 9,
+    "baseline": 6.0
+   },
+   {
+    "year": 2024,
+    "month": 8,
+    "zone": 32,
+    "baseline": 3.3
+   },
+   {
+    "year": 2024,
+    "month": 9,
+    "zone": 41,
+    "baseline": 4.3
+   },
+   {
+    "year": 2024,
+    "month": 10,
+    "zone": 245,
+    "baseline": 4.1
+   },
+   {
+    "year": 2024,
+    "month": 11,
+    "zone": 9,
+    "baseline": 2.5
+   }
+  ],
+  "ba_years": [
+   {
+    "year": 2019,
+    "fires": 21,
+    "total": 2316,
+    "zone": 199,
+    "south_rest": 0,
+    "rest": 2117,
+    "zone_share": 8.6
+   },
+   {
+    "year": 2020,
+    "fires": 50,
+    "total": 3291,
+    "zone": 386,
+    "south_rest": 98,
+    "rest": 2807,
+    "zone_share": 11.7
+   },
+   {
+    "year": 2021,
+    "fires": 49,
+    "total": 2613,
+    "zone": 2,
+    "south_rest": 220,
+    "rest": 2391,
+    "zone_share": 0.1
+   },
+   {
+    "year": 2022,
+    "fires": 22,
+    "total": 249,
+    "zone": 2,
+    "south_rest": 57,
+    "rest": 190,
+    "zone_share": 0.8
+   },
+   {
+    "year": 2023,
+    "fires": 90,
+    "total": 1889,
+    "zone": 528,
+    "south_rest": 445,
+    "rest": 916,
+    "zone_share": 27.9
+   },
+   {
+    "year": 2024,
+    "fires": 711,
+    "total": 16358,
+    "zone": 9237,
+    "south_rest": 3188,
+    "rest": 3933,
+    "zone_share": 56.5
+   },
+   {
+    "year": 2025,
+    "fires": 261,
+    "total": 3151,
+    "zone": 524,
+    "south_rest": 1161,
+    "rest": 1466,
+    "zone_share": 16.6
+   },
+   {
+    "year": 2026,
+    "fires": 392,
+    "total": 9260,
+    "zone": 6401,
+    "south_rest": 2369,
+    "rest": 490,
+    "zone_share": 69.1
+   }
+  ],
+  "hs_2026_months": [
+   {
+    "year": 2025,
+    "month": 12,
+    "zone": 1,
+    "south_rest": 4,
+    "rest": 7
+   },
+   {
+    "year": 2026,
+    "month": 1,
+    "zone": 0,
+    "south_rest": 0,
+    "rest": 4
+   },
+   {
+    "year": 2026,
+    "month": 2,
+    "zone": 0,
+    "south_rest": 0,
+    "rest": 3
+   },
+   {
+    "year": 2026,
+    "month": 3,
+    "zone": 0,
+    "south_rest": 1,
+    "rest": 7
+   },
+   {
+    "year": 2026,
+    "month": 4,
+    "zone": 2,
+    "south_rest": 4,
+    "rest": 6
+   },
+   {
+    "year": 2026,
+    "month": 5,
+    "zone": 7,
+    "south_rest": 13,
+    "rest": 11
+   },
+   {
+    "year": 2026,
+    "month": 6,
+    "zone": 81,
+    "south_rest": 75,
+    "rest": 30
+   },
+   {
+    "year": 2026,
+    "month": 7,
+    "zone": 131,
+    "south_rest": 107,
+    "rest": 114
+   },
+   {
+    "year": 2026,
+    "month": 8,
+    "zone": 270,
+    "south_rest": 156,
+    "rest": 143
+   },
+   {
+    "year": 2026,
+    "month": 9,
+    "zone": 67,
+    "south_rest": 108,
+    "rest": 68
+   },
+   {
+    "year": 2026,
+    "month": 10,
+    "zone": 11,
+    "south_rest": 37,
+    "rest": 13
+   },
+   {
+    "year": 2026,
+    "month": 11,
+    "zone": 4,
+    "south_rest": 5,
+    "rest": 14
+   }
+  ],
+  "phases_2026": [
+   {
+    "key": "pre",
+    "label": "1 كانون الثاني إلى 1 آذار (قبل الحرب)",
+    "ba_zone": 0,
+    "ba_total": 0,
+    "ba_fires": 0,
+    "hs_zone": 0,
+    "hs_total": 7
+   },
+   {
+    "key": "war",
+    "label": "2 آذار إلى 16 نيسان (الحرب المفتوحة)",
+    "ba_zone": 3,
+    "ba_total": 16,
+    "ba_fires": 3,
+    "hs_zone": 0,
+    "hs_total": 16
+   },
+   {
+    "key": "truce1",
+    "label": "17 نيسان إلى 18 حزيران (هدنة نيسان والتوغل شمال الليطاني)",
+    "ba_zone": 983,
+    "ba_total": 1542,
+    "ba_fires": 99,
+    "hs_zone": 74,
+    "hs_total": 172
+   },
+   {
+    "key": "after",
+    "label": "منذ 19 حزيران (بعد وقف إطلاق النار)",
+    "ba_zone": 5416,
+    "ba_total": 7702,
+    "ba_fires": 290,
+    "hs_zone": 499,
+    "hs_total": 1297
+   }
+  ],
+  "landcover_2026": [
+   {
+    "key": "OTHERNATLC",
+    "name": "أراضٍ طبيعية أخرى (أعشاب وأحراج منخفضة)",
+    "ha": 5063,
+    "pct": 79.2
+   },
+   {
+    "key": "AGRIAREAS",
+    "name": "أراضٍ زراعية",
+    "ha": 1153,
+    "pct": 18.0
+   },
+   {
+    "key": "CONIFER",
+    "name": "غابات صنوبرية",
+    "ha": 1,
+    "pct": 0.0
+   },
+   {
+    "key": "MIXED",
+    "name": "غابات مختلطة",
+    "ha": 59,
+    "pct": 0.9
+   },
+   {
+    "key": "ARTIFSURF",
+    "name": "مناطق مبنية",
+    "ha": 119,
+    "pct": 1.9
+   }
+  ],
+  "landcover_2024": [
+   {
+    "key": "OTHERNATLC",
+    "name": "أراضٍ طبيعية أخرى (أعشاب وأحراج منخفضة)",
+    "ha": 7689,
+    "pct": 83.3
+   },
+   {
+    "key": "AGRIAREAS",
+    "name": "أراضٍ زراعية",
+    "ha": 930,
+    "pct": 10.1
+   },
+   {
+    "key": "CONIFER",
+    "name": "غابات صنوبرية",
+    "ha": 58,
+    "pct": 0.6
+   },
+   {
+    "key": "MIXED",
+    "name": "غابات مختلطة",
+    "ha": 311,
+    "pct": 3.4
+   },
+   {
+    "key": "ARTIFSURF",
+    "name": "مناطق مبنية",
+    "ha": 247,
+    "pct": 2.7
+   }
+  ],
+  "landcover_war1": [
+   {
+    "key": "OTHERNATLC",
+    "name": "أراضٍ طبيعية أخرى (أعشاب وأحراج منخفضة)",
+    "ha": 7812,
+    "pct": 80.8
+   },
+   {
+    "key": "AGRIAREAS",
+    "name": "أراضٍ زراعية",
+    "ha": 990,
+    "pct": 10.2
+   },
+   {
+    "key": "CONIFER",
+    "name": "غابات صنوبرية",
+    "ha": 145,
+    "pct": 1.5
+   },
+   {
+    "key": "MIXED",
+    "name": "غابات مختلطة",
+    "ha": 467,
+    "pct": 4.8
+   },
+   {
+    "key": "ARTIFSURF",
+    "name": "مناطق مبنية",
+    "ha": 251,
+    "pct": 2.6
+   }
+  ],
+  "villages_2026": [
+   {
+    "place": "Meis El-Jabal",
+    "ha": 823,
+    "fires": 12
+   },
+   {
+    "place": "Yaroune",
+    "ha": 708,
+    "fires": 5
+   },
+   {
+    "place": "EL-Khiam",
+    "ha": 459,
+    "fires": 7
+   },
+   {
+    "place": "Markaba",
+    "ha": 381,
+    "fires": 10
+   },
+   {
+    "place": "Kounine",
+    "ha": 355,
+    "fires": 9
+   },
+   {
+    "place": "Adchite El-Koussair",
+    "ha": 319,
+    "fires": 11
+   },
+   {
+    "place": "Mhaïbib",
+    "ha": 258,
+    "fires": 4
+   },
+   {
+    "place": "Houla",
+    "ha": 212,
+    "fires": 12
+   },
+   {
+    "place": "El-Habbariyé",
+    "ha": 201,
+    "fires": 1
+   },
+   {
+    "place": "Aïtaroun",
+    "ha": 179,
+    "fires": 4
+   },
+   {
+    "place": "Blida",
+    "ha": 178,
+    "fires": 6
+   },
+   {
+    "place": "Slaïyeb",
+    "ha": 172,
+    "fires": 1
+   }
+  ],
+  "villages_2024": [
+   {
+    "place": "Aïtaroun",
+    "ha": 600,
+    "fires": 12
+   },
+   {
+    "place": "Blida",
+    "ha": 581,
+    "fires": 13
+   },
+   {
+    "place": "Yaroune",
+    "ha": 547,
+    "fires": 23
+   },
+   {
+    "place": "Kfarkala",
+    "ha": 437,
+    "fires": 5
+   },
+   {
+    "place": "Markaba",
+    "ha": 369,
+    "fires": 16
+   },
+   {
+    "place": "Bint Jbail",
+    "ha": 343,
+    "fires": 6
+   },
+   {
+    "place": "Houla",
+    "ha": 334,
+    "fires": 12
+   },
+   {
+    "place": "Mhaïbib",
+    "ha": 327,
+    "fires": 2
+   },
+   {
+    "place": "Maroune-el-Ras",
+    "ha": 314,
+    "fires": 8
+   },
+   {
+    "place": "Alma Chaab",
+    "ha": 309,
+    "fires": 21
+   },
+   {
+    "place": "Nkhailé",
+    "ha": 304,
+    "fires": 17
+   },
+   {
+    "place": "El Jbine",
+    "ha": 301,
+    "fires": 2
+   }
+  ],
+  "hs_2026_districts": [
+   {
+    "district": "Marjaayoun",
+    "n": 303
+   },
+   {
+    "district": "Bint Jbayl",
+    "n": 147
+   },
+   {
+    "district": "Nabatiyeh",
+    "n": 64
+   },
+   {
+    "district": "Hasbaya",
+    "n": 30
+   },
+   {
+    "district": "Sour",
+    "n": 29
+   }
+  ],
+  "hs_2026_sats": [
+   {
+    "sat": "NOAA-20/VIIRS",
+    "n": 506
+   },
+   {
+    "sat": "S-NPP/VIIRS",
+    "n": 496
+   },
+   {
+    "sat": "NOAA-21/VIIRS",
+    "n": 490
+   },
+   {
+    "sat": "SENTINEL-3A",
+    "n": 96
+   },
+   {
+    "sat": "SENTINEL-3B",
+    "n": 72
+   },
+   {
+    "sat": "MODIS AQUA",
+    "n": 65
+   },
+   {
+    "sat": "MODIS TERRA",
+    "n": 21
+   }
+  ],
+  "hrw17": [
+   {
+    "id": "alma",
+    "name": "علما الشعب",
+    "district": "صور",
+    "airburst": false,
+    "war": 50,
+    "base_mean": 0.8,
+    "base_max": 7
+   },
+   {
+    "id": "dhayra",
+    "name": "الضهيرة",
+    "district": "صور",
+    "airburst": false,
+    "war": 3,
+    "base_mean": 0.3,
+    "base_max": 1
+   },
+   {
+    "id": "boustane",
+    "name": "البستان",
+    "district": "صور",
+    "airburst": true,
+    "war": 1,
+    "base_mean": 0.0,
+    "base_max": 0
+   },
+   {
+    "id": "aita",
+    "name": "عيتا الشعب",
+    "district": "بنت جبيل",
+    "airburst": true,
+    "war": 3,
+    "base_mean": 0.4,
+    "base_max": 3
+   },
+   {
+    "id": "rmeish",
+    "name": "رميش",
+    "district": "بنت جبيل",
+    "airburst": false,
+    "war": 1,
+    "base_mean": 0.9,
+    "base_max": 5
+   },
+   {
+    "id": "yaroun",
+    "name": "يارون",
+    "district": "بنت جبيل",
+    "airburst": false,
+    "war": 2,
+    "base_mean": 0.5,
+    "base_max": 1
+   },
+   {
+    "id": "blida",
+    "name": "بليدا",
+    "district": "مرجعيون",
+    "airburst": false,
+    "war": 0,
+    "base_mean": 0.0,
+    "base_max": 0
+   },
+   {
+    "id": "mays",
+    "name": "ميس الجبل",
+    "district": "مرجعيون",
+    "airburst": true,
+    "war": 0,
+    "base_mean": 0.0,
+    "base_max": 0
+   },
+   {
+    "id": "houla",
+    "name": "حولا",
+    "district": "مرجعيون",
+    "airburst": false,
+    "war": 4,
+    "base_mean": 0.3,
+    "base_max": 3
+   },
+   {
+    "id": "markaba",
+    "name": "مركبا",
+    "district": "مرجعيون",
+    "airburst": true,
+    "war": 4,
+    "base_mean": 1.2,
+    "base_max": 6
+   },
+   {
+    "id": "adaisseh",
+    "name": "العديسة",
+    "district": "مرجعيون",
+    "airburst": false,
+    "war": 0,
+    "base_mean": 0.0,
+    "base_max": 0
+   },
+   {
+    "id": "kfarkila",
+    "name": "كفركلا",
+    "district": "مرجعيون",
+    "airburst": true,
+    "war": 0,
+    "base_mean": 0.5,
+    "base_max": 3
+   },
+   {
+    "id": "burjmuluk",
+    "name": "برج الملوك",
+    "district": "مرجعيون",
+    "airburst": false,
+    "war": 0,
+    "base_mean": 0.8,
+    "base_max": 2
+   },
+   {
+    "id": "khiam",
+    "name": "الخيام",
+    "district": "مرجعيون",
+    "airburst": false,
+    "war": 0,
+    "base_mean": 1.3,
+    "base_max": 4
+   },
+   {
+    "id": "meri",
+    "name": "الماري",
+    "district": "حاصبيا",
+    "airburst": false,
+    "war": 0,
+    "base_mean": 1.0,
+    "base_max": 4
+   },
+   {
+    "id": "kfarchouba",
+    "name": "كفرشوبا",
+    "district": "حاصبيا",
+    "airburst": false,
+    "war": 0,
+    "base_mean": 0.0,
+    "base_max": 0
+   },
+   {
+    "id": "shebaa",
+    "name": "شبعا",
+    "district": "حاصبيا",
+    "airburst": false,
+    "war": 0,
+    "base_mean": 0.0,
+    "base_max": 0
+   }
+  ],
+  "incidents": [
+   {
+    "loose_14d_5km": 0,
+    "id": "wp01",
+    "date": "2023-10-10",
+    "date_approx": false,
+    "loc": "meri",
+    "place": "الماري",
+    "district": "حاصبيا",
+    "level": "verified",
+    "verify": "read",
+    "source": "amnesty-2023",
+    "what": "مقطعا فيديو تحققت منهما منظمة العفو الدولية يظهران سقوط أسافين لباد مشتعلة وإشعالها حرائق واسعة في محيط البلدة.",
+    "dataset": "FIRMS",
+    "detections": 0,
+    "nearest_km": null,
+    "first_detection": null,
+    "burnt_polygons": 0,
+    "burnt_ha": 0,
+    "base_rate": 0.0
+   },
+   {
+    "loose_14d_5km": 0,
+    "id": "wp02",
+    "date": "2023-10-10",
+    "date_approx": false,
+    "loc": "dhayra",
+    "place": "الضهيرة",
+    "district": "صور",
+    "level": "verified",
+    "verify": "read",
+    "source": "amnesty-2023",
+    "what": "لقطات صحافية تحققت منها منظمة العفو الدولية لقصف بذخائر الفوسفور الأبيض.",
+    "dataset": "FIRMS",
+    "detections": 0,
+    "nearest_km": null,
+    "first_detection": null,
+    "burnt_polygons": 0,
+    "burnt_ha": 0,
+    "base_rate": 0.0
+   },
+   {
+    "loose_14d_5km": 35,
+    "id": "wp03",
+    "date": "2023-10-13",
+    "date_approx": false,
+    "loc": "dhayra",
+    "place": "الضهيرة",
+    "district": "صور",
+    "level": "verified",
+    "verify": "read",
+    "source": "amnesty-2023",
+    "what": "فيديو مؤرخ في 13 تشرين الأول تحققت منه منظمة العفو الدولية.",
+    "dataset": "FIRMS",
+    "detections": 0,
+    "nearest_km": null,
+    "first_detection": null,
+    "burnt_polygons": 0,
+    "burnt_ha": 0,
+    "base_rate": 0.0
+   },
+   {
+    "loose_14d_5km": 3,
+    "id": "wp04",
+    "date": "2023-10-15",
+    "date_approx": false,
+    "loc": "aita",
+    "place": "عيتا الشعب",
+    "district": "بنت جبيل",
+    "level": "verified",
+    "verify": "read",
+    "source": "amnesty-2023",
+    "what": "فيديو وخمس صور تُظهر على الأرجح مزيجاً من قذائف الفوسفور الأبيض وقذائف مدفعية شديدة الانفجار.",
+    "dataset": "FIRMS",
+    "detections": 0,
+    "nearest_km": null,
+    "first_detection": null,
+    "burnt_polygons": 0,
+    "burnt_ha": 0,
+    "base_rate": 2.6
+   },
+   {
+    "loose_14d_5km": 0,
+    "id": "wp05",
+    "date": "2023-10-15",
+    "date_approx": false,
+    "loc": "boustane",
+    "place": "البستان",
+    "district": "صور",
+    "level": "verified",
+    "verify": "read",
+    "source": "hrw-2024-06",
+    "what": "تفجير جوي فوق مبانٍ سكنية؛ إدخال شخصين إلى المستشفى بحسب هيومن رايتس ووتش.",
+    "dataset": "FIRMS",
+    "detections": 0,
+    "nearest_km": null,
+    "first_detection": null,
+    "burnt_polygons": 0,
+    "burnt_ha": 0,
+    "base_rate": 0.0
+   },
+   {
+    "loose_14d_5km": 35,
+    "id": "wp06",
+    "date": "2023-10-16",
+    "date_approx": false,
+    "loc": "dhayra",
+    "place": "الضهيرة",
+    "district": "صور",
+    "level": "verified",
+    "verify": "read",
+    "source": "amnesty-2023",
+    "what": "الهجوم الأبرز: إصابة 9 مدنيين على الأقل، منازل بقيت مشتعلة يومين، وبقايا عادت إلى الاشتعال بعد 9 أيام. طالبت العفو الدولية بالتحقيق فيه كجريمة حرب.",
+    "dataset": "FIRMS",
+    "detections": 0,
+    "nearest_km": null,
+    "first_detection": null,
+    "burnt_polygons": 0,
+    "burnt_ha": 0,
+    "base_rate": 0.0
+   },
+   {
+    "loose_14d_5km": 0,
+    "id": "wp07",
+    "date": "2023-10-17",
+    "date_approx": false,
+    "loc": "kfarkila",
+    "place": "كفركلا",
+    "district": "مرجعيون",
+    "level": "verified",
+    "verify": "read",
+    "source": "aljazeera-2024-03",
+    "what": "عيّنات جمعها باحث من الجامعة الأميركية في بيروت في 10 تشرين الثاني من قذائف سقطت في هذا التاريخ، وبقيت قابلة للاشتعال بعد أسابيع وبعد هطول المطر.",
+    "dataset": "FIRMS",
+    "detections": 0,
+    "nearest_km": null,
+    "first_detection": null,
+    "burnt_polygons": 0,
+    "burnt_ha": 0,
+    "base_rate": 3.2
+   },
+   {
+    "loose_14d_5km": 0,
+    "id": "wp08",
+    "date": "2023-11-12",
+    "date_approx": false,
+    "loc": "kfarkila",
+    "place": "كفركلا",
+    "district": "مرجعيون",
+    "level": "verified",
+    "verify": "read",
+    "source": "hrw-2024-06",
+    "what": "أسافين مشتعلة سقطت مباشرة على مبانٍ سكنية.",
+    "dataset": "FIRMS",
+    "detections": 0,
+    "nearest_km": null,
+    "first_detection": null,
+    "burnt_polygons": 0,
+    "burnt_ha": 0,
+    "base_rate": 1.8
+   },
+   {
+    "loose_14d_5km": 0,
+    "id": "wp09",
+    "date": "2023-11-12",
+    "date_approx": false,
+    "loc": "mays",
+    "place": "ميس الجبل",
+    "district": "مرجعيون",
+    "level": "verified",
+    "verify": "read",
+    "source": "hrw-2024-06",
+    "what": "أسافين مشتعلة سقطت مباشرة على مبانٍ سكنية.",
+    "dataset": "FIRMS",
+    "detections": 0,
+    "nearest_km": null,
+    "first_detection": null,
+    "burnt_polygons": 0,
+    "burnt_ha": 0,
+    "base_rate": 0.0
+   },
+   {
+    "loose_14d_5km": 0,
+    "id": "wp10",
+    "date": "2024-01-14",
+    "date_approx": false,
+    "loc": "kfarkila",
+    "place": "كفركلا",
+    "district": "مرجعيون",
+    "level": "verified",
+    "verify": "read",
+    "source": "hrw-2024-06",
+    "what": "أسافين مشتعلة سقطت مباشرة على مبانٍ سكنية.",
+    "dataset": "FIRMS",
+    "detections": 0,
+    "nearest_km": null,
+    "first_detection": null,
+    "burnt_polygons": 0,
+    "burnt_ha": 0,
+    "base_rate": 0.0
+   },
+   {
+    "loose_14d_5km": 0,
+    "id": "wp11",
+    "date": "2024-01-31",
+    "date_approx": false,
+    "loc": "kfarkila",
+    "place": "كفركلا",
+    "district": "مرجعيون",
+    "level": "verified",
+    "verify": "read",
+    "source": "hrw-2024-06",
+    "what": "أسافين مشتعلة سقطت مباشرة على مبانٍ سكنية.",
+    "dataset": "FIRMS",
+    "detections": 0,
+    "nearest_km": null,
+    "first_detection": null,
+    "burnt_polygons": 0,
+    "burnt_ha": 0,
+    "base_rate": 0.0
+   },
+   {
+    "loose_14d_5km": 0,
+    "id": "wp12",
+    "date": "2024-03-03",
+    "date_approx": false,
+    "loc": "deiraames",
+    "place": "دير عامص",
+    "district": "صور",
+    "level": "verified",
+    "verify": "secondary",
+    "source": "unsg-2024-548",
+    "what": "أول ثلاث مرات على الأقل رصدت فيها اليونيفيل استخدام ذخائر الفوسفور الأبيض بين 21 شباط و20 حزيران 2024 (قرب دير عامص).",
+    "dataset": "FIRMS",
+    "detections": 0,
+    "nearest_km": null,
+    "first_detection": null,
+    "burnt_polygons": 0,
+    "burnt_ha": 0,
+    "base_rate": 0.0
+   },
+   {
+    "loose_14d_5km": 0,
+    "id": "wp13",
+    "date": "2024-03-04",
+    "date_approx": false,
+    "loc": "markaba",
+    "place": "مركبا",
+    "district": "مرجعيون",
+    "level": "verified",
+    "verify": "read",
+    "source": "hrw-2024-06",
+    "what": "أسافين مشتعلة سقطت مباشرة على مبانٍ سكنية.",
+    "dataset": "FIRMS",
+    "detections": 0,
+    "nearest_km": null,
+    "first_detection": null,
+    "burnt_polygons": 0,
+    "burnt_ha": 0,
+    "base_rate": 0.0
+   },
+   {
+    "loose_14d_5km": 0,
+    "id": "wp14",
+    "date": "2024-04-03",
+    "date_approx": false,
+    "loc": "aita",
+    "place": "عيتا الشعب",
+    "district": "بنت جبيل",
+    "level": "verified",
+    "verify": "read",
+    "source": "hrw-2024-06",
+    "what": "أسافين مشتعلة سقطت مباشرة على مبانٍ سكنية.",
+    "dataset": "FIRMS",
+    "detections": 0,
+    "nearest_km": null,
+    "first_detection": null,
+    "burnt_polygons": 0,
+    "burnt_ha": 0,
+    "base_rate": 0.0
+   },
+   {
+    "loose_14d_5km": 0,
+    "id": "wp15",
+    "date": "2025-03-28",
+    "date_approx": true,
+    "loc": "khiam",
+    "place": "الخيام",
+    "district": "مرجعيون",
+    "level": "reported",
+    "verify": "secondary",
+    "source": "media-relay",
+    "what": "قذائف فوسفورية على الأطراف الشرقية للبلدة بعد وقف إطلاق النار (خبر إعلامي).",
+    "dataset": "FIRMS",
+    "detections": 0,
+    "nearest_km": null,
+    "first_detection": null,
+    "burnt_polygons": 0,
+    "burnt_ha": 0,
+    "base_rate": 1.5
+   },
+   {
+    "loose_14d_5km": 0,
+    "id": "wp16",
+    "date": "2025-11-25",
+    "date_approx": false,
+    "loc": "rmeish",
+    "place": "رميش",
+    "district": "بنت جبيل",
+    "level": "reported",
+    "verify": "secondary",
+    "source": "nna-relay",
+    "what": "قذائف فوسفورية بين رميش ويارون بحسب الوكالة الوطنية للإعلام.",
+    "dataset": "FIRMS",
+    "detections": 0,
+    "nearest_km": null,
+    "first_detection": null,
+    "burnt_polygons": 0,
+    "burnt_ha": 0,
+    "base_rate": 0.9
+   },
+   {
+    "loose_14d_5km": 0,
+    "id": "wp17",
+    "date": "2026-03-03",
+    "date_approx": false,
+    "loc": "yohmor",
+    "place": "يحمر الشقيف",
+    "district": "النبطية",
+    "level": "verified",
+    "verify": "read",
+    "source": "hrw-2026-03",
+    "what": "قذيفتان مدفعيتان على الأقل انفجرتا جواً فوق حي سكني؛ حرائق في منزلين وسيارة؛ 8 صور حُدّد موقعها الجغرافي.",
+    "dataset": "EFFIS",
+    "detections": 0,
+    "nearest_km": null,
+    "first_detection": null,
+    "burnt_polygons": 0,
+    "burnt_ha": 0,
+    "base_rate": 0.0
+   },
+   {
+    "loose_14d_5km": 0,
+    "id": "wp18",
+    "date": "2026-04-12",
+    "date_approx": false,
+    "loc": "bintjbeil",
+    "place": "بنت جبيل",
+    "district": "بنت جبيل",
+    "level": "reported",
+    "verify": "secondary",
+    "source": "media-relay",
+    "what": "مصدر أمني لبناني: قصف البلدة المحاصرة بغارات وقذائف مدفعية وقنابل فوسفورية.",
+    "dataset": "EFFIS",
+    "detections": 0,
+    "nearest_km": null,
+    "first_detection": null,
+    "burnt_polygons": 0,
+    "burnt_ha": 0,
+    "base_rate": 0.0
+   },
+   {
+    "loose_14d_5km": 0,
+    "id": "wp19",
+    "date": "2026-05-05",
+    "date_approx": false,
+    "loc": "kounine",
+    "place": "كونين",
+    "district": "بنت جبيل",
+    "level": "reported",
+    "verify": "secondary",
+    "source": "nna-relay",
+    "what": "قصف كونين وبيت ياحون بقذائف مدفعية فوسفورية بحسب الوكالة الوطنية للإعلام.",
+    "dataset": "EFFIS",
+    "detections": 0,
+    "nearest_km": null,
+    "first_detection": null,
+    "burnt_polygons": 0,
+    "burnt_ha": 0,
+    "base_rate": 0.0
+   },
+   {
+    "loose_14d_5km": 3,
+    "id": "wp20",
+    "date": "2026-05-18",
+    "date_approx": false,
+    "loc": "arnoun",
+    "place": "أرنون",
+    "district": "النبطية",
+    "level": "reported",
+    "verify": "secondary",
+    "source": "nna-relay",
+    "what": "قذائف فوسفورية على البلدة بحسب الوكالة الوطنية للإعلام.",
+    "dataset": "EFFIS",
+    "detections": 0,
+    "nearest_km": null,
+    "first_detection": null,
+    "burnt_polygons": 1,
+    "burnt_ha": 3,
+    "base_rate": 1.8
+   },
+   {
+    "loose_14d_5km": 6,
+    "id": "wp21",
+    "date": "2026-08-16",
+    "date_approx": false,
+    "loc": "alitaher",
+    "place": "تلة علي الطاهر",
+    "district": "النبطية",
+    "level": "reported",
+    "verify": "secondary",
+    "source": "media-relay",
+    "what": "قصف مدفعي بقذائف فوسفورية (خبر منقول عن مصدر إعلامي واحد).",
+    "dataset": "EFFIS",
+    "detections": 0,
+    "nearest_km": null,
+    "first_detection": null,
+    "burnt_polygons": 0,
+    "burnt_ha": 0,
+    "base_rate": 1.8
+   },
+   {
+    "loose_14d_5km": 6,
+    "id": "wp22",
+    "date": "2026-08-22",
+    "date_approx": false,
+    "loc": "kfarrumman",
+    "place": "كفررمان",
+    "district": "النبطية",
+    "level": "reported",
+    "verify": "secondary",
+    "source": "nna-relay",
+    "what": "قصف مركّز حتى الفجر على أطراف دوحة كفررمان ومحيط تلة الدبشة وحرج علي الطاهر بقذائف فوسفورية.",
+    "dataset": "EFFIS",
+    "detections": 0,
+    "nearest_km": null,
+    "first_detection": null,
+    "burnt_polygons": 0,
+    "burnt_ha": 0,
+    "base_rate": 2.1
+   },
+   {
+    "loose_14d_5km": 18,
+    "id": "wp23",
+    "date": "2026-08-26",
+    "date_approx": true,
+    "loc": "banihayyan",
+    "place": "بني حيان",
+    "district": "مرجعيون",
+    "level": "reported",
+    "verify": "secondary",
+    "source": "media-relay",
+    "what": "مصدر عسكري ميداني لبناني: قصف بالفوسفور الأبيض سبّب حرائق كبيرة وأضراراً في أراضٍ زراعية وأحراج.",
+    "dataset": "EFFIS",
+    "detections": 10,
+    "nearest_km": 0.3,
+    "first_detection": "2026-08-25 12:34",
+    "burnt_polygons": 6,
+    "burnt_ha": 109,
+    "base_rate": 1.5
+   },
+   {
+    "loose_14d_5km": 4,
+    "id": "wp24",
+    "date": "2026-09-25",
+    "date_approx": false,
+    "loc": "zawtar",
+    "place": "زوطر الشرقية",
+    "district": "النبطية",
+    "level": "reported",
+    "verify": "secondary",
+    "source": "nna-relay",
+    "what": "قذائف فوسفورية على أطراف النبطية الفوقا وزوطر الشرقية وعين السماحية بحسب الوكالة الوطنية للإعلام.",
+    "dataset": "EFFIS",
+    "detections": 0,
+    "nearest_km": null,
+    "first_detection": null,
+    "burnt_polygons": 0,
+    "burnt_ha": 0,
+    "base_rate": 4.4
+   },
+   {
+    "loose_14d_5km": 0,
+    "id": "wp25",
+    "date": "2026-10-07",
+    "date_approx": true,
+    "loc": "zawtar",
+    "place": "زوطر الشرقية",
+    "district": "النبطية",
+    "level": "reported",
+    "verify": "secondary",
+    "source": "media-relay",
+    "what": "قصف فوسفوري ليلاً على البلدة (خبر صحافي محلي).",
+    "dataset": "EFFIS",
+    "detections": 0,
+    "nearest_km": null,
+    "first_detection": null,
+    "burnt_polygons": 0,
+    "burnt_ha": 0,
+    "base_rate": 1.5
+   }
+  ],
+  "sensitivity": [
+   {
+    "key": "primary",
+    "label": "المعتمدة: خريطة 18 حزيران 2026 بعد إغلاقها على الحدود الدولية",
+    "area_km2": 637,
+    "snpp_2024": 397,
+    "snpp_base": 25.4,
+    "ratio_2024": 15.7,
+    "ba_2024": 9237,
+    "ba_2026": 6401,
+    "ba_2026_share": 69.1,
+    "hs_2026": 573,
+    "hs_2026_share": 38.4
+   },
+   {
+    "key": "digitised",
+    "label": "المضلّع كما رُسم من الخريطة، بلا تعديل",
+    "area_km2": 583,
+    "snpp_2024": 388,
+    "snpp_base": 25.0,
+    "ratio_2024": 15.5,
+    "ba_2024": 7828,
+    "ba_2026": 5828,
+    "ba_2026_share": 62.9,
+    "hs_2026": 536,
+    "hs_2026_share": 35.9
+   },
+   {
+    "key": "plus1km",
+    "label": "توسيع الحدّ الشمالي 1 كلم",
+    "area_km2": 781,
+    "snpp_2024": 429,
+    "snpp_base": 33.3,
+    "ratio_2024": 12.9,
+    "ba_2024": 9890,
+    "ba_2026": 7271,
+    "ba_2026_share": 78.5,
+    "hs_2026": 707,
+    "hs_2026_share": 47.4
+   },
+   {
+    "key": "minus1km",
+    "label": "تقليص الحدّ الشمالي 1 كلم",
+    "area_km2": 391,
+    "snpp_2024": 275,
+    "snpp_base": 14.9,
+    "ratio_2024": 18.4,
+    "ba_2024": 5825,
+    "ba_2026": 4238,
+    "ba_2026_share": 45.8,
+    "hs_2026": 382,
+    "hs_2026_share": 25.6
+   },
+   {
+    "key": "april19",
+    "label": "خريطة 19 نيسان 2026 (الخط الأصفر كما أُعلن أولاً)",
+    "area_km2": 507,
+    "snpp_2024": 352,
+    "snpp_base": 22.0,
+    "ratio_2024": 16.0,
+    "ba_2024": 8603,
+    "ba_2026": 5967,
+    "ba_2026_share": 64.4,
+    "hs_2026": 509,
+    "hs_2026_share": 34.1
+   }
+  ],
+  "districts": [
+   {
+    "district": "مرجعيون",
+    "wp_hits": 169,
+    "hotspots": 29,
+    "hotspots_base": 11.2,
+    "burnt_ha": 2218
+   },
+   {
+    "district": "صور",
+    "wp_hits": 54,
+    "hotspots": 92,
+    "hotspots_base": 31.6,
+    "burnt_ha": 1000
+   },
+   {
+    "district": "بنت جبيل",
+    "wp_hits": 45,
+    "hotspots": 53,
+    "hotspots_base": 11.1,
+    "burnt_ha": 1902
+   },
+   {
+    "district": "حاصبيا",
+    "wp_hits": 19,
+    "hotspots": 24,
+    "hotspots_base": 4.5,
+    "burnt_ha": 1134
+   },
+   {
+    "district": "النبطية",
+    "wp_hits": 3,
+    "hotspots": 13,
+    "hotspots_base": 22.6,
+    "burnt_ha": 18
+   }
+  ],
+  "oct23_days": [
+   {
+    "date": "2023-10-19",
+    "n": 2
+   },
+   {
+    "date": "2023-10-21",
+    "n": 1
+   },
+   {
+    "date": "2023-10-22",
+    "n": 8
+   },
+   {
+    "date": "2023-10-23",
+    "n": 5
+   },
+   {
+    "date": "2023-10-26",
+    "n": 58
+   },
+   {
+    "date": "2023-10-27",
+    "n": 6
+   },
+   {
+    "date": "2023-10-31",
+    "n": 1
+   }
+  ],
+  "oct23_places": [
+   {
+    "place": "Alma Chaab",
+    "ha": 397
+   },
+   {
+    "place": "Nakoura",
+    "ha": 33
+   }
+  ]
+ }
+}

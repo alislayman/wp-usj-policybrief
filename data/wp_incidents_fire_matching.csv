@@ -1,0 +1,26 @@
+id,date,date_approx,place,district,level,verify,source,dataset,detections,nearest_km,first_detection,burnt_polygons,burnt_ha,base_rate,loose_14d_5km
+wp01,2023-10-10,False,الماري,حاصبيا,verified,read,amnesty-2023,FIRMS,0,,,0,0,0.0,0
+wp02,2023-10-10,False,الضهيرة,صور,verified,read,amnesty-2023,FIRMS,0,,,0,0,0.0,0
+wp03,2023-10-13,False,الضهيرة,صور,verified,read,amnesty-2023,FIRMS,0,,,0,0,0.0,35
+wp04,2023-10-15,False,عيتا الشعب,بنت جبيل,verified,read,amnesty-2023,FIRMS,0,,,0,0,2.6,3
+wp05,2023-10-15,False,البستان,صور,verified,read,hrw-2024-06,FIRMS,0,,,0,0,0.0,0
+wp06,2023-10-16,False,الضهيرة,صور,verified,read,amnesty-2023,FIRMS,0,,,0,0,0.0,35
+wp07,2023-10-17,False,كفركلا,مرجعيون,verified,read,aljazeera-2024-03,FIRMS,0,,,0,0,3.2,0
+wp08,2023-11-12,False,كفركلا,مرجعيون,verified,read,hrw-2024-06,FIRMS,0,,,0,0,1.8,0
+wp09,2023-11-12,False,ميس الجبل,مرجعيون,verified,read,hrw-2024-06,FIRMS,0,,,0,0,0.0,0
+wp10,2024-01-14,False,كفركلا,مرجعيون,verified,read,hrw-2024-06,FIRMS,0,,,0,0,0.0,0
+wp11,2024-01-31,False,كفركلا,مرجعيون,verified,read,hrw-2024-06,FIRMS,0,,,0,0,0.0,0
+wp12,2024-03-03,False,دير عامص,صور,verified,secondary,unsg-2024-548,FIRMS,0,,,0,0,0.0,0
+wp13,2024-03-04,False,مركبا,مرجعيون,verified,read,hrw-2024-06,FIRMS,0,,,0,0,0.0,0
+wp14,2024-04-03,False,عيتا الشعب,بنت جبيل,verified,read,hrw-2024-06,FIRMS,0,,,0,0,0.0,0
+wp15,2025-03-28,True,الخيام,مرجعيون,reported,secondary,media-relay,FIRMS,0,,,0,0,1.5,0
+wp16,2025-11-25,False,رميش,بنت جبيل,reported,secondary,nna-relay,FIRMS,0,,,0,0,0.9,0
+wp17,2026-03-03,False,يحمر الشقيف,النبطية,verified,read,hrw-2026-03,EFFIS,0,,,0,0,0.0,0
+wp18,2026-04-12,False,بنت جبيل,بنت جبيل,reported,secondary,media-relay,EFFIS,0,,,0,0,0.0,0
+wp19,2026-05-05,False,كونين,بنت جبيل,reported,secondary,nna-relay,EFFIS,0,,,0,0,0.0,0
+wp20,2026-05-18,False,أرنون,النبطية,reported,secondary,nna-relay,EFFIS,0,,,1,3,1.8,3
+wp21,2026-08-16,False,تلة علي الطاهر,النبطية,reported,secondary,media-relay,EFFIS,0,,,0,0,1.8,6
+wp22,2026-08-22,False,كفررمان,النبطية,reported,secondary,nna-relay,EFFIS,0,,,0,0,2.1,6
+wp23,2026-08-26,True,بني حيان,مرجعيون,reported,secondary,media-relay,EFFIS,10,0.3,2026-08-25 12:34,6,109,1.5,18
+wp24,2026-09-25,False,زوطر الشرقية,النبطية,reported,secondary,nna-relay,EFFIS,0,,,0,0,4.4,4
+wp25,2026-10-07,True,زوطر الشرقية,النبطية,reported,secondary,media-relay,EFFIS,0,,,0,0,1.5,0

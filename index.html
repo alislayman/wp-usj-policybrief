@@ -1,0 +1,165 @@
+---
+layout: default
+title: الرئيسية
+permalink: /
+---
+{%- assign brief = site.pages | where: "permalink", "/brief/" | first -%}
+{%- assign proposal = site.pages | where: "permalink", "/proposal/" | first -%}
+{%- assign k = site.data.fire_stats.kpi -%}
+{%- assign z = site.data.fire_stats.zone -%}
+
+{%- assign total = 0 -%}{%- assign done = 0 -%}
+{%- for ph in site.data.tasks -%}{%- for t in ph.tasks -%}
+  {%- assign total = total | plus: 1 -%}
+  {%- if t.status == "done" -%}{%- assign done = done | plus: 1 -%}{%- endif -%}
+{%- endfor -%}{%- endfor -%}
+{%- assign pct = done | times: 100 | divided_by: total -%}
+
+{%- assign items = site.data.timeline | sort: "date" -%}
+{%- assign next = nil -%}
+{%- for it in items -%}{%- if it.status != "done" and next == nil -%}{%- assign next = it -%}{%- endif -%}{%- endfor -%}
+
+<div class="wrap">
+  <section class="hero">
+    <p class="hero__series">سلسلة «الحرب على المناخ» · ورشة العمل الثالثة: الحرب والتدهور البيئي في المنطقة · جامعة القديس يوسف في بيروت</p>
+    <h1 class="hero__title">بعد إثبات استخدامه ضد الأعيان المدنية والبيئة: أما آن أوان تحريم الفوسفور الأبيض؟</h1>
+    <p class="hero__subtitle">منصة عمل الفريق لمتابعة إعداد ورقة السياسات: المقترح، المهام، الجدول الزمني، محاضر الاجتماعات، مسودة الورقة، وكل الأدلة التي تستند إليها.</p>
+    <div class="hero__status">
+      <span>حالة الورقة: {% include badge.html group="brief" key=brief.status %}</span>
+      <span>الإصدار {{ brief.version }}</span>
+      <span>آخر تحديث: {% include date_ar.html date=brief.updated %}</span>
+      <span>المقترح: {% include badge.html group="brief" key=proposal.status %} (الإصدار {{ proposal.version }})</span>
+    </div>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="{{ '/brief/' | relative_url }}">اقرأ مسودة الورقة</a>
+      <a class="btn btn--ghost" href="{{ '/proposal/' | relative_url }}">المقترح المحدَّث</a>
+      <a class="btn btn--ghost" href="{{ '/evidence/' | relative_url }}">الأدلة والبيانات</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">أين وصلنا؟ <a href="{{ '/tasks/' | relative_url }}">كل المهام</a></h2>
+    <div class="tiles">
+      <div class="tile">
+        <p class="tile__label">المهام المنجزة</p>
+        <p class="tile__value">{{ done }} <small>من {{ total }}</small></p>
+        <div class="progress" style="margin-top:.5rem">
+          <div class="progress__track" role="img" aria-label="نسبة الإنجاز {{ pct }}%"><div class="progress__bar" style="width: {{ pct }}%"></div></div>
+          <span class="progress__label">{{ pct }}%</span>
+        </div>
+      </div>
+      {%- if next %}
+      <div class="tile tile--accent">
+        <p class="tile__label">المحطة التالية</p>
+        <p class="tile__value" style="font-size:1.25rem">{{ next.title }}</p>
+        <p class="tile__note">{% include date_ar.html date=next.date %}</p>
+      </div>
+      {%- endif %}
+      <div class="tile">
+        <p class="tile__label">الفريق</p>
+        <p class="tile__value">{{ site.data.participants | size }} <small>مشاركين</small></p>
+        <p class="tile__note"><a href="{{ '/team/' | relative_url }}">الأدوار وتوزيع العمل</a></p>
+      </div>
+      <div class="tile">
+        <p class="tile__label">الاجتماعات</p>
+        <p class="tile__value">{{ site.meetings | where: "status", "held" | size }} <small>عُقدت</small></p>
+        <p class="tile__note"><a href="{{ '/meetings/' | relative_url }}">المحاضر والاجتماعات المقترحة</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">المهام القادمة <a href="{{ '/tasks/' | relative_url }}">عرض الكل</a></h2>
+    {%- assign all_tasks = "" | split: "" -%}
+    {%- for ph in site.data.tasks -%}{%- assign all_tasks = all_tasks | concat: ph.tasks -%}{%- endfor -%}
+    {%- assign upcoming = all_tasks | where_exp: "t", "t.status != 'done'" | where_exp: "t", "t.due" | sort: "due" %}
+    <div class="phase">
+      <ul class="task-list">
+        {%- for t in upcoming limit: 6 %}
+        <li class="task">
+          <span>{% include badge.html group="task" key=t.status %}</span>
+          <div>
+            <p class="task__title">{{ t.title }}</p>
+            {%- if t.note %}<p class="task__note">{{ t.note }}</p>{% endif %}
+          </div>
+          <div class="task__meta">
+            <ul class="chip-list">
+              {%- for o in t.owners %}
+              {%- if o == "all" %}<li class="chip">الجميع</li>
+              {%- else %}{%- assign person = site.data.participants | where: "id", o | first %}<li class="chip">{{ person.name | default: o }}</li>
+              {%- endif %}
+              {%- endfor %}
+            </ul>
+            <span class="task__due">{% include date_ar.html date=t.due %}</span>
+          </div>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">الدليل في أربعة أرقام <a href="{{ '/evidence/' | relative_url }}">صفحة الأدلة كاملة</a></h2>
+    <div class="tiles">
+      <div class="tile tile--accent">
+        <p class="tile__label">نقاط الحرائق داخل منطقة الخط الأصفر عام 2024</p>
+        <p class="tile__value">{{ k.ratio_2024 }} <small>ضعف المتوسط</small></p>
+        <p class="tile__note">{{ k.zone_2024 }} نقطة مقابل متوسط {{ k.base_zone }} في 2012 إلى 2022 (NASA FIRMS).</p>
+      </div>
+      <div class="tile tile--accent">
+        <p class="tile__label">حصة المنطقة مما احترق في لبنان عام 2026</p>
+        <p class="tile__value">{{ k.ba_2026_share }}<small>%</small></p>
+        <p class="tile__note">{% include num.html n=k.ba_2026_zone %} هكتار داخل منطقة تغطي {{ z.pct_of_lebanon }}% من مساحة لبنان (EFFIS).</p>
+      </div>
+      <div class="tile tile--accent">
+        <p class="tile__label">ما احترق من المنطقة منذ تشرين الأول 2023</p>
+        <p class="tile__value">{{ k.ba_union_pct }}<small>%</small></p>
+        <p class="tile__note">{% include num.html n=k.ba_union_zone %} هكتار من أصل {{ z.area_km2_primary }} كلم².</p>
+      </div>
+      <div class="tile">
+        <p class="tile__label">وقائع فوسفور أبيض متحقَّق منها في 2026</p>
+        <p class="tile__value">23</p>
+        <p class="tile__note">هيومن رايتس ووتش، آذار إلى أيار. واليونيفيل رصدت 30 مناسبة على الأقل.</p>
+      </div>
+    </div>
+    <p class="viz__note">أرقام أولية من تحليل الفريق لبيانات الأقمار الصناعية، تثبت مكان الحرائق وزمانها وحجمها ولا تنسب كل حريق إلى ذخيرة بعينها. المنهجية والحدود في صفحة الأدلة.</p>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">أقسام المنصة</h2>
+    <div class="grid">
+      <a class="card" href="{{ '/proposal/' | relative_url }}">
+        <h3 class="card__title">المقترح</h3>
+        <p class="card__text">المقترح المحدَّث في صفحة واحدة، مع جدول يبيّن ما تغيّر عن الإصدار الأول، والنص الأصلي للمقارنة.</p>
+      </a>
+      <a class="card" href="{{ '/tasks/' | relative_url }}">
+        <h3 class="card__title">الخطوات والمهام</h3>
+        <p class="card__text">خمس مراحل من التأسيس إلى التسليم، ولكل مهمة مسؤول وموعد وحالة.</p>
+      </a>
+      <a class="card" href="{{ '/timeline/' | relative_url }}">
+        <h3 class="card__title">الجدول الزمني</h3>
+        <p class="card__text">المحطات والاجتماعات ومواعيد التسليم. يُحدَّث باستمرار.</p>
+      </a>
+      <a class="card" href="{{ '/team/' | relative_url }}">
+        <h3 class="card__title">المشاركون</h3>
+        <p class="card__text">أعضاء الفريق الأربعة، خلفياتهم وأدوارهم ومهامهم المفتوحة.</p>
+      </a>
+      <a class="card" href="{{ '/meetings/' | relative_url }}">
+        <h3 class="card__title">الاجتماعات</h3>
+        <p class="card__text">محضر لكل اجتماع: التاريخ، المشاركون، القرارات، والمهام الناتجة.</p>
+      </a>
+      <a class="card" href="{{ '/brief/' | relative_url }}">
+        <h3 class="card__title">ورقة السياسات</h3>
+        <p class="card__text">نص الورقة بحالته الراهنة، مع إمكانية الطباعة أو التنزيل بصيغة Word.</p>
+      </a>
+      <a class="card" href="{{ '/evidence/' | relative_url }}">
+        <h3 class="card__title">الأدلة والبيانات</h3>
+        <p class="card__text">الخريطة، الرسوم البيانية، سجل الحوادث، الإطار القانوني، وسجل من {{ site.data.sources | size }} مصدراً.</p>
+      </a>
+      <a class="card" href="{{ '/guide/' | relative_url }}">
+        <h3 class="card__title">كيف أحدّث الموقع؟</h3>
+        <p class="card__text">دليل قصير لتعديل المهام والجدول الزمني وإضافة محضر اجتماع وتغيير حالة الورقة.</p>
+      </a>
+    </div>
+  </section>
+</div>
