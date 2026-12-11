@@ -1,7 +1,7 @@
 ---
 title: الجدول الزمني
 permalink: /timeline/
-lead: محطات العمل من إطلاق المنصة حتى التسليم النهائي. يُحدَّث هذا الجدول باستمرار.
+lead: محطات العمل من إطلاق المنصة حتى التسليم النهائي في 23 كانون الأول 2026. يُحدَّث هذا الجدول باستمرار.
 edit_path: _data/timeline.yml
 edit_hint: يُحدَّث من ملف البيانات timeline.yml
 ---
@@ -26,11 +26,12 @@ edit_hint: يُحدَّث من ملف البيانات timeline.yml
       <p class="tile__note">{% include date_ar.html date=next.date %}</p>
     </div>
     {%- endif %}
-    {%- assign last = items | last %}
+    {%- assign last = items | where: "final", true | first %}
+    {%- unless last %}{% assign last = items | last %}{% endunless %}
     <div class="tile">
-      <p class="tile__label">الموعد النهائي المقترح</p>
+      <p class="tile__label">الموعد النهائي</p>
       <p class="tile__value" style="font-size:1.25rem">{% include date_ar.html date=last.date %}</p>
-      <p class="tile__note">{{ last.title }}</p>
+      <p class="tile__note" data-days-until="{{ last.date | date: '%Y-%m-%d' }}">{{ last.title }}</p>
     </div>
   </div>
 </section>
@@ -59,4 +60,4 @@ edit_hint: يُحدَّث من ملف البيانات timeline.yml
   </ol>
 </section>
 
-<p class="muted small">المواعيد غير المنجزة مُقترحة. المحطة التي يمرّ تاريخها من دون تعليمها «تمّت» تظهر تلقائياً بحالة «متأخرة» عند البناء التالي للموقع.</p>
+<p class="muted small">الموعد النهائي ثابت، والمحطات الوسيطة مُقترحة وتُثبَّت في اجتماع الانطلاق. المحطة التي يمرّ تاريخها من دون تعليمها «تمّت» تظهر تلقائياً بحالة «متأخرة» عند البناء التالي للموقع.</p>

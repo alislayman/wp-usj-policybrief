@@ -1,41 +1,55 @@
 ---
 title: المشاركون
 permalink: /team/
-lead: فريق الورقة مكوَّن من أربعة مشاركين بخلفيات متكاملة في الصحافة والاقتصاد والقانون البيئي والجيولوجيا البيئية.
+lead: أربعة باحثين بخلفيات متكاملة في الصحافة والاقتصاد والقانون البيئي والجيولوجيا البيئية، بإشراف علي سليمان.
 edit_path: _data/participants.yml
 edit_hint: تُحدَّث البيانات من ملف participants.yml
 ---
+{%- assign assigned = 0 -%}
+{%- for ph in site.data.tasks -%}{%- for t in ph.tasks -%}{%- if t.owners and t.owners.size > 0 -%}{%- assign assigned = assigned | plus: 1 -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
+{%- assign members = site.data.participants | where_exp: "p", "p.mentor != true" -%}
+{%- assign mentors = site.data.participants | where: "mentor", true -%}
+{%- assign groups = "mentors,members" | split: "," -%}
+
+{%- for g in groups %}
+{%- if g == "mentors" %}{% assign people = mentors %}{% assign heading = "الإشراف" %}{% else %}{% assign people = members %}{% assign heading = "أعضاء الفريق" %}{% endif %}
 <section class="section">
+  <h2 class="section__title">{{ heading }}{% if g == "members" %} <span class="muted small">{{ people | size }} أعضاء</span>{% endif %}</h2>
   <div class="people">
-    {%- for p in site.data.participants %}
+    {%- for p in people %}
     {%- assign open_tasks = 0 -%}{%- assign done_tasks = 0 -%}
     {%- for ph in site.data.tasks -%}{%- for t in ph.tasks -%}
       {%- if t.owners contains p.id or t.owners contains "all" -%}
         {%- if t.status == "done" -%}{%- assign done_tasks = done_tasks | plus: 1 -%}{%- else -%}{%- assign open_tasks = open_tasks | plus: 1 -%}{%- endif -%}
       {%- endif -%}
     {%- endfor -%}{%- endfor %}
-    <article class="person{% if p.lead %} person--lead{% endif %}">
+    <article class="person{% if p.mentor %} person--lead{% endif %}">
       <div class="person__top">
         <div class="person__avatar" aria-hidden="true">{{ p.initial }}</div>
         <div>
-          <h2 class="person__name">{{ p.name }}</h2>
+          <h3 class="person__name">{{ p.name }}</h3>
           <p class="person__role">{{ p.role }}</p>
         </div>
       </div>
       <p class="person__bg">{{ p.background }}</p>
-      <h4>محاور العمل المقترحة</h4>
+      {%- if p.focus %}
+      <h4>محاور العمل</h4>
       <ul>
         {%- for f in p.focus %}
         <li>{{ f }}</li>
         {%- endfor %}
       </ul>
+      {%- endif %}
+      {%- if assigned > 0 and p.mentor != true %}
       <p class="card__meta">المهام: {{ open_tasks }} مفتوحة، {{ done_tasks }} منجزة · <a href="{{ '/tasks/' | relative_url }}">عرض المهام</a></p>
+      {%- endif %}
     </article>
     {%- endfor %}
   </div>
 </section>
+{%- endfor %}
 
 <div class="callout">
-  <p class="callout__title">ملاحظة حول الخصوصية</p>
-  <p>هذا الموقع والمستودع عامّان، لذلك لا تُنشر هنا عناوين البريد الإلكتروني ولا أرقام الهواتف. بيانات التواصل محفوظة لدى منسّق الفريق. توزيع محاور العمل أعلاه مُقترح ويُثبَّت في اجتماع الانطلاق.</p>
+  <p class="callout__title">توزيع المهام</p>
+  <p>لم تُوزَّع المهام بعد. يجري التوزيع في <a href="{{ '/meetings/2026-12-12-kickoff/' | relative_url }}">اجتماع 12 كانون الأول</a>، وبعده تظهر مهام كل عضو في هذه الصفحة وفي صفحة <a href="{{ '/tasks/' | relative_url }}">الخطوات والمهام</a>. لا تُنشر هنا عناوين البريد الإلكتروني ولا أرقام الهواتف.</p>
 </div>

@@ -5,11 +5,70 @@ permalink: /brief/
 doc_title: "بعد إثبات استخدامه ضد الأعيان المدنية والبيئة: أما آن أوان تحريم الفوسفور الأبيض؟"
 series: "سلسلة «الحرب على المناخ» · ورشة العمل الثالثة: الحرب والتدهور البيئي في المنطقة"
 genre: "ورقة سياسات"
+authors: "ميساء حسن عطوي، منير قبلان، سندس شامدين، عباس حايك · إشراف: علي سليمان"
 year: 2026
 status: draft
-version: "0.1"
+version: "0.2"
 updated: 2026-12-11
+brief: true
+no_print_button: true
+lead: "ورقة السياسات حول الفوسفور الأبيض وحرائق جنوب لبنان. الصفحة محمية بكلمة مرور خاصة بها."
 ---
-<div class="callout callout--warn doc-note">
-  <p><strong>نص الورقة محمي بكلمة مرور خاصة.</strong> يفتحه مشرف الفريق للمشاركين لاحقاً.</p>
+{%- comment -%}
+  نص الورقة غير مكتوب في هذا الملف. هو محفوظ مشفَّراً في _data/brief_enc.json ولا يُفتح إلا بكلمة مرور الورقة.
+  من هذا الملف تُعدَّل الحالة (status) ورقم الإصدار (version) وتاريخ التحديث (updated) فقط.
+{%- endcomment -%}
+<div id="brief" class="brief" data-version="{{ page.version }}" data-title="{{ page.doc_title | escape }}" data-authors="{{ page.authors | escape }}" data-series="{{ page.series | escape }}" data-repo="{{ site.repository }}">
+
+  <form id="brief-lock" class="brief-lock no-print" autocomplete="off">
+    <h2>الورقة مقفلة</h2>
+    <p>نص الورقة محمي بكلمة مرور خاصة به، غير كلمة مرور المنصة. يفتحه مشرف الفريق للمشاركين عندما يحين وقت ذلك.</p>
+    <label for="brief-pw">كلمة مرور الورقة</label>
+    <div class="brief-lock__row">
+      <input id="brief-pw" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" dir="ltr" required>
+      <button class="btn btn--primary" type="submit" id="brief-open">فتح</button>
+    </div>
+    <p class="brief-lock__msg" id="brief-msg" role="alert"></p>
+  </form>
+
+  <div id="brief-toolbar" class="brief-toolbar no-print" hidden>
+    <button class="btn btn--ghost" type="button" data-brief="word">تنزيل Word</button>
+    <button class="btn btn--ghost" type="button" data-brief="md">تنزيل النص (Markdown)</button>
+    <button class="btn btn--ghost" type="button" data-brief="print">طباعة / PDF</button>
+    <button class="btn btn--ghost" type="button" data-brief="edit">تعديل النص</button>
+    <button class="btn btn--ghost" type="button" data-brief="lock">قفل الورقة</button>
+  </div>
+
+  <div id="brief-view" hidden></div>
+
+  <div id="brief-editor" class="brief-editor no-print" hidden>
+    <div class="callout">
+      <p class="callout__title">كيف يُحفظ التعديل؟</p>
+      <p>النص يُكتب بصيغة Markdown ولا يغادر متصفحك. عند الانتهاء اضغط «تنزيل الملف المشفَّر» فيُنزَّل ملف باسم <code>brief_enc.json</code>، ثم ارفعه إلى المجلد <code>_data</code> في المستودع مكان الملف القديم (الزر «فتح صفحة الرفع» أدناه). بعد دقيقة أو دقيقتين يظهر النص الجديد هنا.</p>
+    </div>
+    <div class="brief-editor__grid">
+      <div>
+        <label for="brief-text">النص (Markdown)</label>
+        <textarea id="brief-text" dir="rtl" spellcheck="false"></textarea>
+      </div>
+      <div>
+        <p class="brief-editor__label">المعاينة</p>
+        <div id="brief-preview" class="brief-editor__preview"></div>
+      </div>
+    </div>
+    <div class="brief-editor__save">
+      <div>
+        <label for="brief-newpw">كلمة مرور جديدة للورقة (اختياري)</label>
+        <input id="brief-newpw" type="text" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="اتركه فارغاً للإبقاء على الكلمة الحالية">
+      </div>
+      <div class="brief-toolbar">
+        <button class="btn btn--primary" type="button" data-brief="save">تنزيل الملف المشفَّر</button>
+        <a class="btn btn--ghost" id="brief-upload" href="https://github.com/{{ site.repository }}/upload/main/_data" target="_blank" rel="noopener">فتح صفحة الرفع</a>
+        <button class="btn btn--ghost" type="button" data-brief="md">تنزيل نسخة مقروءة</button>
+        <button class="btn btn--ghost" type="button" data-brief="cancel">إغلاق المحرّر</button>
+      </div>
+      <p class="brief-lock__msg" id="brief-save-msg" role="status"></p>
+    </div>
+  </div>
 </div>
+<script type="application/json" id="brief-enc">{{ site.data.brief_enc | jsonify }}</script>

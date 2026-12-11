@@ -31,9 +31,10 @@ permalink: /
       <span>المقترح: {% include badge.html group="brief" key=proposal.status %} (الإصدار {{ proposal.version }})</span>
     </div>
     <div class="hero__actions">
-      <a class="btn btn--primary" href="{{ '/brief/' | relative_url }}">اقرأ مسودة الورقة</a>
+      <a class="btn btn--primary" href="{{ '/tasks/' | relative_url }}">الخطوات والمهام</a>
       <a class="btn btn--ghost" href="{{ '/proposal/' | relative_url }}">المقترح المحدَّث</a>
       <a class="btn btn--ghost" href="{{ '/evidence/' | relative_url }}">الأدلة والبيانات</a>
+      <a class="btn btn--ghost" href="{{ '/brief/' | relative_url }}">ورقة السياسات</a>
     </div>
   </section>
 
@@ -57,14 +58,17 @@ permalink: /
       {%- endif %}
       <div class="tile">
         <p class="tile__label">الفريق</p>
-        <p class="tile__value">{{ site.data.participants | size }} <small>مشاركين</small></p>
-        <p class="tile__note"><a href="{{ '/team/' | relative_url }}">الأدوار وتوزيع العمل</a></p>
+        <p class="tile__value">{{ site.data.participants | where_exp: "p", "p.mentor != true" | size }} <small>باحثين</small></p>
+        <p class="tile__note">بإشراف علي سليمان. <a href="{{ '/team/' | relative_url }}">المشاركون</a></p>
       </div>
+      {%- assign final = site.data.timeline | where: "final", true | first %}
+      {%- if final %}
       <div class="tile">
-        <p class="tile__label">الاجتماعات</p>
-        <p class="tile__value">{{ site.meetings | where: "status", "held" | size }} <small>عُقدت</small></p>
-        <p class="tile__note"><a href="{{ '/meetings/' | relative_url }}">المحاضر والاجتماعات المقترحة</a></p>
+        <p class="tile__label">الموعد النهائي</p>
+        <p class="tile__value" style="font-size:1.25rem">{% include date_ar.html date=final.date %}</p>
+        <p class="tile__note" data-days-until="{{ final.date | date: '%Y-%m-%d' }}">{{ final.title }}</p>
       </div>
+      {%- endif %}
     </div>
   </section>
 
@@ -83,6 +87,7 @@ permalink: /
             {%- if t.note %}<p class="task__note">{{ t.note }}</p>{% endif %}
           </div>
           <div class="task__meta">
+            {%- if t.owners and t.owners.size > 0 %}
             <ul class="chip-list">
               {%- for o in t.owners %}
               {%- if o == "all" %}<li class="chip">الجميع</li>
@@ -90,6 +95,7 @@ permalink: /
               {%- endif %}
               {%- endfor %}
             </ul>
+            {%- endif %}
             <span class="task__due">{% include date_ar.html date=t.due %}</span>
           </div>
         </li>
@@ -104,7 +110,7 @@ permalink: /
       <div class="tile tile--accent">
         <p class="tile__label">نقاط الحرائق داخل منطقة الخط الأصفر عام 2024</p>
         <p class="tile__value">{{ k.ratio_2024 }} <small>ضعف المتوسط</small></p>
-        <p class="tile__note">{{ k.zone_2024 }} نقطة مقابل متوسط {{ k.base_zone }} في 2012 إلى 2022 (NASA FIRMS).</p>
+        <p class="tile__note">{{ k.zone_2024 }} نقطة مقابل متوسط {{ k.base_zone }} في السنوات الثلاث السابقة للحرب، {{ k.base_label }} (NASA FIRMS).</p>
       </div>
       <div class="tile tile--accent">
         <p class="tile__label">حصة المنطقة مما احترق في لبنان عام 2026</p>
@@ -112,9 +118,9 @@ permalink: /
         <p class="tile__note">{% include num.html n=k.ba_2026_zone %} هكتار داخل منطقة تغطي {{ z.pct_of_lebanon }}% من مساحة لبنان (EFFIS).</p>
       </div>
       <div class="tile tile--accent">
-        <p class="tile__label">ما احترق من المنطقة منذ تشرين الأول 2023</p>
-        <p class="tile__value">{{ k.ba_union_pct }}<small>%</small></p>
-        <p class="tile__note">{% include num.html n=k.ba_union_zone %} هكتار من أصل {{ z.area_km2_primary }} كلم².</p>
+        <p class="tile__label">ما احترق داخل المنطقة بين الحربين (2025)</p>
+        <p class="tile__value">{{ k.ba_2025_ratio | round }} <small>أضعاف</small></p>
+        <p class="tile__note">{{ k.ba_2025_zone }} هكتاراً مقابل متوسط {{ k.ba_base_zone }} قبل الحرب، في سنة لم تتوقف فيها الاعتداءات (EFFIS).</p>
       </div>
       <div class="tile">
         <p class="tile__label">وقائع فوسفور أبيض متحقَّق منها في 2026</p>
@@ -134,7 +140,7 @@ permalink: /
       </a>
       <a class="card" href="{{ '/tasks/' | relative_url }}">
         <h3 class="card__title">الخطوات والمهام</h3>
-        <p class="card__text">خمس مراحل من التأسيس إلى التسليم، ولكل مهمة مسؤول وموعد وحالة.</p>
+        <p class="card__text">خمس مراحل من التأسيس إلى التسليم في 23 كانون الأول، ولكل مهمة موعد وحالة. التوزيع بعد اجتماع الانطلاق.</p>
       </a>
       <a class="card" href="{{ '/timeline/' | relative_url }}">
         <h3 class="card__title">الجدول الزمني</h3>
@@ -142,7 +148,7 @@ permalink: /
       </a>
       <a class="card" href="{{ '/team/' | relative_url }}">
         <h3 class="card__title">المشاركون</h3>
-        <p class="card__text">أعضاء الفريق الأربعة، خلفياتهم وأدوارهم ومهامهم المفتوحة.</p>
+        <p class="card__text">الباحثون الأربعة ومشرف الفريق، وخلفية كل منهم.</p>
       </a>
       <a class="card" href="{{ '/meetings/' | relative_url }}">
         <h3 class="card__title">الاجتماعات</h3>
@@ -150,7 +156,7 @@ permalink: /
       </a>
       <a class="card" href="{{ '/brief/' | relative_url }}">
         <h3 class="card__title">ورقة السياسات</h3>
-        <p class="card__text">نص الورقة بحالته الراهنة، مع إمكانية الطباعة أو التنزيل بصيغة Word.</p>
+        <p class="card__text">نص الورقة بحالته الراهنة. الصفحة محمية بكلمة مرور خاصة بها.</p>
       </a>
       <a class="card" href="{{ '/evidence/' | relative_url }}">
         <h3 class="card__title">الأدلة والبيانات</h3>

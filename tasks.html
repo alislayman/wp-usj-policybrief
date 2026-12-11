@@ -1,7 +1,7 @@
 ---
 title: الخطوات والمهام
 permalink: /tasks/
-lead: مراحل العمل على الورقة والمهام داخل كل مرحلة، مع المسؤول عن كل مهمة وموعدها وحالتها.
+lead: مراحل العمل على الورقة والمهام داخل كل مرحلة، مع موعد كل مهمة وحالتها. الموعد النهائي للتسليم 23 كانون الأول 2026.
 edit_path: _data/tasks.yml
 edit_hint: تُحدَّث المهام من ملف البيانات tasks.yml
 ---
@@ -14,6 +14,8 @@ edit_hint: تُحدَّث المهام من ملف البيانات tasks.yml
 {%- endfor -%}{%- endfor -%}
 {%- assign pct = done | times: 100 | divided_by: total -%}
 {%- assign now_s = site.time | date: "%s" | plus: 0 -%}
+{%- assign assigned = 0 -%}
+{%- for ph in site.data.tasks -%}{%- for t in ph.tasks -%}{%- if t.owners and t.owners.size > 0 -%}{%- assign assigned = assigned | plus: 1 -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
 
 <section class="section">
   <div class="tiles">
@@ -39,6 +41,13 @@ edit_hint: تُحدَّث المهام من ملف البيانات tasks.yml
     </div>
   </div>
 </section>
+
+{%- if assigned == 0 %}
+<div class="callout callout--accent">
+  <p class="callout__title">المهام غير موزّعة بعد</p>
+  <p>يجري توزيع المهام على أعضاء الفريق في <a href="{{ '/meetings/2026-12-12-kickoff/' | relative_url }}">اجتماع 12 كانون الأول</a>. بعد الاجتماع يُضاف اسم المسؤول إلى كل مهمة في ملف البيانات فيظهر هنا تلقائياً.</p>
+</div>
+{%- endif %}
 
 <section class="section">
   {%- for ph in site.data.tasks %}
@@ -72,6 +81,7 @@ edit_hint: تُحدَّث المهام من ملف البيانات tasks.yml
           {%- if t.note %}<p class="task__note">{{ t.note }}</p>{% endif %}
         </div>
         <div class="task__meta">
+          {%- if t.owners and t.owners.size > 0 %}
           <ul class="chip-list">
             {%- for o in t.owners %}
             {%- if o == "all" %}
@@ -82,6 +92,7 @@ edit_hint: تُحدَّث المهام من ملف البيانات tasks.yml
             {%- endif %}
             {%- endfor %}
           </ul>
+          {%- endif %}
           {%- if t.due %}
           <span class="task__due">{% include date_ar.html date=t.due %}</span>
           {%- endif %}
@@ -94,4 +105,4 @@ edit_hint: تُحدَّث المهام من ملف البيانات tasks.yml
   {%- endfor %}
 </section>
 
-<p class="muted small">المواعيد غير المنجزة مُقترحة وتُعدَّل بعد اجتماع الانطلاق. تُحتسب «تجاوزت الموعد» بحسب تاريخ آخر بناء للموقع.</p>
+<p class="muted small">الموعد النهائي ثابت (23 كانون الأول 2026)، والمواعيد الوسيطة مُقترحة وتُثبَّت في اجتماع الانطلاق. تُحتسب «تجاوزت الموعد» بحسب تاريخ آخر بناء للموقع.</p>

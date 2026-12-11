@@ -44,7 +44,10 @@ TO_UTM = pyproj.Transformer.from_crs(4326, 32636, always_xy=True).transform
 
 MONTHS_AR = ["كانون الثاني", "شباط", "آذار", "نيسان", "أيار", "حزيران", "تموز", "آب", "أيلول",
              "تشرين الأول", "تشرين الثاني", "كانون الأول"]
-BASE_YEARS = list(range(2012, 2023))          # خط الأساس: 2012 إلى 2022
+BASE_YEARS = [2020, 2021, 2022]                # خط الأساس المعتمد: السنوات الثلاث السابقة للحرب
+LONG_BASE_YEARS = list(range(2012, 2023))      # خط أساس طويل (2012 إلى 2022)، للمقارنة فقط
+BASE_LABEL = "2020 إلى 2022"
+INTER_START, INTER_END = dt.date(2024, 11, 28), dt.date(2026, 3, 1)    # بين الحربين
 WAR1_START, WAR1_END = dt.date(2023, 10, 8), dt.date(2024, 11, 27)
 HRW_START, HRW_END = dt.date(2023, 10, 8), dt.date(2024, 6, 5)
 RADIUS_KM = 3.0                               # نصف قطر المطابقة حول مركز البلدة
@@ -190,9 +193,24 @@ def main():
     base_zone = float(np.mean([annual[y][0] for y in BASE_YEARS]))
     base_sd = float(np.std([annual[y][0] for y in BASE_YEARS], ddof=1))
     base_max = max(annual[y][0] for y in BASE_YEARS)
-    base_share = float(np.mean([annual[y][0] / max(1, sum(annual[y])) for y in BASE_YEARS]))
+    base_share = sum(annual[y][0] for y in BASE_YEARS) / max(1, sum(sum(annual[y]) for y in BASE_YEARS))
+    long_base_zone = float(np.mean([annual[y][0] for y in LONG_BASE_YEARS]))
+    long_base_max = max(annual[y][0] for y in LONG_BASE_YEARS)
 
-    # --- 2) الأشهر: تشرين الأول 2023 إلى تشرين الثاني 2024 مقابل متوسط الشهر نفسه 2012 إلى 2022
+    def base_window(start, end, mask, years=BASE_YEARS):
+        """عدد النقاط في الأيام التقويمية نفسها من كل سنة أساس (اليوم الذي يتكرر في النافذة يُحتسب بعدد تكراره)."""
+        days = Counter()
+        d = start
+        while d <= end:
+            days[(d.month, d.day)] += 1
+            d += dt.timedelta(days=1)
+        vals = []
+        for by in years:
+            sel = mask & (sn["year"] == by)
+            vals.append(int(sum(days.get((x.month, x.day), 0) for x in sn["date"][sel])))
+        return vals
+
+    # --- 2) الأشهر: تشرين الأول 2023 إلى تشرين الثاني 2024 مقابل متوسط الشهر نفسه في سنوات الأساس
     war_months = [(2023, 10), (2023, 11), (2023, 12)] + [(2024, m) for m in range(1, 12)]
     def mcount(y, m):
         return int(((sn["year"] == y) & (sn["month"] == m) & (sn["reg"] == 0)).sum())
@@ -206,17 +224,14 @@ def main():
     war1_leb = int(in_war.sum())
     def window_count(start, end, mask_fn):
         return int(np.sum([(start <= d <= end) for d in sn["date"]] & mask_fn))
-    base_war_windows = []
-    for by in range(2012, 2022):            # نوافذ مماثلة: 8 ت1 من السنة حتى 27 ت2 من السنة التالية
-        s0, e0 = dt.date(by, 10, 8), dt.date(by + 1, 11, 27)
-        base_war_windows.append(window_count(s0, e0, sn["reg"] == 0))
-    war1_base = float(np.mean(base_war_windows))
+    war1_base = float(np.mean(base_window(WAR1_START, WAR1_END, sn["reg"] == 0)))
+    war1_base_long = float(np.mean(base_window(WAR1_START, WAR1_END, sn["reg"] == 0, LONG_BASE_YEARS)))
 
     # --- 2ب) المرحلة الأولى حتى 12 أيلول 2024 (تاريخ آخر حصيلة للمجلس الوطني للبحوث العلمية نقلتها الإسكوا)
     P1_START, P1_END = WAR1_START, dt.date(2024, 9, 12)
     p1 = np.array([P1_START <= d <= P1_END for d in sn["date"]])
     p1_zone = int((p1 & (sn["reg"] == 0)).sum())
-    p1_base = float(np.mean([window_count(dt.date(by, 10, 8), dt.date(by + 1, 9, 12), sn["reg"] == 0) for by in range(2012, 2022)]))
+    p1_base = float(np.mean(base_window(P1_START, P1_END, sn["reg"] == 0)))
     oct23 = np.array([dt.date(2023, 10, 8) <= d <= dt.date(2023, 11, 30) for d in sn["date"]])
     oct23_zone = int((oct23 & (sn["reg"] == 0)).sum())
     oct23_base = float(np.mean([window_count(dt.date(by, 10, 8), dt.date(by, 11, 30), sn["reg"] == 0) for by in BASE_YEARS]))
@@ -236,11 +251,7 @@ def main():
     CNRS_HITS = {"Marjaayoun": ("مرجعيون", 169), "Sour": ("صور", 54), "Bent Jbail": ("بنت جبيل", 45),
                  "Hasbaya": ("حاصبيا", 19), "Nabatiye": ("النبطية", 3)}
     def base_dist(dn):
-        vals = []
-        for by in range(2012, 2022):
-            m = np.array([dt.date(by, 10, 8) <= d <= dt.date(by + 1, 9, 12) for d in sn["date"]])
-            vals.append(int((m & (sn["dist"] == dn)).sum()))
-        return float(np.mean(vals))
+        return float(np.mean(base_window(P1_START, P1_END, sn["dist"] == dn)))
     dist_rows = []
     for dn, (ar, hits) in CNRS_HITS.items():
         dist_rows.append(dict(district=ar, wp_hits=hits, hotspots=int((p1 & (sn["dist"] == dn)).sum()),
@@ -266,8 +277,32 @@ def main():
         ba[y] = dict(fires=len(rows), total=tot, zone=zha, south_rest=sha, rest=tot - zha - sha,
                      fires_zone=sum(1 for b in rows if b["frac"]["primary"] >= 0.5))
     ba_last = max(b["date"] for b in burnt)
-    ba_base = float(np.mean([ba[y]["zone"] for y in (2019, 2020, 2021, 2022)]))
-    ba_base_total = float(np.mean([ba[y]["total"] for y in (2019, 2020, 2021, 2022)]))
+    ba_base = float(np.mean([ba[y]["zone"] for y in BASE_YEARS]))
+    ba_base_total = float(np.mean([ba[y]["total"] for y in BASE_YEARS]))
+    ba_base_share = sum(ba[y]["zone"] for y in BASE_YEARS) / max(1, sum(ba[y]["total"] for y in BASE_YEARS))
+    ba_base_max = max(ba[y]["zone"] for y in BASE_YEARS)
+
+    def ba_base_window(start, end):
+        """المساحة المحترقة داخل المنطقة في الأيام التقويمية نفسها من كل سنة أساس."""
+        days = Counter()
+        d = start
+        while d <= end:
+            days[(d.month, d.day)] += 1
+            d += dt.timedelta(days=1)
+        return [sum(b["ha"] * b["frac"]["primary"] * days.get((b["date"].month, b["date"].day), 0)
+                    for b in burnt if b["date"].year == by) for by in BASE_YEARS]
+
+    # --- 3ب) بين الحربين: من 28 تشرين الثاني 2024 إلى 1 آذار 2026
+    inter_rows = [b for b in burnt if INTER_START <= b["date"] <= INTER_END]
+    inter_ba_zone = sum(b["ha"] * b["frac"]["primary"] for b in inter_rows)
+    inter_ba_total = sum(b["ha"] for b in inter_rows)
+    inter_ba_base = float(np.mean(ba_base_window(INTER_START, INTER_END)))
+    sn_last = max(sn["date"])
+    inter_hs_end = min(INTER_END, sn_last)
+    inter_m = np.array([INTER_START <= d <= inter_hs_end for d in sn["date"]])
+    inter_hs_zone = int((inter_m & (sn["reg"] == 0)).sum())
+    inter_hs_leb = int(inter_m.sum())
+    inter_hs_base = float(np.mean(base_window(INTER_START, inter_hs_end, sn["reg"] == 0)))
     ba26 = [b for b in burnt if b["date"].year == 2026]
     ba26_month = {m: dict(zone=sum(b["ha"] * b["frac"]["primary"] for b in ba26 if b["date"].month == m),
                           total=sum(b["ha"] for b in ba26 if b["date"].month == m)) for m in range(1, 13)}
@@ -363,23 +398,21 @@ def main():
         return dist_km(src["lon"], src["lat"], l["lon"], l["lat"]) <= r
     def in_window(src, s0, e0):
         return np.array([s0 <= d <= e0 for d in src["date"]])
-    base_windows = [(dt.date(by, 10, 8), dt.date(by + 1, 6, 5)) for by in range(2012, 2022)]
     war_mask = in_window(sn, HRW_START, HRW_END)
-    base_masks = [in_window(sn, s0, e0) for s0, e0 in base_windows]
     hrw_rows, any_near = [], np.zeros(len(sn["lon"]), bool)
     for l in hrw:
         nm = near_mask(sn, l)
         any_near |= nm
         w = int((nm & war_mask).sum())
-        bvals = [int((nm & bm).sum()) for bm in base_masks]
+        bvals = base_window(HRW_START, HRW_END, nm)
         hrw_rows.append(dict(id=l["id"], name=l["name"], district=l["district"], airburst=bool(l.get("airburst")),
                              war=w, base_mean=round(float(np.mean(bvals)), 1), base_max=max(bvals)))
     hrw_total_war = int((any_near & war_mask).sum())
-    hrw_total_base = [int((any_near & bm).sum()) for bm in base_masks]
+    hrw_total_base = base_window(HRW_START, HRW_END, any_near)
     # مقارنة: باقي الشريط داخل المنطقة خارج دوائر الـ17
     zone_rest = (sn["reg"] == 0) & ~any_near
     rest_war = int((zone_rest & war_mask).sum())
-    rest_base = float(np.mean([int((zone_rest & bm).sum()) for bm in base_masks]))
+    rest_base = float(np.mean(base_window(HRW_START, HRW_END, zone_rest)))
     circ_area = area_km2(unary_union([affinity.scale(shapely.Point(l["lon"], l["lat"]).buffer(1, 48),
                                                      RADIUS_KM / KM_LON, RADIUS_KM / KM_LAT) for l in hrw]))
 
@@ -407,10 +440,11 @@ def main():
                    and dist_km(np.array([b["geom"].representative_point().x]), np.array([b["geom"].representative_point().y]),
                                l["lon"], l["lat"])[0] <= RADIUS_KM + 1]
         # المعدل الأساسي: نسبة النوافذ المماثلة (المدة نفسها، ±15 يوماً من اليوم نفسه) في 2012 إلى 2022 التي سُجّلت فيها نقطة S-NPP واحدة على الأقل
+        # (نُبقي هنا السلسلة الطويلة لأن ثلاث سنوات لا تكفي لتقدير احتمال حدث نادر)
         nm = near_mask(sn, l)
         span = (d1 - d0).days
         hits = tot = 0
-        for by in BASE_YEARS:
+        for by in LONG_BASE_YEARS:
             for off in range(-15, 16):
                 try:
                     s0 = dt.date(by, d.month, d.day) + dt.timedelta(days=off)
@@ -442,14 +476,14 @@ def main():
                     categories=[str(y) for y in years],
                     series=[dict(name="نقاط حرائق نشطة", color="1", values=[annual[y][0] for y in years])],
                     highlight=[years.index(2023), years.index(2024)], highlightName="سنتا الحرب الأولى (2023 و2024)",
-                    restName="باقي السنوات", ref=dict(value=round(base_zone), label="متوسط 2012 إلى 2022"),
+                    restName="باقي السنوات", ref=dict(value=round(base_zone), label="متوسط " + BASE_LABEL),
                     unit="نقطة حرارية (VIIRS S-NPP)", catLabel="السنة", valueName="نقاط الحرائق")
     def chart_months():
         cats = [f"{MONTHS_AR[r['month'] - 1]} {r['year']}" for r in month_rows]
         short = [f"{r['month']}/{str(r['year'])[2:]}" for r in month_rows]
-        return dict(title="نقاط الحرائق شهرياً داخل المنطقة خلال الحرب الأولى مقابل متوسط الشهر نفسه في 2012 إلى 2022",
+        return dict(title="نقاط الحرائق شهرياً داخل المنطقة خلال الحرب الأولى مقابل متوسط الشهر نفسه في " + BASE_LABEL,
                     categories=cats, tickLabels=short,
-                    series=[dict(name="متوسط الشهر نفسه 2012 إلى 2022", color="muted", values=[r["baseline"] for r in month_rows]),
+                    series=[dict(name="متوسط الشهر نفسه " + BASE_LABEL, color="muted", values=[r["baseline"] for r in month_rows]),
                             dict(name="الزيادة فوق المتوسط", color="1",
                                  values=[max(0, round(r["zone"] - r["baseline"], 1)) for r in month_rows])],
                     unit="نقطة حرارية (VIIRS S-NPP)", catLabel="الشهر")
@@ -482,12 +516,17 @@ def main():
 
     y24, y23, y25 = annual[2024], annual[2023], annual[2025]
     kpi = dict(
-        base_zone=round(base_zone), base_sd=round(base_sd), base_max=base_max, base_share=round(100 * base_share, 1),
+        base_label=BASE_LABEL,
+        base_zone=round(base_zone, 1), base_sd=round(base_sd), base_max=base_max, base_share=round(100 * base_share, 1),
+        long_base_zone=round(long_base_zone, 1), long_base_max=long_base_max,
+        ratio_2024_long=round(y24[0] / long_base_zone, 1),
         zone_2023=y23[0], zone_2024=y24[0], zone_2025=y25[0],
         ratio_2024=round(y24[0] / base_zone, 1), ratio_2023=round(y23[0] / base_zone, 1),
+        ratio_2025=round(y25[0] / base_zone, 1), share_2025=round(100 * y25[0] / max(1, sum(y25)), 1),
         share_2024=round(100 * y24[0] / sum(y24), 1), share_2023=round(100 * y23[0] / sum(y23), 1),
         leb_2024=sum(y24), south_2024=y24[0] + y24[1],
-        war1_zone=war1_zone, war1_leb=war1_leb, war1_base=round(war1_base), war1_ratio=round(war1_zone / war1_base, 1),
+        war1_zone=war1_zone, war1_leb=war1_leb, war1_base=round(war1_base, 1), war1_ratio=round(war1_zone / war1_base, 1),
+        war1_ratio_long=round(war1_zone / war1_base_long, 1),
         war1_share=round(100 * war1_zone / max(1, war1_leb), 1),
         war1_ba_zone=round(war1_ba_zone), war1_ba_total=round(war1_ba_total),
         ba_2024_zone=round(ba[2024]["zone"]), ba_2024_total=round(ba[2024]["total"]),
@@ -496,7 +535,17 @@ def main():
         ba_2026_share=round(100 * ba[2026]["zone"] / ba[2026]["total"], 1),
         ba_2026_south_share=round(100 * (ba[2026]["zone"] + ba[2026]["south_rest"]) / ba[2026]["total"], 1),
         ba_2026_fires=ba[2026]["fires"], ba_2026_fires_zone=ba[2026]["fires_zone"],
-        ba_base_zone=round(ba_base), ba_base_total=round(ba_base_total),
+        ba_base_zone=round(ba_base), ba_base_total=round(ba_base_total), ba_base_share=round(100 * ba_base_share, 1),
+        ba_base_max=round(ba_base_max),
+        ba_2025_zone=round(ba[2025]["zone"]), ba_2025_share=round(100 * ba[2025]["zone"] / ba[2025]["total"], 1),
+        ba_2025_ratio=round(ba[2025]["zone"] / ba_base, 1) if ba_base else None,
+        ba_2023_zone=round(ba[2023]["zone"]), ba_2023_ratio=round(ba[2023]["zone"] / ba_base, 1) if ba_base else None,
+        ba_normal_pct_of_2026=round(100 * ba_base / ba[2026]["zone"], 1),
+        inter_ba_zone=round(inter_ba_zone), inter_ba_total=round(inter_ba_total), inter_ba_base=round(inter_ba_base),
+        inter_ba_ratio=round(inter_ba_zone / inter_ba_base, 1) if inter_ba_base else None,
+        inter_ba_share=round(100 * inter_ba_zone / max(1, inter_ba_total), 1),
+        inter_hs_zone=inter_hs_zone, inter_hs_leb=inter_hs_leb, inter_hs_base=round(inter_hs_base, 1),
+        inter_hs_ratio=round(inter_hs_zone / max(0.1, inter_hs_base), 1), inter_hs_end=inter_hs_end.isoformat(),
         ba_2026_ratio=round(ba[2026]["zone"] / ba_base, 1) if ba_base else None,
         ba_2024_ratio=round(ba[2024]["zone"] / ba_base, 1) if ba_base else None,
         ba_zone_pct_of_zone_2026=round(100 * ba[2026]["zone"] / (Z["area_km2_primary"] * 100), 1),
@@ -524,17 +573,36 @@ def main():
               for k, lab in (("pre", "1 كانون الثاني إلى 1 آذار (قبل الحرب)"), ("war", "2 آذار إلى 16 نيسان (الحرب المفتوحة)"),
                              ("truce1", "17 نيسان إلى 18 حزيران (هدنة نيسان والتوغل شمال الليطاني)"),
                              ("after", "منذ 19 حزيران (بعد وقف إطلاق النار)"))]
+    inc_year = defaultdict(lambda: [0, 0])
+    for r in inc_rows:
+        inc_year[int(r["date"][:4])][0 if r["level"] == "verified" else 1] += 1
+    PHASE = {2020: "قبل الحرب", 2021: "قبل الحرب", 2022: "قبل الحرب", 2023: "الحرب الأولى (من 8 تشرين الأول)",
+             2024: "الحرب الأولى (حتى 27 تشرين الثاني)", 2025: "بين الحربين", 2026: "الحرب الثانية وما بعدها"}
+    periods = []
+    for y in range(2020, 2027):
+        periods.append(dict(year=y, phase=PHASE[y], prewar=y in BASE_YEARS,
+                            hs_zone=annual[y][0] if y in annual else None,
+                            hs_share=round(100 * annual[y][0] / max(1, sum(annual[y])), 1) if y in annual else None,
+                            ba_zone=round(ba[y]["zone"]), ba_total=round(ba[y]["total"]),
+                            ba_share=round(100 * ba[y]["zone"] / ba[y]["total"], 1) if ba[y]["total"] else 0,
+                            inc_verified=inc_year[y][0], inc_reported=inc_year[y][1]))
     out = dict(
         generated=dt.date.today().isoformat(), zone=Z, kpi=kpi, match=match,
         charts=dict(annual_zone=chart_annual(), war1_months=chart_months(), ba_years=chart_ba(),
                     hs_2026=chart_hs26(), ba_2026=chart_ba26()),
         tables=dict(
+            periods=periods,
             annual=[dict(year=y, zone=annual[y][0], south_rest=annual[y][1], rest=annual[y][2]) for y in years],
             war1_months=month_rows,
             ba_years=[dict(year=y, fires=ba[y]["fires"], total=round(ba[y]["total"]), zone=round(ba[y]["zone"]),
                            south_rest=round(ba[y]["south_rest"]), rest=round(ba[y]["rest"]),
                            zone_share=round(100 * ba[y]["zone"] / ba[y]["total"], 1) if ba[y]["total"] else 0) for y in ba_years],
             hs_2026_months=hs_month, phases_2026=phases,
+            inter_places=villages(inter_rows, 8),
+            inter_months=[dict(year=y, month=m, ha=round(sum(b["ha"] * b["frac"]["primary"] for b in inter_rows
+                                                            if (b["date"].year, b["date"].month) == (y, m))),
+                               fires=sum(1 for b in inter_rows if (b["date"].year, b["date"].month) == (y, m) and b["frac"]["primary"] > 0))
+                          for y, m in sorted({(b["date"].year, b["date"].month) for b in inter_rows if b["frac"]["primary"] > 0})],
             landcover_2026=lc26, landcover_2024=lc24, landcover_war1=lc_war1,
             villages_2026=villages(ba26), villages_2024=villages([b for b in burnt if b["date"].year == 2024]),
             hs_2026_districts=[dict(district=k, n=v) for k, v in hs_district.most_common()],
@@ -552,6 +620,8 @@ def main():
             for r in rows: w.writerow([r.get(c) for c in cols])
     wcsv("annual_hotspots_viirs_snpp_2012_2025.csv", out["tables"]["annual"], ["year", "zone", "south_rest", "rest"])
     wcsv("monthly_hotspots_zone_2023_2024.csv", month_rows, ["year", "month", "zone", "baseline"])
+    wcsv("periods_2020_2026.csv", periods, ["year", "phase", "hs_zone", "hs_share", "ba_zone", "ba_total", "ba_share",
+                                           "inc_verified", "inc_reported"])
     wcsv("burnt_area_effis_by_year.csv", out["tables"]["ba_years"], ["year", "fires", "total", "zone", "south_rest", "rest", "zone_share"])
     wcsv("hotspots_effis_monthly_2026.csv", hs_month, ["year", "month", "zone", "south_rest", "rest"])
     wcsv("hrw17_municipalities_fire_counts.csv", hrw_rows, ["id", "name", "district", "airburst", "war", "base_mean", "base_max"])
@@ -596,6 +666,8 @@ def main():
     print("MATCH", match)
     print("DIST", dist_rows)
     print("OCT23", out["tables"]["oct23_days"], out["tables"]["oct23_places"])
+    for r in periods: print("PERIOD", r)
+    print("INTER", out["tables"]["inter_places"], out["tables"]["inter_months"])
     print("LOOSE", [(r["id"], r["loose_14d_5km"]) for r in inc_rows])
     for r in sens: print("SENS", r["key"], r["area_km2"], r["snpp_2024"], r["snpp_base"], r["ratio_2024"], r["ba_2024"], r["ba_2026"], r["ba_2026_share"], r["hs_2026"], r["hs_2026_share"])
     print("map.json KB", os.path.getsize(P("assets/data/map.json")) // 1024)

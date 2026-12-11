@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-"""يولّد ملفَّي Word من صفحتَي الموقع: المقترح (صفحة واحدة) وورقة السياسات.
+"""يولّد ملف Word للمقترح (صفحة واحدة) من صفحة الموقع proposal.html.
 
 الاستخدام (من جذر المستودع):
     python3 scripts/make_docx.py
 
-المخرجات:
+المخرج:
     assets/files/proposal-v2.docx
-    assets/files/policy-brief-draft.docx
 
-المتطلبات: python-docx و beautifulsoup4 و PyYAML و markdown
-    pip install python-docx beautifulsoup4 pyyaml markdown
+المتطلبات: python-docx و beautifulsoup4 و PyYAML
+    pip install python-docx beautifulsoup4 pyyaml
 
-ملاحظة: الملفان لا يتضمنان عناوين البريد ولا أرقام الهواتف. أضيفوها يدوياً في نسخة التسليم.
+ملاحظة: نص ورقة السياسات غير محفوظ في المستودع بصيغة مقروءة (هو مشفَّر بكلمة مرور خاصة)،
+ويُنزَّل ملف Word الخاص به من صفحة الورقة نفسها بعد فتحها. الدالة build_brief تعمل فقط إذا
+وُضعت نسخة مقروءة باسم brief.md في جذر المستودع على جهازك، ولا يجوز رفع هذا الملف.
 """
 import re
 import sys

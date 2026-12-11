@@ -244,6 +244,9 @@ thead th { font-weight: 600; color: var(--ink-2); font-size: .85rem; background:
 thead th.num { white-space: normal; min-width: 4.5rem; }
 .t-incidents td:nth-child(4) { min-width: 21rem; }
 .t-incidents th[scope=row], .t-incidents td:first-child { white-space: nowrap; }
+.t-periods td:nth-child(2) { min-width: 9rem; }
+.t-periods td:nth-child(7) { min-width: 19rem; }
+.t-periods .row-muted td, .t-periods .row-muted th { color: var(--ink-2); }
 tbody tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
 td.num, th.num { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; direction: ltr; }
 .prose table, .doc__body table { margin-block: 1.25rem; border: 1px solid var(--line); background: var(--surface); }
@@ -361,6 +364,27 @@ details.fold[open] > summary { border-bottom: 1px solid var(--line); margin-bott
 .doc__body .fig figcaption, .fig__caption { font-size: .9rem; font-weight: 600; margin-bottom: .5rem; }
 .fig__source { font-size: .8rem; color: var(--ink-2); margin-top: .45rem; line-height: 1.6; }
 .doc-note { font-family: var(--sans); font-size: .9rem; text-align: start; }
+
+/* ---------- قفل الورقة ومحرّرها ---------- */
+.brief { font-family: var(--sans); }
+.brief [hidden] { display: none !important; }
+.brief #brief-view { font-family: var(--serif); }
+.brief-lock { max-width: 30rem; margin: 1rem auto 2rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); text-align: start; font-size: 1rem; line-height: 1.8; }
+.brief-lock h2 { margin: 0 0 .35rem; font-size: 1.15rem; color: var(--ink); }
+.brief-lock p { margin: 0 0 1rem; color: var(--ink-2); font-size: .95rem; }
+.brief-lock label, .brief-editor label, .brief-editor__label { display: block; font-weight: 600; font-size: .9rem; margin: 0 0 .35rem; }
+.brief-lock__row { display: flex; gap: .5rem; }
+.brief-lock input, .brief-editor input[type=text] { flex: 1; min-width: 0; width: 100%; font: inherit; padding: .5rem .75rem; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); text-align: left; }
+.brief-lock__msg { min-height: 1.4rem; margin: .6rem 0 0 !important; font-size: .9rem; color: var(--bad) !important; }
+#brief-save-msg { color: var(--ink-2) !important; }
+.brief-toolbar { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.25rem; }
+.brief-toolbar .btn { font-size: .85rem; padding: .3rem .85rem; }
+.brief-editor { text-align: start; font-size: .95rem; line-height: 1.8; }
+.brief-editor__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-block: 1rem; }
+.brief-editor textarea { width: 100%; min-height: 26rem; font-family: var(--sans); font-size: .95rem; line-height: 1.9; padding: .75rem; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); resize: vertical; }
+.brief-editor__preview { height: 26rem; overflow: auto; padding: .75rem 1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-family: var(--serif); font-size: 1rem; line-height: 1.9; text-align: justify; }
+.brief-editor__save { display: grid; gap: .9rem; }
+@media (max-width: 640px) { .brief-editor textarea { min-height: 20rem; } .brief-editor__preview { height: 20rem; } .brief-lock__row { flex-wrap: wrap; } }
 .doc__body .lvl { font-family: var(--sans); font-size: .82rem; font-weight: 700; color: var(--olive); background: var(--olive-soft); border-radius: 6px; padding: .05rem .6rem; margin-inline-end: .4rem; white-space: nowrap; }
 .field { margin-bottom: 1.15rem; }
 .field__label { font-family: var(--sans); font-weight: 700; font-size: 1rem; color: var(--accent); display: block; margin-bottom: .15rem; }

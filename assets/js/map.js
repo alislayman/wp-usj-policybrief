@@ -42,8 +42,9 @@
     map.on("click", function () { map.scrollWheelZoom.enable(); });
     var canvas = L.canvas({ padding: 0.3 });
 
-    fetch(box.getAttribute("data-src"))
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    var src = box.getAttribute("data-src");
+    var load = window.Protect ? window.Protect.json(src) : fetch(src).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+    load
       .then(function (d) { draw(d); })
       .catch(function () {
         var p = document.createElement("p");

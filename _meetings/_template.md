@@ -5,7 +5,7 @@ date: 2026-12-21          # تاريخ الاجتماع YYYY-MM-DD
 time: "18:00"             # اختياري
 location: "عن بُعد"       # المكان أو وسيلة الاتصال
 status: planned           # planned (مُقترح) | held (عُقد) | cancelled (أُلغي)
-participants: [ali, maysaa, mounir, soundous]   # معرّفات الحاضرين من ملف _data/participants.yml
+participants: [ali, maysaa, mounir, soundous, abbas]   # معرّفات الحاضرين من ملف _data/participants.yml
 absent: []                # معرّفات المعتذرين (اختياري)
 summary: "سطر واحد يلخّص الاجتماع، يظهر في قائمة الاجتماعات."
 ---

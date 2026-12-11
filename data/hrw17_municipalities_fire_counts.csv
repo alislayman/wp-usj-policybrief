@@ -1,18 +1,18 @@
 id,name,district,airburst,war,base_mean,base_max
-alma,علما الشعب,صور,False,50,0.8,7
-dhayra,الضهيرة,صور,False,3,0.3,1
+alma,علما الشعب,صور,False,50,0.3,1
+dhayra,الضهيرة,صور,False,3,0.7,1
 boustane,البستان,صور,True,1,0.0,0
-aita,عيتا الشعب,بنت جبيل,True,3,0.4,3
-rmeish,رميش,بنت جبيل,False,1,0.9,5
-yaroun,يارون,بنت جبيل,False,2,0.5,1
+aita,عيتا الشعب,بنت جبيل,True,3,1.0,3
+rmeish,رميش,بنت جبيل,False,1,1.7,5
+yaroun,يارون,بنت جبيل,False,2,0.7,2
 blida,بليدا,مرجعيون,False,0,0.0,0
 mays,ميس الجبل,مرجعيون,True,0,0.0,0
-houla,حولا,مرجعيون,False,4,0.3,3
-markaba,مركبا,مرجعيون,True,4,1.2,6
+houla,حولا,مرجعيون,False,4,1.0,3
+markaba,مركبا,مرجعيون,True,4,3.0,5
 adaisseh,العديسة,مرجعيون,False,0,0.0,0
-kfarkila,كفركلا,مرجعيون,True,0,0.5,3
-burjmuluk,برج الملوك,مرجعيون,False,0,0.8,2
-khiam,الخيام,مرجعيون,False,0,1.3,4
-meri,الماري,حاصبيا,False,0,1.0,4
+kfarkila,كفركلا,مرجعيون,True,0,0.0,0
+burjmuluk,برج الملوك,مرجعيون,False,0,0.7,1
+khiam,الخيام,مرجعيون,False,0,3.0,5
+meri,الماري,حاصبيا,False,0,2.0,3
 kfarchouba,كفرشوبا,حاصبيا,False,0,0.0,0
 shebaa,شبعا,حاصبيا,False,0,0.0,0

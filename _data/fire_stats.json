@@ -9,23 +9,30 @@
   "lebanon_km2": 10186
  },
  "kpi": {
-  "base_zone": 25,
-  "base_sd": 15,
+  "base_label": "2020 إلى 2022",
+  "base_zone": 35.3,
+  "base_sd": 20,
   "base_max": 53,
-  "base_share": 4.8,
+  "base_share": 5.8,
+  "long_base_zone": 25.4,
+  "long_base_max": 53,
+  "ratio_2024_long": 15.7,
   "zone_2023": 119,
   "zone_2024": 397,
   "zone_2025": 41,
-  "ratio_2024": 15.7,
-  "ratio_2023": 4.7,
+  "ratio_2024": 11.2,
+  "ratio_2023": 3.4,
+  "ratio_2025": 1.2,
+  "share_2025": 8.0,
   "share_2024": 34.3,
   "share_2023": 20.2,
   "leb_2024": 1159,
   "south_2024": 729,
   "war1_zone": 479,
   "war1_leb": 1273,
-  "war1_base": 33,
-  "war1_ratio": 14.6,
+  "war1_base": 44.3,
+  "war1_ratio": 10.8,
+  "war1_ratio_long": 15.2,
   "war1_share": 37.6,
   "war1_ba_zone": 9667,
   "war1_ba_total": 16834,
@@ -38,10 +45,28 @@
   "ba_2026_south_share": 94.7,
   "ba_2026_fires": 392,
   "ba_2026_fires_zone": 200,
-  "ba_base_zone": 147,
-  "ba_base_total": 2117,
-  "ba_2026_ratio": 43.5,
-  "ba_2024_ratio": 62.8,
+  "ba_base_zone": 130,
+  "ba_base_total": 2051,
+  "ba_base_share": 6.3,
+  "ba_base_max": 386,
+  "ba_2025_zone": 524,
+  "ba_2025_share": 16.6,
+  "ba_2025_ratio": 4.0,
+  "ba_2023_zone": 528,
+  "ba_2023_ratio": 4.1,
+  "ba_normal_pct_of_2026": 2.0,
+  "inter_ba_zone": 524,
+  "inter_ba_total": 3151,
+  "inter_ba_base": 130,
+  "inter_ba_ratio": 4.0,
+  "inter_ba_share": 16.6,
+  "inter_hs_zone": 41,
+  "inter_hs_leb": 530,
+  "inter_hs_base": 36.7,
+  "inter_hs_ratio": 1.1,
+  "inter_hs_end": "2025-12-30",
+  "ba_2026_ratio": 49.3,
+  "ba_2024_ratio": 71.1,
   "ba_zone_pct_of_zone_2026": 10.0,
   "ba_zone_pct_of_zone_2024": 14.5,
   "ba_two_wars_zone": 16690,
@@ -54,23 +79,23 @@
   "hs_2026_south": 1079,
   "hs_2026_south_share": 72.3,
   "hrw_war": 60,
-  "hrw_base": 6.3,
-  "hrw_base_max": 18,
-  "hrw_ratio": 9.5,
+  "hrw_base": 10.3,
+  "hrw_base_max": 14,
+  "hrw_ratio": 5.8,
   "hrw_rest_war": 36,
-  "hrw_rest_base": 5.4,
-  "hrw_rest_ratio": 6.7,
+  "hrw_rest_base": 6.7,
+  "hrw_rest_ratio": 5.4,
   "hrw_circle_km2": 387,
   "radius_km": 3.0,
   "p1_zone": 195,
-  "p1_base": 23.9,
-  "p1_ratio": 8.2,
+  "p1_base": 32.0,
+  "p1_ratio": 6.1,
   "p1_ba_zone": 5410,
   "p1_ba_south": 6167,
   "oct23_zone": 81,
-  "oct23_base": 6.4,
+  "oct23_base": 9.7,
   "oct23_base_max": 20,
-  "oct23_ratio": 12.7,
+  "oct23_ratio": 8.4,
   "oct23_ba_zone": 430,
   "ba_union_zone": 14701,
   "ba_union_pct": 23.1,
@@ -138,15 +163,15 @@
    "highlightName": "سنتا الحرب الأولى (2023 و2024)",
    "restName": "باقي السنوات",
    "ref": {
-    "value": 25,
-    "label": "متوسط 2012 إلى 2022"
+    "value": 35,
+    "label": "متوسط 2020 إلى 2022"
    },
    "unit": "نقطة حرارية (VIIRS S-NPP)",
    "catLabel": "السنة",
    "valueName": "نقاط الحرائق"
   },
   "war1_months": {
-   "title": "نقاط الحرائق شهرياً داخل المنطقة خلال الحرب الأولى مقابل متوسط الشهر نفسه في 2012 إلى 2022",
+   "title": "نقاط الحرائق شهرياً داخل المنطقة خلال الحرب الأولى مقابل متوسط الشهر نفسه في 2020 إلى 2022",
    "categories": [
     "تشرين الأول 2023",
     "تشرين الثاني 2023",
@@ -181,43 +206,43 @@
    ],
    "series": [
     {
-     "name": "متوسط الشهر نفسه 2012 إلى 2022",
+     "name": "متوسط الشهر نفسه 2020 إلى 2022",
      "color": "muted",
      "values": [
-      4.1,
-      2.5,
-      0.5,
-      0.5,
-      0.1,
-      0.4,
-      0.4,
-      1.4,
-      2.1,
-      6.0,
+      7.7,
+      2.0,
+      0.7,
+      2.0,
+      0.0,
+      1.0,
+      1.0,
+      2.3,
       3.3,
-      4.3,
-      4.1,
-      2.5
+      4.7,
+      4.0,
+      6.7,
+      7.7,
+      2.0
      ]
     },
     {
      "name": "الزيادة فوق المتوسط",
      "color": "1",
      "values": [
-      76.9,
+      73.3,
       0,
-      0.5,
+      0.3,
       0,
       0,
       0,
-      0.6,
-      7.6,
-      48.9,
-      3.0,
-      28.7,
-      36.7,
-      240.9,
-      6.5
+      0,
+      6.7,
+      47.7,
+      4.3,
+      28.0,
+      34.3,
+      237.3,
+      7.0
      ]
     }
    ],
@@ -419,6 +444,92 @@
   }
  },
  "tables": {
+  "periods": [
+   {
+    "year": 2020,
+    "phase": "قبل الحرب",
+    "prewar": true,
+    "hs_zone": 39,
+    "hs_share": 6.5,
+    "ba_zone": 386,
+    "ba_total": 3291,
+    "ba_share": 11.7,
+    "inc_verified": 0,
+    "inc_reported": 0
+   },
+   {
+    "year": 2021,
+    "phase": "قبل الحرب",
+    "prewar": true,
+    "hs_zone": 53,
+    "hs_share": 6.5,
+    "ba_zone": 2,
+    "ba_total": 2613,
+    "ba_share": 0.1,
+    "inc_verified": 0,
+    "inc_reported": 0
+   },
+   {
+    "year": 2022,
+    "phase": "قبل الحرب",
+    "prewar": true,
+    "hs_zone": 14,
+    "hs_share": 3.5,
+    "ba_zone": 2,
+    "ba_total": 249,
+    "ba_share": 0.8,
+    "inc_verified": 0,
+    "inc_reported": 0
+   },
+   {
+    "year": 2023,
+    "phase": "الحرب الأولى (من 8 تشرين الأول)",
+    "prewar": false,
+    "hs_zone": 119,
+    "hs_share": 20.2,
+    "ba_zone": 528,
+    "ba_total": 1889,
+    "ba_share": 27.9,
+    "inc_verified": 9,
+    "inc_reported": 0
+   },
+   {
+    "year": 2024,
+    "phase": "الحرب الأولى (حتى 27 تشرين الثاني)",
+    "prewar": false,
+    "hs_zone": 397,
+    "hs_share": 34.3,
+    "ba_zone": 9237,
+    "ba_total": 16358,
+    "ba_share": 56.5,
+    "inc_verified": 5,
+    "inc_reported": 0
+   },
+   {
+    "year": 2025,
+    "phase": "بين الحربين",
+    "prewar": false,
+    "hs_zone": 41,
+    "hs_share": 8.0,
+    "ba_zone": 524,
+    "ba_total": 3151,
+    "ba_share": 16.6,
+    "inc_verified": 0,
+    "inc_reported": 2
+   },
+   {
+    "year": 2026,
+    "phase": "الحرب الثانية وما بعدها",
+    "prewar": false,
+    "hs_zone": null,
+    "hs_share": null,
+    "ba_zone": 6401,
+    "ba_total": 9260,
+    "ba_share": 69.1,
+    "inc_verified": 1,
+    "inc_reported": 8
+   }
+  ],
   "annual": [
    {
     "year": 2012,
@@ -510,85 +621,85 @@
     "year": 2023,
     "month": 10,
     "zone": 81,
-    "baseline": 4.1
+    "baseline": 7.7
    },
    {
     "year": 2023,
     "month": 11,
     "zone": 0,
-    "baseline": 2.5
+    "baseline": 2.0
    },
    {
     "year": 2023,
     "month": 12,
     "zone": 1,
-    "baseline": 0.5
+    "baseline": 0.7
    },
    {
     "year": 2024,
     "month": 1,
     "zone": 0,
-    "baseline": 0.5
+    "baseline": 2.0
    },
    {
     "year": 2024,
     "month": 2,
     "zone": 0,
-    "baseline": 0.1
+    "baseline": 0.0
    },
    {
     "year": 2024,
     "month": 3,
     "zone": 0,
-    "baseline": 0.4
+    "baseline": 1.0
    },
    {
     "year": 2024,
     "month": 4,
     "zone": 1,
-    "baseline": 0.4
+    "baseline": 1.0
    },
    {
     "year": 2024,
     "month": 5,
     "zone": 9,
-    "baseline": 1.4
+    "baseline": 2.3
    },
    {
     "year": 2024,
     "month": 6,
     "zone": 51,
-    "baseline": 2.1
+    "baseline": 3.3
    },
    {
     "year": 2024,
     "month": 7,
     "zone": 9,
-    "baseline": 6.0
+    "baseline": 4.7
    },
    {
     "year": 2024,
     "month": 8,
     "zone": 32,
-    "baseline": 3.3
+    "baseline": 4.0
    },
    {
     "year": 2024,
     "month": 9,
     "zone": 41,
-    "baseline": 4.3
+    "baseline": 6.7
    },
    {
     "year": 2024,
     "month": 10,
     "zone": 245,
-    "baseline": 4.1
+    "baseline": 7.7
    },
    {
     "year": 2024,
     "month": 11,
     "zone": 9,
-    "baseline": 2.5
+    "baseline": 2.0
    }
   ],
   "ba_years": [
@@ -787,6 +898,92 @@
     "ba_fires": 290,
     "hs_zone": 499,
     "hs_total": 1297
+   }
+  ],
+  "inter_places": [
+   {
+    "place": "Jejime",
+    "ha": 200,
+    "fires": 1
+   },
+   {
+    "place": "Froune",
+    "ha": 44,
+    "fires": 1
+   },
+   {
+    "place": "Chihine",
+    "ha": 43,
+    "fires": 1
+   },
+   {
+    "place": "Yaroune",
+    "ha": 42,
+    "fires": 2
+   },
+   {
+    "place": "Houla",
+    "ha": 26,
+    "fires": 3
+   },
+   {
+    "place": "Meis El-Jabal",
+    "ha": 21,
+    "fires": 2
+   },
+   {
+    "place": "Chabaaa",
+    "ha": 19,
+    "fires": 1
+   },
+   {
+    "place": "El-Kherbeh",
+    "ha": 17,
+    "fires": 1
+   }
+  ],
+  "inter_months": [
+   {
+    "year": 2025,
+    "month": 5,
+    "ha": 33,
+    "fires": 5
+   },
+   {
+    "year": 2025,
+    "month": 6,
+    "ha": 128,
+    "fires": 13
+   },
+   {
+    "year": 2025,
+    "month": 7,
+    "ha": 106,
+    "fires": 6
+   },
+   {
+    "year": 2025,
+    "month": 8,
+    "ha": 10,
+    "fires": 2
+   },
+   {
+    "year": 2025,
+    "month": 9,
+    "ha": 19,
+    "fires": 2
+   },
+   {
+    "year": 2025,
+    "month": 10,
+    "ha": 20,
+    "fires": 3
+   },
+   {
+    "year": 2025,
+    "month": 11,
+    "ha": 207,
+    "fires": 3
    }
   ],
   "landcover_2026": [
@@ -1068,8 +1265,8 @@
     "district": "صور",
     "airburst": false,
     "war": 50,
-    "base_mean": 0.8,
-    "base_max": 7
+    "base_mean": 0.3,
+    "base_max": 1
    },
    {
     "id": "dhayra",
@@ -1077,7 +1274,7 @@
     "district": "صور",
     "airburst": false,
     "war": 3,
-    "base_mean": 0.3,
+    "base_mean": 0.7,
     "base_max": 1
    },
    {
@@ -1095,7 +1292,7 @@
     "district": "بنت جبيل",
     "airburst": true,
     "war": 3,
-    "base_mean": 0.4,
+    "base_mean": 1.0,
     "base_max": 3
    },
    {
@@ -1104,7 +1301,7 @@
     "district": "بنت جبيل",
     "airburst": false,
     "war": 1,
-    "base_mean": 0.9,
+    "base_mean": 1.7,
     "base_max": 5
    },
    {
@@ -1113,8 +1310,8 @@
     "district": "بنت جبيل",
     "airburst": false,
     "war": 2,
-    "base_mean": 0.5,
-    "base_max": 1
+    "base_mean": 0.7,
+    "base_max": 2
    },
    {
     "id": "blida",
@@ -1140,7 +1337,7 @@
     "district": "مرجعيون",
     "airburst": false,
     "war": 4,
-    "base_mean": 0.3,
+    "base_mean": 1.0,
     "base_max": 3
    },
    {
@@ -1149,8 +1346,8 @@
     "district": "مرجعيون",
     "airburst": true,
     "war": 4,
-    "base_mean": 1.2,
-    "base_max": 6
+    "base_mean": 3.0,
+    "base_max": 5
    },
    {
     "id": "adaisseh",
@@ -1167,8 +1364,8 @@
     "district": "مرجعيون",
     "airburst": true,
     "war": 0,
-    "base_mean": 0.5,
-    "base_max": 3
+    "base_mean": 0.0,
+    "base_max": 0
    },
    {
     "id": "burjmuluk",
@@ -1176,8 +1373,8 @@
     "district": "مرجعيون",
     "airburst": false,
     "war": 0,
-    "base_mean": 0.8,
-    "base_max": 2
+    "base_mean": 0.7,
+    "base_max": 1
    },
    {
     "id": "khiam",
@@ -1185,8 +1382,8 @@
     "district": "مرجعيون",
     "airburst": false,
     "war": 0,
-    "base_mean": 1.3,
-    "base_max": 4
+    "base_mean": 3.0,
+    "base_max": 5
    },
    {
     "id": "meri",
@@ -1194,8 +1391,8 @@
     "district": "حاصبيا",
     "airburst": false,
     "war": 0,
-    "base_mean": 1.0,
-    "base_max": 4
+    "base_mean": 2.0,
+    "base_max": 3
    },
    {
     "id": "kfarchouba",
@@ -1724,8 +1921,8 @@
     "label": "المعتمدة: خريطة 18 حزيران 2026 بعد إغلاقها على الحدود الدولية",
     "area_km2": 637,
     "snpp_2024": 397,
-    "snpp_base": 25.4,
-    "ratio_2024": 15.7,
+    "snpp_base": 35.3,
+    "ratio_2024": 11.2,
     "ba_2024": 9237,
     "ba_2026": 6401,
     "ba_2026_share": 69.1,
@@ -1737,8 +1934,8 @@
     "label": "المضلّع كما رُسم من الخريطة، بلا تعديل",
     "area_km2": 583,
     "snpp_2024": 388,
-    "snpp_base": 25.0,
-    "ratio_2024": 15.5,
+    "snpp_base": 35.3,
+    "ratio_2024": 11.0,
     "ba_2024": 7828,
     "ba_2026": 5828,
     "ba_2026_share": 62.9,
@@ -1750,8 +1947,8 @@
     "label": "توسيع الحدّ الشمالي 1 كلم",
     "area_km2": 781,
     "snpp_2024": 429,
-    "snpp_base": 33.3,
-    "ratio_2024": 12.9,
+    "snpp_base": 41.3,
+    "ratio_2024": 10.4,
     "ba_2024": 9890,
     "ba_2026": 7271,
     "ba_2026_share": 78.5,
@@ -1763,8 +1960,8 @@
     "label": "تقليص الحدّ الشمالي 1 كلم",
     "area_km2": 391,
     "snpp_2024": 275,
-    "snpp_base": 14.9,
-    "ratio_2024": 18.4,
+    "snpp_base": 22.3,
+    "ratio_2024": 12.3,
     "ba_2024": 5825,
     "ba_2026": 4238,
     "ba_2026_share": 45.8,
@@ -1776,8 +1973,8 @@
     "label": "خريطة 19 نيسان 2026 (الخط الأصفر كما أُعلن أولاً)",
     "area_km2": 507,
     "snpp_2024": 352,
-    "snpp_base": 22.0,
-    "ratio_2024": 16.0,
+    "snpp_base": 29.7,
+    "ratio_2024": 11.9,
     "ba_2024": 8603,
     "ba_2026": 5967,
     "ba_2026_share": 64.4,
@@ -1790,35 +1987,35 @@
     "district": "مرجعيون",
     "wp_hits": 169,
     "hotspots": 29,
-    "hotspots_base": 11.2,
+    "hotspots_base": 16.3,
     "burnt_ha": 2218
    },
    {
     "district": "صور",
     "wp_hits": 54,
     "hotspots": 92,
-    "hotspots_base": 31.6,
+    "hotspots_base": 29.0,
     "burnt_ha": 1000
    },
    {
     "district": "بنت جبيل",
     "wp_hits": 45,
     "hotspots": 53,
-    "hotspots_base": 11.1,
+    "hotspots_base": 12.7,
     "burnt_ha": 1902
    },
    {
     "district": "حاصبيا",
     "wp_hits": 19,
     "hotspots": 24,
-    "hotspots_base": 4.5,
+    "hotspots_base": 4.3,
     "burnt_ha": 1134
    },
    {
     "district": "النبطية",
     "wp_hits": 3,
     "hotspots": 13,
-    "hotspots_base": 22.6,
+    "hotspots_base": 22.7,
     "burnt_ha": 18
    }
   ],
