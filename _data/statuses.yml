@@ -1,0 +1,73 @@
+# تسميات الحالات المستخدمة في الموقع. لا تغيّر المفاتيح (يسار)، غيّر التسمية فقط إن أردت.
+
+# حالة ورقة السياسات (تُضبط في أعلى ملف brief.md)
+brief:
+  draft:
+    label: مسودة
+    tone: warn
+  review:
+    label: قيد المراجعة
+    tone: info
+  final:
+    label: نسخة نهائية
+    tone: good
+  submitted:
+    label: مُسلَّمة
+    tone: good
+  published:
+    label: منشورة
+    tone: good
+
+# حالة المهمة (في ملف _data/tasks.yml)
+task:
+  todo:
+    label: لم تبدأ
+    tone: neutral
+  doing:
+    label: قيد التنفيذ
+    tone: info
+  done:
+    label: منجزة
+    tone: good
+  blocked:
+    label: متعثرة
+    tone: bad
+
+# حالة محطة الجدول الزمني (في ملف _data/timeline.yml)
+milestone:
+  done:
+    label: تمّت
+    tone: good
+  current:
+    label: جارية
+    tone: info
+  upcoming:
+    label: قادمة
+    tone: neutral
+  late:
+    label: متأخرة
+    tone: bad
+
+# حالة الاجتماع (في أعلى كل ملف داخل _meetings)
+meeting:
+  planned:
+    label: مُقترح
+    tone: neutral
+  held:
+    label: عُقد
+    tone: good
+  cancelled:
+    label: أُلغي
+    tone: bad
+
+# درجة التحقق من المصدر (في ملف _data/sources.yml)
+verify:
+  read:
+    label: قُرئ المصدر مباشرة
+    tone: good
+  secondary:
+    label: نقلاً عن مصدر ثانوي
+    tone: warn
+  computed:
+    label: محسوب من البيانات
+    tone: info

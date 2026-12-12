@@ -1,0 +1,18 @@
+# إعدادات البناء الفعلي (GitHub Actions والتشغيل المحلي):
+#   bundle exec jekyll build --config _config.yml,_config.build.yml
+# بعد البناء تُشفَّر الصفحات والملفات بالسكربت scripts/protect.mjs.
+protected_build: true
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - package.json
+  - scripts
+  - data/raw
+  - vendor
+  - node_modules
+  - "_meetings/_template.md"
+  - evidence_content.html
+  - _config.build.yml
+  - _config.ci.yml

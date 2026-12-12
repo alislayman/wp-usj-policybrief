@@ -1,0 +1,59 @@
+---
+title: الاجتماعات
+permalink: /meetings/
+lead: محاضر اجتماعات الفريق، مع تاريخ كل اجتماع والمشاركين فيه والقرارات والمهام الناتجة عنه.
+edit_path: _meetings
+edit_hint: كل اجتماع ملف مستقل داخل المجلد _meetings
+---
+{%- assign meetings = site.meetings | sort: "date" | reverse -%}
+{%- assign held = site.meetings | where: "status", "held" | size -%}
+
+<section class="section">
+  <div class="tiles">
+    <div class="tile">
+      <p class="tile__label">اجتماعات عُقدت</p>
+      <p class="tile__value">{{ held }}</p>
+    </div>
+    <div class="tile">
+      <p class="tile__label">اجتماعات مُقترحة</p>
+      <p class="tile__value">{{ site.meetings | where: "status", "planned" | size }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  {%- if meetings.size == 0 %}
+  <p class="muted">لا توجد محاضر بعد.</p>
+  {%- else %}
+  <div class="meeting-list">
+    {%- for m in meetings %}
+    <article class="meeting-card">
+      <div class="meeting-card__date">
+        {% include date_ar.html date=m.date %}
+        {%- if m.time %}<small>{{ m.time }}</small>{% endif %}
+        {%- if m.location %}<small>{{ m.location }}</small>{% endif %}
+      </div>
+      <div>
+        <h2 class="meeting-card__title"><a href="{{ m.url | relative_url }}">{{ m.title }}</a> {% include badge.html group="meeting" key=m.status %}</h2>
+        {%- if m.summary %}<p class="meeting-card__summary">{{ m.summary }}</p>{% endif %}
+        {%- if m.participants and m.participants.size > 0 %}
+        <ul class="chip-list" aria-label="المشاركون">
+          {%- for pid in m.participants %}
+          {%- assign person = site.data.participants | where: "id", pid | first %}
+          <li class="chip">{{ person.name | default: pid }}</li>
+          {%- endfor %}
+        </ul>
+        {%- else %}
+        <p class="muted small" style="margin:0">المشاركون: لم يُسجَّلوا بعد</p>
+        {%- endif %}
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+</section>
+
+<div class="callout">
+  <p class="callout__title">إضافة محضر جديد</p>
+  <p>انسخ الملف <code>_meetings/_template.md</code> إلى ملف جديد باسم يبدأ بالتاريخ، مثل <code>_meetings/2026-12-21-review.md</code>، ثم عدّل التاريخ وقائمة المشاركين واكتب المحضر. التفاصيل في صفحة <a href="{{ '/guide/' | relative_url }}">كيف أحدّث الموقع؟</a></p>
+</div>
