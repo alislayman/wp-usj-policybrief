@@ -7,6 +7,8 @@ url: "https://alislayman.github.io"
 baseurl: "/wp-usj-policybrief"
 repository: "alislayman/wp-usj-policybrief"
 timezone: Asia/Beirut
+# مجلد Google Drive للملفات المشتركة بين أعضاء الفريق (لا يفتح إلا لمن أُضيف إليه)
+shared_drive: "https://drive.google.com/drive/folders/1jABjrrQzYlL0lwrTk3cqzLPlqQRE8Spr"
 # إظهار الاجتماعات المقترحة ذات التاريخ المستقبلي
 future: true
 
