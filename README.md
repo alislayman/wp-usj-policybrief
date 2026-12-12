@@ -18,6 +18,7 @@
 | الجدول الزمني | المحطات والاجتماعات والتسليمات | `_data/timeline.yml` |
 | المشاركون | أربعة باحثين ومشرف الفريق | `_data/participants.yml` |
 | الاجتماعات | محضر لكل اجتماع مع تاريخه والمشاركين فيه | `_meetings/` |
+| دليل المقابلتين | أسئلة المقابلة القانونية والمقابلة البيئية | `interviews.html` |
 | ورقة السياسات | نص الورقة وحالتها (مسودة افتراضياً)، بكلمة مرور خاصة | `brief.html` و`_data/brief_enc.json` |
 | الأدلة والبيانات | الخريطة، الرسوم، سجل الحوادث، الإطار القانوني، سجل المصادر، بكلمة مرور الورقة | `evidence.html` و`assets/secure/evidence.bin` |
 
@@ -34,7 +35,7 @@
 node scripts/evidence.mjs unpack   # يفكّ ملفات العمل (يطلب كلمة مرور الورقة)
 node scripts/evidence.mjs pack     # يبني الصفحة ويعيد كتابة الملفين المشفَّرين
 node scripts/evidence.mjs clean    # يحذف ملفات العمل المقروءة
-python3 scripts/make_docx.py       # توليد ملف Word للمقترح (يحتاج إلى python-docx و beautifulsoup4)
+python3 scripts/make_docx.py       # توليد ملفَّي Word للمقترح ودليل المقابلتين (يحتاج إلى python-docx و beautifulsoup4)
 ```
 
 ## الخصوصية والحقوق

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""يولّد ملف Word للمقترح (صفحة واحدة) من صفحة الموقع proposal.html.
+"""يولّد ملفَّي Word من صفحتَي الموقع: المقترح (proposal.html) ودليل المقابلتين (interviews.html).
 
 الاستخدام (من جذر المستودع):
     python3 scripts/make_docx.py
 
-المخرج:
+المخرجات:
     assets/files/proposal-v2.docx
+    assets/files/interview-guide.docx
 
 المتطلبات: python-docx و beautifulsoup4 و PyYAML
     pip install python-docx beautifulsoup4 pyyaml
@@ -161,6 +162,52 @@ def build_proposal():
     return out
 
 
+def build_guide():
+    """دليل المقابلتين: عناوين وفقرات وقوائم. الأسئلة مرقّمة كما في الصفحة (الخاصية start)."""
+    fm, body = front_matter(ROOT / "interviews.html")
+    soup = BeautifulSoup(body, "html.parser")
+    size = 11
+    doc = new_doc(2)
+    grey = RGBColor(0x55, 0x55, 0x55)
+
+    p = para(doc, 9.5, "center", after=0)
+    add_run(p, fm["series"], 9.5, color=grey)
+    p = para(doc, 15, "center", after=2, line=1.2)
+    add_run(p, fm["doc_title"], 15, bold=True)
+    p = para(doc, 10.5, "center", after=0)
+    add_run(p, fm["subtitle"], 10.5)
+    p = para(doc, 9.5, "center", after=8)
+    status = {"draft": "مسودة", "review": "قيد المراجعة", "final": "نسخة نهائية"}.get(fm.get("status"), "")
+    add_run(p, f"{status} · الإصدار {fm['version']} · {fm['updated']}", 9.5, color=grey)
+
+    for el in soup.children:
+        if isinstance(el, NavigableString):
+            continue
+        if el.name == "h2":
+            p = para(doc, 13, "left", after=3, before=10, keep=True)
+            add_run(p, el.get_text(strip=True), 13, bold=True, color=ACCENT)
+        elif el.name == "h3":
+            p = para(doc, 11.5, "left", after=2, before=6, keep=True)
+            add_run(p, el.get_text(strip=True), 11.5, bold=True)
+        elif el.name == "p":
+            p = para(doc, size, after=4, line=1.2)
+            inline(p, el, size)
+        elif el.name in ("ol", "ul"):
+            start = int(el.get("start", 1))
+            for i, li in enumerate(el.find_all("li", recursive=False)):
+                p = para(doc, size, after=4, line=1.2, indent=0.7)
+                add_run(p, f"{start + i}. " if el.name == "ol" else "• ", size, bold=True)
+                key = li.find("span", class_="lvl")
+                if key is not None and el.name == "ol":
+                    key.extract()
+                    add_run(p, "أساسي: ", size, bold=True, color=ACCENT)
+                inline(p, li, size)
+
+    out = ROOT / "assets" / "files" / "interview-guide.docx"
+    doc.save(out)
+    return out
+
+
 def build_brief():
     import markdown
 
@@ -248,6 +295,7 @@ def build_brief():
 
 if __name__ == "__main__":
     print("written:", build_proposal())
+    print("written:", build_guide())
     if (ROOT / "brief.md").exists():
         try:
             print("written:", build_brief())
