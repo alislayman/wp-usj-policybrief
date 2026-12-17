@@ -37,7 +37,7 @@
     var map = L.map(box, { scrollWheelZoom: false, preferCanvas: true, zoomSnap: 0.25 }).setView([33.25, 35.42], 10);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 16,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · حدود المنطقة مشتقة من خريطتَي AJ Labs (الجزيرة، CC BY-NC-SA) · الحرائق: NASA FIRMS و EFFIS'
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · حدود المنطقة مستخرجة من خريطتَي الجيش الإسرائيلي المنشورتين في 19 نيسان و18 حزيران 2026 · المنطقتان التجريبيتان عن AJ Labs (الجزيرة، CC BY-NC-SA) · الحرائق: NASA FIRMS و EFFIS'
     }).addTo(map);
     map.on("click", function () { map.scrollWheelZoom.enable(); });
     var canvas = L.canvas({ padding: 0.3 });
@@ -80,10 +80,6 @@
         return L.circleMarker([p[1], p[0]], { renderer: canvas, radius: 2.5, stroke: false, fillColor: C2, fillOpacity: 0.75 })
           .bindPopup(popup(["نقطة حريق نشطة (VIIRS)", dateAr(p[2])]));
       }));
-      layers.hs26 = L.layerGroup(d.hs26.map(function (p) {
-        return L.circleMarker([p[1], p[0]], { renderer: canvas, radius: 2.5, stroke: false, fillColor: C1, fillOpacity: 0.8 })
-          .bindPopup(popup(["نقطة حريق نشطة (EFFIS)", dateAr(p[2]), p[3] ? "داخل منطقة الخط الأصفر" : "خارج المنطقة"]));
-      }));
 
       layers.hrw17 = L.layerGroup(d.hrw17.map(function (m) {
         return L.circleMarker([m.lat, m.lon], { radius: 9, color: INK, weight: 1.25, dashArray: m.airburst ? null : "3 3", fill: false })
@@ -93,9 +89,17 @@
 
       layers.incidents = L.layerGroup(d.incidents.map(function (x) {
         var verified = x.level === "verified";
-        var match = x.n > 0 || x.ha > 0
-          ? "حرائق مرصودة في دائرة 3 كلم خلال 3 أيام: " + x.n + " نقطة، " + x.ha + " هكتار"
-          : "لا حرائق مرصودة بالأقمار الصناعية في دائرة 3 كلم خلال 3 أيام";
+        /* n فارغة حين لا تغطي ملفات NASA FIRMS تاريخ الحادثة: المطابقة عندها بالمساحات المحترقة وحدها */
+        var match;
+        if (x.n === null || x.n === undefined) {
+          match = x.ha > 0
+            ? "مساحة محترقة مرصودة في دائرة 3 كلم خلال 3 أيام: " + x.ha + " هكتار (نقاط الحرائق غير متاحة لهذا التاريخ)"
+            : "لا مساحة محترقة مرصودة في دائرة 3 كلم خلال 3 أيام (نقاط الحرائق غير متاحة لهذا التاريخ)";
+        } else {
+          match = x.n > 0 || x.ha > 0
+            ? "حرائق مرصودة في دائرة 3 كلم خلال 3 أيام: " + x.n + " نقطة، " + x.ha + " هكتار"
+            : "لا حرائق مرصودة بالأقمار الصناعية في دائرة 3 كلم خلال 3 أيام";
+        }
         return L.circleMarker([x.lat, x.lon], {
           radius: 6, color: "#ffffff", weight: 2, fillColor: verified ? INK : "#ffffff", fillOpacity: 1,
           className: "wp-marker"
@@ -110,8 +114,8 @@
         if (m.options.fillColor === "#ffffff") m.setStyle({ color: INK, weight: 2 });
       });
 
-      var defaults = { zone: true, april: false, pilots: true, ba_war1: true, ba26: true, hs_war1: false, hs26: false, hrw17: true, incidents: true };
-      var order = ["zone", "april", "pilots", "ba_war1", "ba26", "hs_war1", "hs26", "hrw17", "incidents"];
+      var defaults = { zone: true, april: false, pilots: true, ba_war1: true, ba26: true, hs_war1: false, hrw17: true, incidents: true };
+      var order = ["zone", "april", "pilots", "ba_war1", "ba26", "hs_war1", "hrw17", "incidents"];
       order.forEach(function (k) { if (defaults[k]) layers[k].addTo(map); });
 
       var inputs = document.querySelectorAll("[data-map-layer]");

@@ -64,13 +64,13 @@ node scripts/evidence.mjs clean    # يحذف ملفات العمل المقرو
 
 ```bash
 pip install shapely pyproj numpy pyyaml
-python3 scripts/fetch_data.py --effis   # يحدّث بيانات EFFIS للسنة الجارية
+python3 scripts/fetch_data.py --effis   # يحدّث مساحات EFFIS المحترقة للسنة الجارية
 python3 scripts/build_stats.py          # يعيد حساب الأرقام وبيانات الخريطة
 ```
 
-- `scripts/fetch_data.py` بلا خيارات ينزّل أيضاً أرشيف NASA FIRMS السنوي. عند نشر ملف عام 2026 في هذا الأرشيف أعيدوا تشغيله.
-- خدمة EFFIS تحتفظ بنقاط الحرائق لنحو سنة واحدة، لذلك تُحفظ النسخ المنزَّلة في `data/raw` ضمن ملفات العمل ولا تُحذف.
-- حدود منطقة الخط الأصفر في `data/geo/zone_2026_06_18.geojson`. إذا توفرت حدود أدق استبدلوا الملف وأعيدوا تشغيل `build_stats.py`.
+- مصدرا الحرائق اثنان فقط: NASA FIRMS لنقاط الحرائق النشطة، و EFFIS للمساحات المحترقة.
+- `scripts/fetch_data.py` بلا خيارات ينزّل أيضاً أرشيف NASA FIRMS السنوي. ملف السنة الجارية لا يُنشر في الأرشيف المفتوح قبل انتهائها: يمكن تنزيله من أداة Archive Download في موقع FIRMS (بحساب Earthdata مجاني) وحفظه باسم `data/raw/firms/viirs-snpp_2026_Lebanon.csv`، ثم إعادة تشغيل `build_stats.py`.
+- حدود منطقة الخط الأصفر في `data/geo/idf_security_zone_2026_06_18.geojson`، وطريقة استخراجها في `scripts/georef/`. إذا توفرت حدود أدق استبدلوا الملف وأعيدوا تشغيل `build_stats.py`.
 
 ## كلمتا المرور
 
