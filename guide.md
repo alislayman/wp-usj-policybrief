@@ -71,6 +71,7 @@ python3 scripts/build_stats.py          # يعيد حساب الأرقام وب�
 - مصدرا الحرائق اثنان فقط: NASA FIRMS لنقاط الحرائق النشطة، و EFFIS للمساحات المحترقة.
 - `scripts/fetch_data.py` بلا خيارات ينزّل أيضاً أرشيف NASA FIRMS السنوي. ملف السنة الجارية لا يُنشر في الأرشيف المفتوح قبل انتهائها: يمكن تنزيله من أداة Archive Download في موقع FIRMS (بحساب Earthdata مجاني) وحفظه باسم `data/raw/firms/viirs-snpp_2026_Lebanon.csv`، ثم إعادة تشغيل `build_stats.py`.
 - حدود منطقة الخط الأصفر في `data/geo/idf_security_zone_2026_06_18.geojson`، وطريقة استخراجها في `scripts/georef/`. إذا توفرت حدود أدق استبدلوا الملف وأعيدوا تشغيل `build_stats.py`.
+- أراضي القرى حول الخط في `data/geo/villages_near_line.geojson`. تُبنى بسكربتين في `scripts/georef/`: الأول `fetch_villages_overture.py` ينزّل حدود القرى (يحتاج إلى `pip install pyarrow`)، والثاني `build_villages.py` يصنّف القرى بحسب موقعها من الخط. إذا تغيّرت حدود المنطقة أعيدوا تشغيل الثاني قبل `build_stats.py`.
 
 ## كلمتا المرور
 

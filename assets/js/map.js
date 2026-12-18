@@ -1,4 +1,4 @@
-/* خريطة صفحة الأدلة: منطقة الخط الأصفر، الحرائق (نقاط ومساحات محترقة) وحوادث الفوسفور الأبيض.
+/* خريطة صفحة الأدلة: منطقة الخط الأصفر، القرى حول الخط، الحرائق (نقاط ومساحات محترقة) وحوادث الفوسفور الأبيض.
    البيانات في assets/data/map.json ويولّدها scripts/build_stats.py.
    كل نص وارد من البيانات يُدرج عبر textContent. */
 (function () {
@@ -33,11 +33,12 @@
     var C1 = "#cf4f1f", C2 = "#257de0";
     var INK = "#1d1b18";
     var ZONE = "#b7791f";
+    var CUT = "#7b3fa8", ADJ = "#0f8a6d";   // قرى يقطعها الخط، وقرى ملاصقة له (الملاصقة بخط متقطع أيضاً)
 
     var map = L.map(box, { scrollWheelZoom: false, preferCanvas: true, zoomSnap: 0.25 }).setView([33.25, 35.42], 10);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 16,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · حدود المنطقة مستخرجة من خريطتَي الجيش الإسرائيلي المنشورتين في 19 نيسان و18 حزيران 2026 · المنطقتان التجريبيتان عن AJ Labs (الجزيرة، CC BY-NC-SA) · الحرائق: NASA FIRMS و EFFIS'
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · حدود المنطقة مستخرجة من خريطتَي الجيش الإسرائيلي المنشورتين في 19 نيسان و18 حزيران 2026 · المنطقتان التجريبيتان عن AJ Labs (الجزيرة، CC BY-NC-SA) · حدود القرى: OpenStreetMap عبر Overture Maps · الحرائق: NASA FIRMS و EFFIS'
     }).addTo(map);
     map.on("click", function () { map.scrollWheelZoom.enable(); });
     var canvas = L.canvas({ padding: 0.3 });
@@ -66,6 +67,33 @@
         return L.geoJSON(g, { style: { color: INK, weight: 1.5, dashArray: "2 4", fillOpacity: 0.04, fillColor: INK } })
           .bindPopup(popup(["منطقة تجريبية", "من المناطق التي نص الاتفاق الإطاري على تسليمها للجيش اللبناني."]));
       }));
+
+      /* القرى حول الخط: أراضي كل قرية مع حرائقها وما وُثّق فيها */
+      function villageLayer(keep) {
+        return L.layerGroup((d.villages || []).filter(keep).map(function (v) {
+          var pos = v.pos === "inside" ? "داخل المنطقة"
+            : v.pos === "cut" ? "يقطعها الخط: " + Math.round(v.pz) + "% من أراضيها داخل المنطقة"
+            : "ملاصقة للخط من الخارج";
+          var wp = v.hrw ? "من البلدات الـ17 التي تحققت هيومن رايتس ووتش من استخدام الفوسفور الأبيض فيها"
+            : v.wp > 0 ? "حوادث فوسفور أبيض منسوبة إليها في السجل: " + v.wp
+            : "لا حوادث فوسفور أبيض منسوبة إليها في السجل";
+          if (v.hrw && v.wp > 0) wp += "، وحوادث مؤرَّخة في السجل: " + v.wp;
+          if (v.wu > 0) wp = (v.hrw || v.wp > 0 ? wp + "، وتوثيق بلا يوم محدد: " + v.wu : "توثيق للفوسفور الأبيض بلا يوم محدد: " + v.wu);
+          var style = v.pos === "inside"
+            ? { color: INK, weight: 0.8, opacity: 0.55, fillColor: INK, fillOpacity: 0.01 }
+            : v.pos === "cut"
+              ? { color: CUT, weight: 1.6, fillColor: CUT, fillOpacity: 0.1 }
+              : { color: ADJ, weight: 1.6, dashArray: "5 4", fillColor: ADJ, fillOpacity: 0.12 };
+          return L.geoJSON(v.g, { style: style }).bindPopup(popup([
+            v.n + " · " + v.d, pos, "المساحة: " + v.a + " كلم²",
+            "نقاط الحرائق في الحرب الأولى: " + v.hw + " (متوسط الفترة نفسها قبل الحرب: " + v.hb + ")",
+            "احترق في الحرب الأولى " + v.b1.toLocaleString("en-US") + " هكتار، ومنذ 2 آذار 2026 " + v.b2.toLocaleString("en-US") + " هكتار",
+            "احترق من أراضيها منذ تشرين الأول 2023: " + v.bp + "%", wp
+          ]));
+        }));
+      }
+      layers.villages_in = villageLayer(function (v) { return v.pos === "inside"; });
+      layers.villages_belt = villageLayer(function (v) { return v.pos !== "inside"; });
 
       layers.ba_war1 = L.layerGroup(d.ba_war1.map(function (f) {
         return L.geoJSON(f.g, { style: { color: C2, weight: 0.6, fillColor: C2, fillOpacity: 0.45 } })
@@ -114,8 +142,8 @@
         if (m.options.fillColor === "#ffffff") m.setStyle({ color: INK, weight: 2 });
       });
 
-      var defaults = { zone: true, april: false, pilots: true, ba_war1: true, ba26: true, hs_war1: false, hrw17: true, incidents: true };
-      var order = ["zone", "april", "pilots", "ba_war1", "ba26", "hs_war1", "hrw17", "incidents"];
+      var defaults = { zone: true, april: false, pilots: true, villages_in: false, villages_belt: true, ba_war1: true, ba26: true, hs_war1: false, hrw17: true, incidents: true };
+      var order = ["zone", "april", "pilots", "villages_in", "villages_belt", "ba_war1", "ba26", "hs_war1", "hrw17", "incidents"];
       order.forEach(function (k) { if (defaults[k]) layers[k].addTo(map); });
 
       var inputs = document.querySelectorAll("[data-map-layer]");
@@ -126,7 +154,9 @@
           if (!layers[k]) return;
           if (inp.checked) {
             layers[k].addTo(map);
-            if (layers.incidents && map.hasLayer(layers.incidents)) layers.incidents.eachLayer(function (m) { m.bringToFront(); });
+            ["ba_war1", "ba26", "hrw17", "incidents"].forEach(function (top) {
+              if (top !== k && map.hasLayer(layers[top])) layers[top].eachLayer(function (m) { if (m.bringToFront) m.bringToFront(); });
+            });
           } else map.removeLayer(layers[k]);
         });
       });
