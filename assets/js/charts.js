@@ -67,6 +67,8 @@
     return set;
   }
 
+  function endName(name) { return String(name).split(" (")[0]; }
+
   function tickStep(max, integer) {
     var raw = max / 4;
     var exp = Math.pow(10, Math.floor(Math.log10(raw)));
@@ -430,7 +432,10 @@
       var W = Math.max(280, plot.clientWidth);
       var H = W < 480 ? 250 : 300;
       var endLab = W >= 520;
-      var m = { t: 16, r: endLab ? 118 : 12, b: 30, l: 46 };
+      /* هامش يتسع لأطول تسمية عند نهاية الخطوط (الاسم بلا ما بين القوسين) */
+      var longest = 1;
+      S.forEach(function (s) { var t = endName(s.name); if (t.length > longest) longest = t.length; });
+      var m = { t: 16, r: endLab ? Math.min(Math.round(W * 0.34), Math.max(70, 30 + longest * 7)) : 12, b: 30, l: 46 };
       var iw = W - m.l - m.r, ih = H - m.t - m.b;
       var yMax = niceMax(maxV * 1.04), step = tickStep(yMax);
       var x = function (i) { return m.l + (n === 1 ? iw / 2 : (i / (n - 1)) * iw); };
@@ -469,7 +474,7 @@
             c.style.fill = colorVar(s.color);
           });
         }
-        if (last >= 0) ends.push({ name: s.name, yv: y(s.values[last]), x: x(last), color: colorVar(s.color) });
+        if (last >= 0) ends.push({ name: endName(s.name), yv: y(s.values[last]), x: x(last), color: colorVar(s.color) });
       });
       /* تسميات مباشرة عند نهاية كل خط، مع إبعاد المتراكبة عمودياً */
       if (endLab) {
@@ -477,9 +482,9 @@
         for (var k = 1; k < ends.length; k++) if (ends[k].yv - ends[k - 1].yv < 14) ends[k].yv = ends[k - 1].yv + 14;
         ends.forEach(function (e) {
           var dot = el("circle", { cx: e.x, cy: e.yv, r: 0 }, svg); dot.style.fill = e.color;
-          var mark = el("rect", { x: W - m.r + 6, y: e.yv - 5, width: 10, height: 3, rx: 1.5 }, svg);
+          var mark = el("rect", { x: W - m.r + 6, y: e.yv - 1.5, width: 10, height: 3, rx: 1.5 }, svg);
           mark.style.fill = e.color;
-          var tx = el("text", { class: "viz-end", x: W - m.r + 20, y: e.yv + 1, "text-anchor": "start", direction: "rtl" }, svg);
+          var tx = el("text", { class: "viz-end", x: W - m.r + 20, y: e.yv + 4, "text-anchor": "start" }, svg);
           tx.textContent = e.name;
         });
       }
