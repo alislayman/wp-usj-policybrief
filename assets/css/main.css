@@ -473,6 +473,8 @@ details.fold[open] > summary { border-bottom: 1px solid var(--line); margin-bott
 .map-layers { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; font-size: .9rem; margin-bottom: .6rem; }
 .map-layers label { display: inline-flex; align-items: center; gap: .4rem; cursor: pointer; }
 .leaflet-container { font-family: var(--sans); }
+/* اللوحات المخصصة عرضها صفر، فقاعدة max-width العامة تُخفي رسومها */
+.leaflet-container .leaflet-pane > svg, .leaflet-container .leaflet-pane > canvas { max-width: none; max-height: none; }
 .leaflet-popup-content a { overflow-wrap: anywhere; }
 
 /* ---------- المستكشف التفاعلي ---------- */

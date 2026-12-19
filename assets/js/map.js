@@ -9,7 +9,7 @@
   var KM_LAT = 110.9, KM_LON = 111.32 * Math.cos(33.25 * Math.PI / 180);   // كما في scripts/build_stats.py
   /* خلفية الخريطة فاتحة دائماً، لذلك تُثبَّت ألوان الوضع الفاتح عليها حتى في الوضع الداكن. */
   var HEX = { "1": "#cf4f1f", "2": "#257de0", "3": "#0f8a6d", "4": "#7b3fa8", muted: "#8d877c" };
-  var INK = "#1d1b18", ZONE = "#b7791f", BURNT = "#8a5a2b";
+  var INK = "#1d1b18", ZONE = "#b7791f", BURNT = "#8a5a2b", MUTED = "#8d877c", BLUE_LINE = "#1f5fbf";
   var TIERS = ["verified", "reported", "team"];
   var TIER = {
     verified: { label: "تحقُّق منظمة دولية أو رصد أممي", color: "4" },
@@ -27,7 +27,7 @@
   };
   var DIM_LABEL = { year: "السنة", moy: "الشهر من السنة", dist: "القضاء", group: "النطاق المكاني", village: "القرية", sensor: "القمر الصناعي", dn: "وقت الرصد" };
   var DEFAULTS = { preset: "since", sensor: "viirs", group: "year", color: "period" };
-  var LAYER_DEFAULTS = { zone: true, april: false, pilots: true, villages: false, points: true, burnt: true, inc: true, hrw17: true, pf: false, rings: false };
+  var LAYER_DEFAULTS = { zone: true, april: false, pilots: true, villages: false, points: true, burnt: true, inc: true, hrw17: true, pf: false, rings: false, blue: false, belt85: false, teamline: false };
 
   function placeAr(p) { var m = window.PLACE_AR || {}; return m[p] || (p === "N.A." ? "" : p); }
   function dateAr(iso, approx) {
@@ -63,7 +63,7 @@
     var box = document.getElementById("map");
     if (!box || !window.L || box.__xp) return;
     box.__xp = true;
-    var map = L.map(box, { scrollWheelZoom: false, zoomSnap: 0.25 }).setView([33.25, 35.42], 10);
+    var map = L.map(box, { scrollWheelZoom: false }).setView([33.25, 35.42], 10);   /* تقريب بدرجات صحيحة: الكسري يُظهر فواصل بيضاء بين مربعات الخريطة */
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 16,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · حدود المنطقة مستخرجة من خريطتَي الجيش الإسرائيلي المنشورتين في 19 نيسان و18 حزيران 2026 · المنطقتان التجريبيتان عن AJ Labs (الجزيرة، CC BY-NC-SA) · حدود القرى: OpenStreetMap عبر Overture Maps · الحرائق: NASA FIRMS و EFFIS'
@@ -125,7 +125,12 @@
       ["base", "سنوات المقارنة: 2020 إلى 2022", toDay("2020-01-01"), toDay("2022-12-31")],
       ["war1", "الحرب الأولى: 8 تشرين الأول 2023 إلى 27 تشرين الثاني 2024", D1, D1E],
       ["inter", "بين الحربين: 28 تشرين الثاني 2024 إلى 1 آذار 2026", D1E + 1, D2 - 1],
-      ["war2", "منذ 2 آذار 2026", D2, LAST]
+      ["war2", "منذ 2 آذار 2026", D2, LAST],
+      ["wy_pre", "تقسيم الفريق: ثلاث سنوات قبل الحرب (8 تشرين الأول 2020 إلى 7 تشرين الأول 2023)", toDay("2020-10-08"), toDay("2023-10-07")],
+      ["wy1", "تقسيم الفريق: سنة الحرب الأولى (من 8 تشرين الأول 2023)", D1, toDay("2024-10-07")],
+      ["wy2", "تقسيم الفريق: سنة الحرب الثانية (من 8 تشرين الأول 2024)", toDay("2024-10-08"), toDay("2025-10-07")],
+      ["wy3", "تقسيم الفريق: سنة الحرب الثالثة (من 8 تشرين الأول 2025)", toDay("2025-10-08"), toDay("2026-10-07")],
+      ["wy_all", "تقسيم الفريق: سنوات الحرب الثلاث (حتى 7 تشرين الأول 2026)", D1, toDay("2026-10-07")]
     ];
     var st = {}, layerOn = {};
     function resetState() {
@@ -162,6 +167,19 @@
       return L.geoJSON(g, { renderer: svgBase, style: { color: INK, weight: 1.5, dashArray: "2 4", fillOpacity: 0.04, fillColor: INK } })
         .bindPopup(popup(["منطقة تجريبية", "من المناطق التي نص الاتفاق الإطاري على تسليمها للجيش اللبناني."]));
     }));
+    /* طبقات مرجعية من حزمة خرائط الفريق: الخط الأزرق، الحزام الأمني السابق، ومضلّع الفريق للخط الأصفر */
+    function refLayer(list, style, lines) {
+      return L.layerGroup((list || []).map(function (o) { return L.geoJSON(o.g, { renderer: svgBase, style: style }).bindPopup(popup(lines(o))); }));
+    }
+    layers.blue = refLayer(d.blue, { color: BLUE_LINE, weight: 2, dashArray: "8 4", fill: false }, function () {
+      return ["الخط الأزرق", "خط الانسحاب الذي حددته الأمم المتحدة عام 2000.", "من حزمة خرائط الفريق."];
+    });
+    layers.belt85 = refLayer(d.belt85, { color: MUTED, weight: 1.5, dashArray: "3 3", fillColor: MUTED, fillOpacity: 0.07 }, function (o) {
+      return [/Jezzine/.test(o.n) ? "جيب جزين (حتى 1999)" : "الحزام الأمني السابق (1985 إلى 2000)", "للمقارنة مع منطقة الخط الأصفر.", "من حزمة خرائط الفريق."];
+    });
+    layers.teamline = refLayer(d.teamline, { color: INK, weight: 1.5, dashArray: "6 3", fill: false }, function () {
+      return ["مضلّع الفريق للخط الأصفر (22 حزيران 2026)", "الرسم المستخدم في النسخة الأولى من ملفات الفريق، للمقارنة مع المضلّع المعتمد."];
+    });
 
     function villageStyle(v, share) {
       return {
@@ -436,7 +454,7 @@
       });
 
       /* الخريطة */
-      ["zone", "april", "pilots", "villages", "burnt", "hrw17", "pf", "inc", "rings"].forEach(function (name) {
+      ["belt85", "zone", "april", "teamline", "blue", "pilots", "villages", "burnt", "hrw17", "pf", "inc", "rings"].forEach(function (name) {
         if (layerOn[name]) { if (!map.hasLayer(layers[name])) layers[name].addTo(map); }
         else if (map.hasLayer(layers[name])) map.removeLayer(layers[name]);
       });
@@ -691,6 +709,9 @@
       if (layerOn.zone) item("", { width: "16px", height: "10px", border: "2.5px solid " + ZONE, background: "rgba(183,121,31,.12)" }, "منطقة الخط الأصفر (خريطة 18 حزيران 2026)");
       if (layerOn.april) item("", { width: "16px", height: "0", borderTop: "2px dashed " + ZONE }, "خط 19 نيسان 2026");
       if (layerOn.pilots) item("", { width: "16px", height: "10px", border: "1.5px dotted " + INK }, "منطقة تجريبية");
+      if (layerOn.teamline) item("", { width: "16px", height: "0", borderTop: "1.5px dashed " + INK }, "مضلّع الفريق للخط الأصفر (22 حزيران 2026)");
+      if (layerOn.blue) item("", { width: "16px", height: "0", borderTop: "2px dashed " + BLUE_LINE }, "الخط الأزرق (2000)");
+      if (layerOn.belt85) item("", { width: "16px", height: "10px", border: "1.5px dotted " + MUTED, background: "rgba(141,135,124,.14)" }, "الحزام الأمني السابق (1985 إلى 2000)");
       if (layerOn.villages) {
         item("", { width: "16px", height: "10px", border: "1.5px solid " + INK }, "قرية يقطعها الخط");
         item("", { width: "16px", height: "10px", border: "1.5px dashed " + INK }, "قرية ملاصقة للخط");
@@ -713,7 +734,11 @@
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
     }
 
-    function fit() { var b = layers.zone.getBounds(); if (b.isValid()) map.fitBounds(b.pad(0.08)); }
+    var FIT_PAD = { paddingTopLeft: [8, 8], paddingBottomRight: [8, 44] };   /* أسفل الخريطة سطرا الإسناد */
+    function fit() { var b = layers.zone.getBounds(); if (b.isValid()) map.fitBounds(b, FIT_PAD); }
+    var fz = q("#xp-fit-zone"), fl = q("#xp-fit-leb");
+    if (fz) fz.addEventListener("click", fit);
+    if (fl) fl.addEventListener("click", function () { map.fitBounds([[33.05, 35.1], [34.69, 36.62]], FIT_PAD); });
     syncUi();
     fit();
     update();
