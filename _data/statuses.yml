@@ -53,6 +53,9 @@ meeting:
   planned:
     label: مُقترح
     tone: neutral
+  scheduled:
+    label: محدَّد الموعد
+    tone: info
   held:
     label: عُقد
     tone: good

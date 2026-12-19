@@ -1,7 +1,7 @@
 ---
 title: الاجتماعات
 permalink: /meetings/
-lead: محاضر اجتماعات الفريق، مع تاريخ كل اجتماع والمشاركين فيه والقرارات والمهام الناتجة عنه.
+lead: محاضر اجتماعات الفريق وملخصات المقابلتين، مع تاريخ كل لقاء والمشاركين فيه والقرارات والمهام الناتجة عنه.
 edit_path: _meetings
 edit_hint: كل اجتماع ملف مستقل داخل المجلد _meetings
 ---
@@ -15,8 +15,9 @@ edit_hint: كل اجتماع ملف مستقل داخل المجلد _meetings
       <p class="tile__value">{{ held }}</p>
     </div>
     <div class="tile">
-      <p class="tile__label">اجتماعات مُقترحة</p>
-      <p class="tile__value">{{ site.meetings | where: "status", "planned" | size }}</p>
+      <p class="tile__label">اجتماعات ومقابلات قادمة</p>
+      {%- assign n_planned = site.meetings | where: "status", "planned" | size %}{%- assign n_sched = site.meetings | where: "status", "scheduled" | size %}
+      <p class="tile__value">{{ n_planned | plus: n_sched }}</p>
     </div>
   </div>
 </section>
