@@ -1,0 +1,76 @@
+# ينزّل نقاط الحرائق من واجهة NASA FIRMS مباشرة (scripts/fetch_firms_api.py) ويحفظها في فرع firms-data.
+#
+# المفتاح المجاني (MAP_KEY) يُحفظ سراً في المستودع باسم FIRMS_MAP_KEY:
+# Settings ثم Secrets and variables ثم Actions ثم New repository secret.
+# لا يُكتب المفتاح في أي ملف، ولا يظهر في السجل.
+#
+# التشغيل يدوي: تبويب Actions ثم «Fetch NASA FIRMS points» ثم Run workflow.
+# لا ينشر هذا المسار الموقع ولا يغيّر الفرع الافتراضي: يكتب فقط في فرع firms-data.
+name: Fetch NASA FIRMS points
+
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "أول يوم (YYYY-MM-DD)"
+        default: "2026-01-01"
+      end:
+        description: "آخر يوم (اتركه فارغاً لأحدث يوم متاح)"
+        default: ""
+      sensors:
+        description: "المستشعرات: viirs-snpp, viirs-jpss1 (NOAA-20), viirs-jpss2 (NOAA-21), modis"
+        default: "viirs-snpp,viirs-jpss1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: firms-data
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch from the FIRMS area API
+        env:
+          FIRMS_MAP_KEY: ${{ secrets.FIRMS_MAP_KEY }}
+          START: ${{ inputs.start }}
+          END: ${{ inputs.end }}
+          SENSORS: ${{ inputs.sensors }}
+        run: |
+          if [ -z "$FIRMS_MAP_KEY" ]; then
+            echo "::error::السر FIRMS_MAP_KEY غير موجود. أضفه في Settings ثم Secrets and variables ثم Actions."
+            exit 2
+          fi
+          python3 scripts/fetch_firms_api.py --start "$START" --end "$END" --sensors "$SENSORS" --out "$RUNNER_TEMP/firms"
+      - name: Save to the firms-data branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth=1 origin firms-data 2>/dev/null; then
+            git switch -C firms-data FETCH_HEAD
+          else
+            git switch --orphan firms-data
+          fi
+          cp "$RUNNER_TEMP"/firms/* .
+          cat > README.md <<'EOF'
+          # نقاط حرائق خام من NASA FIRMS
+
+          ملفات هذا الفرع يكتبها المسار «Fetch NASA FIRMS points» آلياً من واجهة NASA FIRMS
+          (firms.modaps.eosdis.nasa.gov/api/area). لا تُعدَّل يدوياً.
+
+          - النقاط تغطي صندوقاً يحيط بلبنان، غير مقصوصة على حدوده.
+          - عمود processing: SP للمعالجة النهائية، NRT لشبه الفورية (بلا قيمة في عمود type).
+          - تفاصيل التنزيل (الوقت، الفترات، عدد الصفوف) في firms-api_manifest.json.
+          EOF
+          sed -i 's/^          //' README.md
+          git add -A
+          if git diff --cached --quiet; then
+            echo "لا تغيير في البيانات منذ آخر تنزيل."
+          else
+            git commit -q -m "NASA FIRMS points fetched $(date -u +%F)"
+            git push origin firms-data
+          fi

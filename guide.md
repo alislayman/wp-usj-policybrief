@@ -69,7 +69,8 @@ python3 scripts/build_stats.py          # يعيد حساب الأرقام وب�
 ```
 
 - مصدرا الحرائق اثنان فقط: NASA FIRMS لنقاط الحرائق النشطة، و EFFIS للمساحات المحترقة.
-- `scripts/fetch_data.py` بلا خيارات ينزّل أيضاً أرشيف NASA FIRMS السنوي. ملف السنة الجارية لا يُنشر في الأرشيف المفتوح قبل انتهائها: يمكن تنزيله من أداة Archive Download في موقع FIRMS (بحساب Earthdata مجاني) وحفظه باسم `data/raw/firms/viirs-snpp_2026_Lebanon.csv`، ثم إعادة تشغيل `build_stats.py`.
+- `scripts/fetch_data.py` بلا خيارات ينزّل أيضاً أرشيف NASA FIRMS السنوي. ملف السنة الجارية لا يُنشر في الأرشيف المفتوح قبل انتهائها، فتُنزَّل نقاطها من واجهة NASA FIRMS مباشرة (انظر الفقرة التالية)، لا من GWIS ولا من أي وسيط آخر.
+- نقاط السنة الجارية: `scripts/fetch_firms_api.py` ينزّلها من واجهة NASA FIRMS على دفعات من 5 أيام، بمفتاح مجاني (MAP_KEY) يُطلب من صفحة `firms.modaps.eosdis.nasa.gov/api/area`. المفتاح يُحفظ سراً في المستودع باسم `FIRMS_MAP_KEY` (Settings ثم Secrets and variables ثم Actions)، ثم يُشغَّل المسار «Fetch NASA FIRMS points» من تبويب Actions. تُحفظ الملفات في فرع `firms-data`، ومنه تُنقل إلى `data/raw/firms/` قبل تشغيل `build_stats.py`. للتشغيل على الحاسوب بدل ذلك: `FIRMS_MAP_KEY=... python3 scripts/fetch_firms_api.py --start 2026-01-01`. لا يُكتب المفتاح في أي ملف ولا يُرسل في المحادثات.
 - حدود منطقة الخط الأصفر في `data/geo/idf_security_zone_2026_06_18.geojson`، وطريقة استخراجها في `scripts/georef/`. إذا توفرت حدود أدق استبدلوا الملف وأعيدوا تشغيل `build_stats.py`.
 - أراضي القرى حول الخط في `data/geo/villages_near_line.geojson`. تُبنى بسكربتين في `scripts/georef/`: الأول `fetch_villages_overture.py` ينزّل حدود القرى (يحتاج إلى `pip install pyarrow`)، والثاني `build_villages.py` يصنّف القرى بحسب موقعها من الخط. إذا تغيّرت حدود المنطقة أعيدوا تشغيل الثاني قبل `build_stats.py`.
 
