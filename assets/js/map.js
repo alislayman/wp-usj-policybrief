@@ -87,6 +87,7 @@
           return L.geoJSON(v.g, { style: style }).bindPopup(popup([
             v.n + " · " + v.d, pos, "المساحة: " + v.a + " كلم²",
             "نقاط الحرائق في الحرب الأولى: " + v.hw + " (متوسط الفترة نفسها قبل الحرب: " + v.hb + ")",
+            "نقاط الحرائق منذ 2 آذار 2026: " + (v.h2 || 0) + " (متوسط الفترة نفسها قبل الحرب: " + (v.hb2 || 0) + ")",
             "احترق في الحرب الأولى " + v.b1.toLocaleString("en-US") + " هكتار، ومنذ 2 آذار 2026 " + v.b2.toLocaleString("en-US") + " هكتار",
             "احترق من أراضيها منذ تشرين الأول 2023: " + v.bp + "%", wp
           ]));
@@ -107,6 +108,10 @@
       layers.hs_war1 = L.layerGroup(d.hs_war1.map(function (p) {
         return L.circleMarker([p[1], p[0]], { renderer: canvas, radius: 2.5, stroke: false, fillColor: C2, fillOpacity: 0.75 })
           .bindPopup(popup(["نقطة حريق نشطة (VIIRS)", dateAr(p[2])]));
+      }));
+      layers.hs_war2 = L.layerGroup((d.hs_war2 || []).map(function (p) {
+        return L.circleMarker([p[1], p[0]], { renderer: canvas, radius: 3, color: "#fff", weight: 1, fillColor: C1, fillOpacity: 0.95 })
+          .bindPopup(popup(["نقطة حريق نشطة (VIIRS، القمر S-NPP)", dateAr(p[2])]));
       }));
 
       layers.hrw17 = L.layerGroup(d.hrw17.map(function (m) {
@@ -142,8 +147,8 @@
         if (m.options.fillColor === "#ffffff") m.setStyle({ color: INK, weight: 2 });
       });
 
-      var defaults = { zone: true, april: false, pilots: true, villages_in: false, villages_belt: true, ba_war1: true, ba26: true, hs_war1: false, hrw17: true, incidents: true };
-      var order = ["zone", "april", "pilots", "villages_in", "villages_belt", "ba_war1", "ba26", "hs_war1", "hrw17", "incidents"];
+      var defaults = { zone: true, april: false, pilots: true, villages_in: false, villages_belt: true, ba_war1: true, ba26: true, hs_war1: false, hs_war2: false, hrw17: true, incidents: true };
+      var order = ["zone", "april", "pilots", "villages_in", "villages_belt", "ba_war1", "ba26", "hs_war1", "hs_war2", "hrw17", "incidents"];
       order.forEach(function (k) { if (defaults[k]) layers[k].addTo(map); });
 
       var inputs = document.querySelectorAll("[data-map-layer]");

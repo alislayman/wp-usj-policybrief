@@ -215,6 +215,7 @@ a.card .card__title { color: var(--accent); }
 
 /* ---------- المؤشرات الرقمية ---------- */
 .tiles { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.tiles--3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 .tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.2rem 1.1rem; box-shadow: var(--shadow); }
 .tile__label { font-size: .88rem; color: var(--ink-2); margin: 0 0 .15rem; line-height: 1.5; }
 .tile__value { font-size: 1.9rem; font-weight: 600; line-height: 1.25; margin: 0; }
