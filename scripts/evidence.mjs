@@ -35,7 +35,7 @@ const TEMPLATE = "evidence_content.html";
 // ملفات العمل. القائمة نفسها مدرجة في .gitignore.
 const WORKSPACE = [
   TEMPLATE,
-  "_data/fire_stats.json", "_data/sources.yml", "_data/wp_incidents.yml", "_data/localities.yml", "_data/place_ar.yml",
+  "_data/fire_stats.json", "_data/sources.yml", "_data/wp_incidents.yml", "_data/localities.yml", "_data/place_ar.yml", "_data/team_prewar_fires.yml",
   "assets/data", "data",
   "scripts/build_stats.py", "scripts/fetch_data.py", "scripts/georef",
 ];

@@ -17,6 +17,7 @@ __pycache__/
 /_data/wp_incidents.yml
 /_data/localities.yml
 /_data/place_ar.yml
+/_data/team_prewar_fires.yml
 /assets/data/
 /data/
 /scripts/build_stats.py
