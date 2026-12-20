@@ -2,6 +2,10 @@
 title: "أما آن أوان تحريم الفوسفور الأبيض؟"
 tagline: "منصة متابعة ورقة السياسات"
 description: "منصة عمل فريق ورقة السياسات حول الفوسفور الأبيض وحرائق جنوب لبنان، ضمن سلسلة «الحرب على المناخ» في جامعة القديس يوسف في بيروت."
+# النسخة الإنجليزية من العنوان والوصف (تظهر في صفحات /en/)
+title_en: "Is it not time to ban white phosphorus?"
+tagline_en: "Policy brief tracking platform"
+description_en: "Working platform of the team preparing a policy brief on white phosphorus and fires in south Lebanon, part of the “War on Climate” series at Saint Joseph University of Beirut."
 lang: ar
 url: "https://alislayman.github.io"
 baseurl: "/wp-usj-policybrief"
@@ -22,6 +26,10 @@ collections:
   meetings:
     output: true
     permalink: /meetings/:name/
+  # النسخة الإنجليزية من المحاضر: الملفات نفسها بالأسماء نفسها داخل _meetings_en
+  meetings_en:
+    output: true
+    permalink: /en/meetings/:name/
 
 defaults:
   - scope:
@@ -33,6 +41,17 @@ defaults:
       type: meetings
     values:
       layout: meeting
+  - scope:
+      path: ""
+      type: meetings_en
+    values:
+      layout: meeting
+      lang: en
+  # كل ما في المجلد en صفحة إنجليزية (اتجاهها من اليسار إلى اليمين)
+  - scope:
+      path: "en"
+    values:
+      lang: en
 
 # الحماية بكلمة مرور
 # البناء المباشر من الفرع (من دون GitHub Actions) يعرض صفحة فارغة ولا ينشر أي ملف بيانات.
@@ -55,5 +74,6 @@ exclude:
   - node_modules
   - "_meetings/_template.md"
   - evidence_content.html
+  - evidence_content_en.html
   - _config.build.yml
   - _config.ci.yml

@@ -1,0 +1,3 @@
+{%- comment -%} نص من ملف بيانات بلغة الصفحة: في الصفحات الإنجليزية يُقرأ الحقل الذي ينتهي بـ _en إن وُجد.
+الاستخدام: {% include t.html o=task k="title" %} {%- endcomment -%}
+{%- if page.lang == "en" -%}{%- assign _k = include.k | append: "_en" -%}{{ include.o[_k] | default: include.o[include.k] }}{%- else -%}{{ include.o[include.k] }}{%- endif -%}

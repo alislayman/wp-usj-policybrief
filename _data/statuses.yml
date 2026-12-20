@@ -4,73 +4,93 @@
 brief:
   draft:
     label: مسودة
+    label_en: Draft
     tone: warn
   review:
     label: قيد المراجعة
+    label_en: Under review
     tone: info
   final:
     label: نسخة نهائية
+    label_en: Final version
     tone: good
   submitted:
     label: مُسلَّمة
+    label_en: Submitted
     tone: good
   published:
     label: منشورة
+    label_en: Published
     tone: good
 
 # حالة المهمة (في ملف _data/tasks.yml)
 task:
   todo:
     label: لم تبدأ
+    label_en: Not started
     tone: neutral
   doing:
     label: قيد التنفيذ
+    label_en: In progress
     tone: info
   done:
     label: منجزة
+    label_en: Done
     tone: good
   blocked:
     label: متعثرة
+    label_en: Blocked
     tone: bad
 
 # حالة محطة الجدول الزمني (في ملف _data/timeline.yml)
 milestone:
   done:
     label: تمّت
+    label_en: Completed
     tone: good
   current:
     label: جارية
+    label_en: Ongoing
     tone: info
   upcoming:
     label: قادمة
+    label_en: Upcoming
     tone: neutral
   late:
     label: متأخرة
+    label_en: Late
     tone: bad
 
 # حالة الاجتماع (في أعلى كل ملف داخل _meetings)
 meeting:
   planned:
     label: مُقترح
+    label_en: Proposed
     tone: neutral
   scheduled:
     label: محدَّد الموعد
+    label_en: Scheduled
     tone: info
   held:
     label: عُقد
+    label_en: Held
     tone: good
   cancelled:
     label: أُلغي
+    label_en: Cancelled
     tone: bad
 
 # درجة التحقق من المصدر (في ملف _data/sources.yml)
 verify:
   read:
     label: قُرئ المصدر مباشرة
+    label_en: Source read directly
     tone: good
   secondary:
     label: نقلاً عن مصدر ثانوي
+    label_en: Via a secondary source
     tone: warn
   computed:
     label: محسوب من البيانات
+    label_en: Computed from the data
     tone: info

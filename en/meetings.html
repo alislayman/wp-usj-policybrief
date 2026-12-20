@@ -1,0 +1,60 @@
+---
+title: Meetings
+permalink: /en/meetings/
+lead: Minutes of the team's meetings and summaries of the two interviews, with the date of each, who took part, the decisions and the resulting tasks.
+edit_path: _meetings_en
+edit_hint: every meeting is a separate file in the folder _meetings_en (Arabic originals in _meetings)
+---
+{%- assign meetings = site.meetings_en | sort: "date" | reverse -%}
+{%- assign held = site.meetings_en | where: "status", "held" | size -%}
+
+<section class="section">
+  <div class="tiles">
+    <div class="tile">
+      <p class="tile__label">Meetings held</p>
+      <p class="tile__value">{{ held }}</p>
+    </div>
+    <div class="tile">
+      <p class="tile__label">Upcoming meetings and interviews</p>
+      {%- assign n_planned = site.meetings_en | where: "status", "planned" | size %}{%- assign n_sched = site.meetings_en | where: "status", "scheduled" | size %}
+      <p class="tile__value">{{ n_planned | plus: n_sched }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  {%- if meetings.size == 0 %}
+  <p class="muted">No minutes yet.</p>
+  {%- else %}
+  <div class="meeting-list">
+    {%- for m in meetings %}
+    <article class="meeting-card">
+      <div class="meeting-card__date">
+        {% include date_ar.html date=m.date %}
+        {%- if m.time %}<small>{{ m.time }}</small>{% endif %}
+        {%- if m.location %}<small>{{ m.location }}</small>{% endif %}
+      </div>
+      <div>
+        <h2 class="meeting-card__title"><a href="{{ m.url | relative_url }}">{{ m.title }}</a> {% include badge.html group="meeting" key=m.status %}</h2>
+        {%- if m.summary %}<p class="meeting-card__summary">{{ m.summary }}</p>{% endif %}
+        {%- if m.participants and m.participants.size > 0 %}
+        <ul class="chip-list" aria-label="Participants">
+          {%- for pid in m.participants %}
+          {%- assign person = site.data.participants | where: "id", pid | first %}
+          <li class="chip">{{ person.name_en | default: person.name | default: pid }}</li>
+          {%- endfor %}
+        </ul>
+        {%- else %}
+        <p class="muted small" style="margin:0">Participants: not recorded yet</p>
+        {%- endif %}
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+</section>
+
+<div class="callout">
+  <p class="callout__title">Adding new minutes</p>
+  <p>Copy the file <code>_meetings/_template.md</code> to a new file whose name starts with the date, such as <code>_meetings/2026-12-21-review.md</code>, then edit the date and the list of participants and write the minutes. For the English version, add a file with the same name in <code>_meetings_en</code>. Details are on the page <a href="{{ '/en/guide/' | relative_url }}">How do I update the site?</a></p>
+</div>

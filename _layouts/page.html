@@ -1,6 +1,7 @@
 ---
 layout: default
 ---
+{%- assign lang = page.lang | default: "ar" -%}{%- assign ui = site.data.ui[lang] -%}
 <div class="wrap">
   <header class="page-head">
     {%- if page.kicker %}<p class="kicker">{{ page.kicker }}</p>{% endif %}
@@ -9,7 +10,7 @@ layout: default
     {%- assign edit_path = page.edit_path | default: page.path %}
     {%- unless page.no_edit %}
     <p class="page-head__meta">
-      <a class="edit-link" href="https://github.com/{{ site.repository }}/edit/{{ site.edit_branch | default: 'main' }}/{{ edit_path }}">تعديل هذه الصفحة</a>
+      <a class="edit-link" href="https://github.com/{{ site.repository }}/edit/{{ site.edit_branch | default: 'main' }}/{{ edit_path }}">{{ ui.edit_page }}</a>
       {%- if page.edit_hint %}<span class="muted"> ({{ page.edit_hint }})</span>{% endif %}
     </p>
     {%- endunless %}

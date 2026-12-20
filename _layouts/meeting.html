@@ -1,52 +1,53 @@
 ---
 layout: default
 ---
+{%- assign lang = page.lang | default: "ar" -%}{%- assign ui = site.data.ui[lang] -%}
 <div class="wrap wrap--narrow">
-  <p class="crumbs"><a href="{{ '/meetings/' | relative_url }}">الاجتماعات</a> <span aria-hidden="true">‹</span> {% if page.kind == "interview" %}مقابلة{% else %}محضر{% endif %}</p>
+  <p class="crumbs"><a href="{{ ui.prefix | append: '/meetings/' | relative_url }}">{{ ui.meetings }}</a> <span aria-hidden="true">{% if lang == "en" %}›{% else %}‹{% endif %}</span> {% if page.kind == "interview" %}{{ ui.interview }}{% else %}{{ ui.minutes }}{% endif %}</p>
   <header class="page-head">
-    <p class="kicker">{% if page.kind == "interview" %}مقابلة{% else %}محضر اجتماع{% endif %} {% include badge.html group="meeting" key=page.status %}</p>
+    <p class="kicker">{% if page.kind == "interview" %}{{ ui.interview }}{% else %}{{ ui.minutes_full }}{% endif %} {% include badge.html group="meeting" key=page.status %}</p>
     <h1>{{ page.title }}</h1>
     <dl class="meta-grid">
       <div>
-        <dt>التاريخ</dt>
-        <dd>{% include date_ar.html date=page.date %}{% if page.time %}، {{ page.time }}{% endif %}</dd>
+        <dt>{{ ui.date }}</dt>
+        <dd>{% include date_ar.html date=page.date %}{% if page.time %}{% if lang == "en" %}, {% else %}، {% endif %}{{ page.time }}{% endif %}</dd>
       </div>
       {%- if page.location %}
       <div>
-        <dt>المكان / الوسيلة</dt>
+        <dt>{{ ui.place }}</dt>
         <dd>{{ page.location }}</dd>
       </div>
       {%- endif %}
       <div>
-        <dt>المشاركون</dt>
+        <dt>{{ ui.participants }}</dt>
         <dd>
           {%- if page.participants and page.participants.size > 0 %}
           <ul class="chip-list">
             {%- for pid in page.participants %}
             {%- assign person = site.data.participants | where: "id", pid | first %}
-            <li class="chip">{{ person.name | default: pid }}</li>
+            <li class="chip">{% if lang == "en" %}{{ person.name_en | default: person.name | default: pid }}{% else %}{{ person.name | default: pid }}{% endif %}</li>
             {%- endfor %}
           </ul>
           {%- else %}
-          <span class="muted">لم يُسجَّل بعد</span>
+          <span class="muted">{{ ui.not_recorded }}</span>
           {%- endif %}
         </dd>
       </div>
       {%- if page.absent and page.absent.size > 0 %}
       <div>
-        <dt>المعتذرون</dt>
+        <dt>{{ ui.absent }}</dt>
         <dd>
           <ul class="chip-list">
             {%- for pid in page.absent %}
             {%- assign person = site.data.participants | where: "id", pid | first %}
-            <li class="chip chip--muted">{{ person.name | default: pid }}</li>
+            <li class="chip chip--muted">{% if lang == "en" %}{{ person.name_en | default: person.name | default: pid }}{% else %}{{ person.name | default: pid }}{% endif %}</li>
             {%- endfor %}
           </ul>
         </dd>
       </div>
       {%- endif %}
     </dl>
-    <p class="page-head__meta"><a class="edit-link" href="https://github.com/{{ site.repository }}/edit/{{ site.edit_branch | default: 'main' }}/{{ page.path }}">تعديل هذا المحضر</a></p>
+    <p class="page-head__meta"><a class="edit-link" href="https://github.com/{{ site.repository }}/edit/{{ site.edit_branch | default: 'main' }}/{{ page.path }}">{{ ui.edit_minutes }}</a></p>
   </header>
   <div class="page-body prose">
     {{ content }}

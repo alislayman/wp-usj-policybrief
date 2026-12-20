@@ -1,19 +1,28 @@
 # روابط شريط التنقل. لإضافة صفحة جديدة أضف سطراً هنا.
 - title: الرئيسية
+  title_en: Home
   url: /
 - title: المقترح
+  title_en: Proposal
   url: /proposal/
 - title: الخطوات والمهام
+  title_en: Steps and tasks
   url: /tasks/
 - title: الجدول الزمني
+  title_en: Timeline
   url: /timeline/
 - title: المشاركون
+  title_en: Participants
   url: /team/
 - title: الاجتماعات
+  title_en: Meetings
   url: /meetings/
 - title: دليل المقابلتين
+  title_en: Interview guide
   url: /interviews/
 - title: ورقة السياسات
+  title_en: Policy brief
   url: /brief/
 - title: الأدلة والبيانات
+  title_en: Evidence and data
   url: /evidence/

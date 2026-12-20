@@ -3,7 +3,8 @@
 // لا يوجد في المستودع أي ملف مقروء من ملفاتها. فيه ملفان مشفَّران فقط (AES-256-GCM، المفتاح مشتق من
 // كلمة مرور الورقة بـPBKDF2-SHA256):
 //
-//   assets/secure/evidence.bin   الصفحة كما تُعرض (النص والجداول وبيانات الخريطة وملفات التنزيل)
+//   assets/secure/evidence.bin   الصفحة كما تُعرض، بالعربية والإنجليزية معاً (النص والجداول وبيانات الخريطة
+//                                وملفات التنزيل)
 //   _private/evidence-src.bin    ملفات العمل كلها: قالب الصفحة، سجل المصادر والحوادث، البيانات الخام،
 //                                وسكربتات الحساب. لا يُنشر على الموقع.
 //
@@ -31,13 +32,15 @@ const MAGIC = Buffer.from("WPE1");
 const SITE_BIN = "assets/secure/evidence.bin";
 const SRC_BIN = "_private/evidence-src.bin";
 const TEMPLATE = "evidence_content.html";
+const TEMPLATE_EN = "evidence_content_en.html";      // النسخة الإنجليزية من القالب نفسه
 
 // ملفات العمل. القائمة نفسها مدرجة في .gitignore.
 const WORKSPACE = [
-  TEMPLATE,
+  TEMPLATE, TEMPLATE_EN,
   "_data/fire_stats.json", "_data/sources.yml", "_data/wp_incidents.yml", "_data/localities.yml", "_data/place_ar.yml", "_data/team_prewar_fires.yml",
+  "_data/fire_stats_en.json", "_data/sources_en.yml", "_data/wp_incidents_en.yml", "_data/team_prewar_fires_en.yml",
   "assets/data", "data",
-  "scripts/build_stats.py", "scripts/fetch_data.py", "scripts/georef",
+  "scripts/build_stats.py", "scripts/stats_i18n.py", "scripts/fetch_data.py", "scripts/georef",
 ];
 const SKIP = new Set(["__pycache__", ".DS_Store"]);
 
@@ -62,14 +65,19 @@ function open(buf, pw) {
   try { return Buffer.concat([d.update(buf.subarray(32, buf.length - 16)), d.final()]); }
   catch (e) { throw new Error("كلمة المرور غير صحيحة"); }
 }
+// الكلمة يجب أن تفتح نص الورقة باللغتين (_data/brief_enc.json و _data/brief_enc_en.json).
 function opensBrief(pw) {
-  const p = join(ROOT, "_data", "brief_enc.json");
-  if (!existsSync(p)) return true;
-  const e = JSON.parse(readFileSync(p, "utf8"));
-  const ct = Buffer.from(e.ct, "base64");
-  const d = createDecipheriv("aes-256-gcm", derive(pw, Buffer.from(e.salt, "base64"), e.iter || ITER), Buffer.from(e.iv, "base64"));
-  d.setAuthTag(ct.subarray(ct.length - 16));
-  try { d.update(ct.subarray(0, ct.length - 16)); d.final(); return true; } catch (err) { return false; }
+  for (const name of ["brief_enc.json", "brief_enc_en.json"]) {
+    const p = join(ROOT, "_data", name);
+    if (!existsSync(p)) continue;
+    const e = JSON.parse(readFileSync(p, "utf8"));
+    if (!e || !e.ct) continue;
+    const ct = Buffer.from(e.ct, "base64");
+    const d = createDecipheriv("aes-256-gcm", derive(pw, Buffer.from(e.salt, "base64"), e.iter || ITER), Buffer.from(e.iv, "base64"));
+    d.setAuthTag(ct.subarray(ct.length - 16));
+    try { d.update(ct.subarray(0, ct.length - 16)); d.final(); } catch (err) { return false; }
+  }
+  return true;
 }
 
 function ask(label) {
@@ -134,18 +142,26 @@ if (cmd === "pack") {
   const tmp = mkdtempSync(join(tmpdir(), "evidence-"));
   try {
     const cfg = join(tmp, "evidence.yml");
-    writeFileSync(cfg, 'include: ["' + TEMPLATE + '"]\n');
+    const hasEn = existsSync(join(ROOT, TEMPLATE_EN));
+    writeFileSync(cfg, "include: " + JSON.stringify(hasEn ? [TEMPLATE, TEMPLATE_EN] : [TEMPLATE]) + "\n");
     const out = join(tmp, "site");
     jekyll(out, cfg);
     const page = join(out, "evidence-content", "index.html");
     if (!existsSync(page)) fail("لم يُبنَ قالب الصفحة (" + TEMPLATE + ").");
     const html = readFileSync(page, "utf8");
     if (!html.includes('id="summary"') || /<html[\s>]/i.test(html)) fail("ناتج القالب غير متوقَّع.");
+    let htmlEn = null;
+    if (hasEn) {
+      const pageEn = join(out, "evidence-content-en", "index.html");
+      if (!existsSync(pageEn)) fail("لم يُبنَ القالب الإنجليزي (" + TEMPLATE_EN + ").");
+      htmlEn = readFileSync(pageEn, "utf8");
+      if (!htmlEn.includes('id="summary"') || /<html[\s>]/i.test(htmlEn)) fail("ناتج القالب الإنجليزي غير متوقَّع.");
+    }
 
     const base = (readFileSync(join(ROOT, "_config.yml"), "utf8").match(/^baseurl:\s*"?([^"\n]*)"?/m) || [])[1] || "";
     const files = {};
     const wanted = new Set(["assets/data/map.json"]);
-    for (const m of html.matchAll(/(?:href|data-src)="([^"#?]+)"/g)) {
+    for (const m of (html + (htmlEn || "")).matchAll(/(?:href|data-src)="([^"#?]+)"/g)) {
       const rel = (m[1].startsWith(base + "/") ? m[1].slice(base.length) : m[1]).replace(/^\//, "");
       if (/^(data|assets\/data)\//.test(rel)) wanted.add(decodeURIComponent(rel));
     }
@@ -153,7 +169,8 @@ if (cmd === "pack") {
       if (!existsSync(join(out, rel))) fail("ملف مذكور في الصفحة وغير موجود: " + rel);
       files[rel] = readFileSync(join(out, rel), "utf8");
     }
-    const bundle = Buffer.from(JSON.stringify({ v: 1, built: new Date().toISOString(), html, files }), "utf8");
+    const bundle = Buffer.from(JSON.stringify(htmlEn ? { v: 1, built: new Date().toISOString(), html, html_en: htmlEn, files }
+      : { v: 1, built: new Date().toISOString(), html, files }), "utf8");
     mkdirSync(join(ROOT, dirname(SITE_BIN)), { recursive: true });
     writeFileSync(join(ROOT, SITE_BIN), seal(bundle, pw));
 
@@ -162,7 +179,7 @@ if (cmd === "pack") {
     writeFileSync(join(ROOT, SRC_BIN), seal(archive(list), pw));
 
     const kb = (p) => Math.round(statSync(join(ROOT, p)).size / 1024) + " ك.ب";
-    console.log("كُتب " + SITE_BIN + " (" + kb(SITE_BIN) + "): الصفحة و" + Object.keys(files).length + " ملف تنزيل");
+    console.log("كُتب " + SITE_BIN + " (" + kb(SITE_BIN) + "): الصفحة" + (htmlEn ? " باللغتين" : "") + " و" + Object.keys(files).length + " ملف تنزيل");
     console.log("كُتب " + SRC_BIN + " (" + kb(SRC_BIN) + "): " + list.length + " ملف عمل");
     console.log("ارفع الملفين إلى المستودع. ملفات العمل المقروءة لا تُرفع (git يتجاهلها).");
   } finally {

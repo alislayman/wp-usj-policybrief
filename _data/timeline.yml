@@ -11,61 +11,81 @@
 
 - date: 2026-12-11
   title: إطلاق منصة المتابعة
+  title_en: Launch of the tracking platform
   desc: إنشاء الموقع، المقترح المحدَّث، المسودة الأولى للورقة (0.1)، وصفحة الأدلة مع بيانات الحرائق.
+  desc_en: Creation of the site, the updated proposal, the first draft of the brief (0.1), and the evidence page with the fire data.
   status: done
   type: milestone
 
 - date: 2026-12-12
   title: "اجتماع الانطلاق: الخطة وتوزيع المهام"
+  title_en: "Kickoff meeting: plan and task assignment"
   desc: عُقد بحضور الجميع ودام 45 دقيقة. وُزّعت المهام على فريقين (القانون والمقابلتان، وتوثيق الحرائق)، وطُلب التحقق من توصيف الذخائر في المقترح.
+  desc_en: Held with everyone present and lasted 45 minutes. The tasks were divided between two teams (law and the two interviews, and fire documentation), and a check of how the munitions are characterized in the proposal was requested.
   status: done
   type: meeting
 
 - date: 2026-12-15
   title: دليل أسئلة المقابلتين
+  title_en: Interview guide for the two interviews
   desc: أُعدّ الدليل ورُفع ملفه إلى مجلد الفريق المشترك.
+  desc_en: The guide was prepared and its file was uploaded to the team's shared folder.
   status: done
   type: deliverable
 
 - date: 2026-12-16
   title: "اجتماع المتابعة: البيانات والمنهجية"
+  title_en: "Follow-up meeting: data and methodology"
   desc: حضره علي وسندس وعباس ودام ساعة ونصفاً. ناقش بيانات الحرائق وطريقة جمعها والتحقق منها والمنهجية.
+  desc_en: Attended by Ali, Soundous and Abbas, it lasted an hour and a half. It discussed the fire data, the way it is collected and verified, and the methodology.
   status: done
   type: meeting
 
 - date: 2026-12-19
   title: "الأدلة: نقاط 2026 ودمج رصد الفريق"
+  title_en: "Evidence: the 2026 points and the merging of the team monitoring"
   desc: نُزّلت نقاط الحرائق لعام 2026 من NASA FIRMS مباشرة، ودُمج رصد الفريق لهجمات الفوسفور الأبيض مع بيانات الحرائق في مستكشف تفاعلي بفلاتر ورسوم جديدة تجمع تواريخ الهجمات والحرائق.
+  desc_en: The fire points for 2026 were downloaded directly from NASA FIRMS, and the team's monitoring of white phosphorus attacks was merged with the fire data in an interactive explorer with filters and new charts that bring together the dates of the attacks and of the fires.
   status: done
   type: milestone
 
 - date: 2026-12-19
   title: المقابلة مع الباحث البيئي
+  title_en: Interview with the environmental researcher
   desc: السبت. وفق دليل الأسئلة، ويُكتب ملخصها بعدها.
+  desc_en: Saturday. Following the interview guide, and its summary is written afterward.
   status: current
   type: meeting
 
 - date: 2026-12-21
   title: المقابلة مع خبير القانون الدولي
+  title_en: Interview with the international law expert
   desc: الاثنين. وفق دليل الأسئلة، ويُكتب ملخصها بعدها.
+  desc_en: Monday. Following the interview guide, and its summary is written afterward.
   status: upcoming
   type: meeting
 
 - date: 2026-12-22
   title: ملخصا المقابلتين
+  title_en: Summaries of the two interviews
   desc: بعد المقابلتين وقبل اجتماع الأربعاء، ليدخلا في المسودة الأولى.
+  desc_en: After the two interviews and before Wednesday's meeting, so that they go into the first draft.
   status: upcoming
   type: deliverable
 
 - date: 2026-12-23
   title: اجتماع مناقشة المسودة الأولى
+  title_en: Meeting to discuss the first draft
   desc: الأربعاء. قراءة المسودة الأولى للورقة بعد ملخصَي المقابلتين وحسم الملاحظات.
+  desc_en: Wednesday. Reading the first draft of the brief after the summaries of the two interviews, and settling the comments.
   status: upcoming
   type: meeting
 
 - date: 2026-12-23
   title: التسليم النهائي للورقة
+  title_en: Final submission of the brief
   desc: الموعد المعلن. مناقشة المسودة الأولى في اليوم نفسه، وموعد النسخة النهائية يحتاج إلى تأكيد.
+  desc_en: The announced date. The first draft is discussed on the same day, and the date of the final version needs confirmation.
   status: upcoming
   type: deliverable
   final: true

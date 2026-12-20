@@ -6,31 +6,51 @@
 
 - id: ali
   name: علي سليمان
+  name_en: Ali Slayman
   initial: ع
+  initial_en: A
   mentor: true
   role: مشرف الفريق
+  role_en: Team mentor
   background: يشرف على عمل الفريق ويتابع الخطة والمواعيد، ويراجع الورقة قبل التسليم.
+  background_en: Supervises the team's work, follows the plan and the deadlines, and reviews the brief before submission.
 
 - id: maysaa
   name: ميساء حسن عطوي
+  name_en: Maysaa Hassan Atwi
   initial: م
+  initial_en: M
   role: باحثة مشاركة
+  role_en: Co-researcher
   background: صحافية متخصصة بالشأن الاقتصادي وباحثة دكتوراه في الإعلام الاقتصادي.
+  background_en: Journalist specializing in economic affairs and PhD researcher in economic media.
 
 - id: mounir
   name: منير قبلان
+  name_en: Mounir Kabalan
   initial: م
+  initial_en: M
   role: باحث مشارك
+  role_en: Co-researcher
   background: صحافي وباحث في القانون البيئي.
+  background_en: Journalist and researcher in environmental law.
 
 - id: soundous
   name: سندس شامدين
+  name_en: Soundous Chamdine
   initial: س
+  initial_en: S
   role: باحثة مشاركة
+  role_en: Co-researcher
   background: جيولوجية بيئية وناشطة بيئية.
+  background_en: Environmental geologist and environmental activist.
 
 - id: abbas
   name: عباس حايك
+  name_en: Abbas Hayek
   initial: ع
+  initial_en: A
   role: باحث مشارك
+  role_en: Co-researcher
   background: مهندس زراعي.
+  background_en: Agricultural engineer.

@@ -13,17 +13,27 @@
     <h1>منصة خاصة</h1>
     <p>هذه المنصة محمية بكلمة مرور. يجري الآن نشر النسخة المحمية، أعد تحميل الصفحة بعد دقيقتين.</p>
     <p>لصاحب المستودع: إذا بقيت هذه الصفحة ظاهرة فاختر <code>GitHub Actions</code> مصدراً للنشر من <code>Settings</code> ثم <code>Pages</code>.</p>
+    <p dir="ltr" lang="en">This platform is password protected. The protected version is being published: reload the page in two minutes.</p>
   </main>
 </body>
 </html>
 {%- else -%}
+{%- assign lang = page.lang | default: "ar" -%}
+{%- assign ui = site.data.ui[lang] -%}
+{%- if lang == "en" -%}
+  {%- assign site_title = site.title_en -%}{%- assign site_tagline = site.tagline_en -%}{%- assign site_desc = site.description_en -%}
+  {%- assign alt_url = page.url | remove_first: "/en" -%}
+{%- else -%}
+  {%- assign site_title = site.title -%}{%- assign site_tagline = site.tagline -%}{%- assign site_desc = site.description -%}
+  {%- assign alt_url = "/en" | append: page.url -%}
+{%- endif -%}
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="{{ lang }}" dir="{{ ui.dir }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.title and page.url != "/" %}{{ page.title }} · {% endif %}{{ site.title }}</title>
-  <meta name="description" content="{{ page.lead | default: site.description | strip_html | truncate: 200 }}">
+  <title>{% if page.title and page.url != ui.home %}{{ page.title }} · {% endif %}{{ site_title }}</title>
+  <meta name="description" content="{{ page.lead | default: site_desc | strip_html | truncate: 200 }}">
   <meta name="color-scheme" content="light dark">
   <meta name="robots" content="noindex, nofollow">
   <link rel="preload" href="{{ '/assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
@@ -34,29 +44,33 @@
   <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
 </head>
 <body class="{{ page.body_class }}">
-  <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+  <a class="skip-link" href="#main">{{ ui.skip }}</a>
 
   <header class="site-header">
     <div class="wrap site-header__inner">
-      <a class="brand" href="{{ '/' | relative_url }}">
+      <a class="brand" href="{{ ui.home | relative_url }}">
         <span class="brand__mark" aria-hidden="true"></span>
         <span class="brand__text">
-          <span class="brand__title">{{ site.title }}</span>
-          <span class="brand__tag">{{ site.tagline }}</span>
+          <span class="brand__title">{{ site_title }}</span>
+          <span class="brand__tag">{{ site_tagline }}</span>
         </span>
       </a>
-      <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="إظهار القائمة أو إخفاؤها">
-      <label class="nav-toggle__label" for="nav-toggle">القائمة</label>
-      <nav class="nav" aria-label="التنقل الرئيسي">
+      {%- unless page.no_alt %}
+      <a class="lang-switch" href="{{ alt_url | relative_url }}" lang="{{ ui.other_lang }}" hreflang="{{ ui.other_lang }}" title="{{ ui.other_title }}">{{ ui.other_label }}</a>
+      {%- endunless %}
+      <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="{{ ui.menu_toggle }}">
+      <label class="nav-toggle__label" for="nav-toggle">{{ ui.menu }}</label>
+      <nav class="nav" aria-label="{{ ui.nav_label }}">
           {%- for item in site.data.nav %}
+          {%- assign item_url = ui.prefix | append: item.url -%}
           {%- assign is_current = false -%}
           {%- if item.url == "/" -%}
-            {%- if page.url == "/" -%}{%- assign is_current = true -%}{%- endif -%}
+            {%- if page.url == ui.home -%}{%- assign is_current = true -%}{%- endif -%}
           {%- else -%}
-            {%- assign head = page.url | slice: 0, item.url.size -%}
-            {%- if head == item.url -%}{%- assign is_current = true -%}{%- endif -%}
+            {%- assign head = page.url | slice: 0, item_url.size -%}
+            {%- if head == item_url -%}{%- assign is_current = true -%}{%- endif -%}
           {%- endif %}
-          <a class="nav__link{% if is_current %} is-current{% endif %}" href="{{ item.url | relative_url }}"{% if is_current %} aria-current="page"{% endif %}>{{ item.title }}</a>
+          <a class="nav__link{% if is_current %} is-current{% endif %}" href="{{ item_url | relative_url }}"{% if is_current %} aria-current="page"{% endif %}>{% if lang == "en" %}{{ item.title_en | default: item.title }}{% else %}{{ item.title }}{% endif %}</a>
           {%- endfor %}
       </nav>
     </div>
@@ -68,17 +82,17 @@
 
   <footer class="site-footer">
     <div class="wrap site-footer__inner">
-      <p>موقع عمل داخلي محمي بكلمة مرور لفريق ورقة السياسات، وليس موقعاً رسمياً لجامعة القديس يوسف في بيروت أو لأي جهة أخرى. المحتوى قيد التطوير، والآراء الواردة فيه تعبّر عن أصحابها.</p>
+      <p>{{ ui.footer }}</p>
       <p class="site-footer__meta">
-        آخر بناء للموقع: {% include date_ar.html date=site.time %}
+        {{ ui.last_build }} {% include date_ar.html date=site.time %}
         <span aria-hidden="true">·</span>
-        <a href="https://github.com/{{ site.repository }}">المستودع على GitHub</a>
+        <a href="https://github.com/{{ site.repository }}">{{ ui.repo }}</a>
         <span aria-hidden="true">·</span>
-        <a href="{{ '/guide/' | relative_url }}">كيف أحدّث الموقع؟</a>
+        <a href="{{ ui.prefix | append: '/guide/' | relative_url }}">{{ ui.guide }}</a>
         <span aria-hidden="true">·</span>
-        <a href="{{ site.shared_drive }}" target="_blank" rel="noopener">الملفات المشتركة</a>
+        <a href="{{ site.shared_drive }}" target="_blank" rel="noopener">{{ ui.shared }}</a>
         <span aria-hidden="true">·</span>
-        <a href="#" data-lock>قفل المنصة على هذا الجهاز</a>
+        <a href="#" data-lock>{{ ui.lock }}</a>
       </p>
     </div>
   </footer>

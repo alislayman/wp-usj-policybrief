@@ -6,6 +6,11 @@
   var box = document.getElementById("evidence");
   if (!box) return;
   var SS_KEY = "wp:evidence";
+  var EN = document.documentElement.lang === "en";
+  var T = EN ? { open: "Open", opening: "Opening…", nocrypto: "This browser does not support decryption. Open the page over https in a modern browser.",
+                 wrong: "The brief password is not correct.", load: "The page could not be loaded. Reload it and try again." }
+             : { open: "فتح", opening: "جارٍ الفتح…", nocrypto: "هذا المتصفح لا يدعم فكّ التشفير. افتح الصفحة عبر https وبمتصفح حديث.",
+                 wrong: "كلمة مرور الورقة غير صحيحة.", load: "تعذّر تحميل الصفحة. أعد تحميلها وحاول مجدداً." };
   var ITER = 600000;
   var TYPES = { csv: "text/csv;charset=utf-8", json: "application/json", geojson: "application/geo+json" };
   var subtle = window.crypto && window.crypto.subtle;
@@ -51,7 +56,8 @@
 
   function show(bundle) {
     // المحتوى من إعداد الفريق، ووسم التحقق في AES-GCM يضمن أنه لم يُبدَّل.
-    view.innerHTML = bundle.html;
+    // الملف المشفَّر يحمل النسختين: العربية في html والإنجليزية في html_en.
+    view.innerHTML = (EN && bundle.html_en) ? bundle.html_en : bundle.html;
     files = bundle.files || {};
     var pa = view.querySelector("#place-ar");
     if (pa) { try { window.PLACE_AR = JSON.parse(pa.textContent); } catch (e) {} }
@@ -67,7 +73,7 @@
   function showForm(message) {
     form.hidden = false; toolbar.hidden = true; view.hidden = true;
     msg.textContent = message || "";
-    btn.disabled = false; btn.textContent = "فتح";
+    btn.disabled = false; btn.textContent = T.open;
   }
 
   // ملفات التنزيل داخل الصفحة تأتي من الملف المشفَّر نفسه، لا من الخادم.
@@ -97,19 +103,19 @@
     ev.preventDefault();
     var pw = $("evidence-pw").value;
     if (!pw || btn.disabled) return;
-    if (!subtle) { msg.textContent = "هذا المتصفح لا يدعم فكّ التشفير. افتح الصفحة عبر https وبمتصفح حديث."; return; }
-    btn.disabled = true; btn.textContent = "جارٍ الفتح…"; msg.textContent = "";
+    if (!subtle) { msg.textContent = T.nocrypto; return; }
+    btn.disabled = true; btn.textContent = T.opening; msg.textContent = "";
     fetchBin().then(function (d) {
       return derive(pw, d.subarray(4, 20)).then(function (key) {
         return decrypt(key, d).then(function (bundle) { $("evidence-pw").value = ""; remember(key); show(bundle); });
-      }).catch(function () { showForm("كلمة مرور الورقة غير صحيحة."); });
-    }, function () { showForm("تعذّر تحميل الصفحة. أعد تحميلها وحاول مجدداً."); });
+      }).catch(function () { showForm(T.wrong); });
+    }, function () { showForm(T.load); });
   });
 
   var cached = null;
   try { cached = sessionStorage.getItem(SS_KEY); } catch (e) {}
   if (cached && subtle) {
-    btn.textContent = "جارٍ الفتح…";
+    btn.textContent = T.opening;
     fetchBin().then(function (d) {
       return subtle.importKey("raw", b64(cached), "AES-GCM", true, ["decrypt"]).then(function (key) { return decrypt(key, d); }).then(show);
     }).catch(function () { try { sessionStorage.removeItem(SS_KEY); } catch (e) {} showForm(""); });

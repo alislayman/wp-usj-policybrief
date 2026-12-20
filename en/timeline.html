@@ -1,0 +1,63 @@
+---
+title: Timeline
+permalink: /en/timeline/
+lead: The milestones of the work, from the launch of the platform to final delivery on 23 December 2026. This timeline is updated continuously.
+edit_path: _data/timeline.yml
+edit_hint: updated from the data file timeline.yml
+---
+{%- assign now_s = site.time | date: "%s" | plus: 0 -%}
+{%- assign items = site.data.timeline | sort: "date" -%}
+{%- assign n_total = items | size -%}
+{%- assign n_done = items | where: "status", "done" | size -%}
+{%- assign next = nil -%}
+{%- for it in items -%}{%- if it.status != "done" and next == nil -%}{%- assign next = it -%}{%- endif -%}{%- endfor -%}
+{%- assign type_labels = "milestone:Milestone,meeting:Meeting,deliverable:Deliverable" | split: "," -%}
+
+<section class="section">
+  <div class="tiles">
+    <div class="tile">
+      <p class="tile__label">Milestones completed</p>
+      <p class="tile__value">{{ n_done }} <small>of {{ n_total }}</small></p>
+    </div>
+    {%- if next %}
+    <div class="tile tile--accent">
+      <p class="tile__label">Next milestone</p>
+      <p class="tile__value" style="font-size:1.25rem">{% include t.html o=next k="title" %}</p>
+      <p class="tile__note">{% include date_ar.html date=next.date %}</p>
+    </div>
+    {%- endif %}
+    {%- assign last = items | where: "final", true | first %}
+    {%- unless last %}{% assign last = items | last %}{% endunless %}
+    <div class="tile">
+      <p class="tile__label">Final deadline</p>
+      <p class="tile__value" style="font-size:1.25rem">{% include date_ar.html date=last.date %}</p>
+      <p class="tile__note" data-days-until="{{ last.date | date: '%Y-%m-%d' }}">{% include t.html o=last k="title" %}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <ol class="tl">
+    {%- for it in items %}
+    {%- assign st = it.status -%}
+    {%- if st == "upcoming" -%}
+      {%- assign d_s = it.date | date: "%s" | plus: 86400 -%}
+      {%- if d_s < now_s -%}{%- assign st = "late" -%}{%- endif -%}
+    {%- endif %}
+    <li class="tl__item is-{{ st }}">
+      <span class="tl__dot" aria-hidden="true"></span>
+      <div class="tl__card">
+        <div class="tl__date">
+          <span>{% include date_ar.html date=it.date %}</span>
+          {% include badge.html group="milestone" key=st %}
+          {%- for tl in type_labels %}{% assign pair = tl | split: ":" %}{% if pair[0] == it.type %}<span class="tag">{{ pair[1] }}</span>{% endif %}{% endfor %}
+        </div>
+        <h2 class="tl__title">{% include t.html o=it k="title" %}</h2>
+        {%- if it.desc %}<p class="tl__desc">{% include t.html o=it k="desc" %}</p>{% endif %}
+      </div>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+
+<p class="muted small">The final deadline is fixed, and the intermediate milestones are reviewed in team meetings. A milestone whose date passes without being marked “Completed” automatically shows as “Late” at the next site build.</p>

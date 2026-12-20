@@ -1,0 +1,60 @@
+---
+title: Participants
+permalink: /en/team/
+lead: Four researchers with complementary backgrounds in journalism, economics, environmental law, environmental geology and agricultural engineering, mentored by Ali Slayman.
+edit_path: _data/participants.yml
+edit_hint: the data is updated from the file participants.yml
+---
+{%- assign assigned = 0 -%}
+{%- for ph in site.data.tasks -%}{%- for t in ph.tasks -%}{%- if t.owners and t.owners.size > 0 -%}{%- assign assigned = assigned | plus: 1 -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
+{%- assign members = site.data.participants | where_exp: "p", "p.mentor != true" -%}
+{%- assign mentors = site.data.participants | where: "mentor", true -%}
+{%- assign groups = "mentors,members" | split: "," -%}
+
+{%- for g in groups %}
+{%- if g == "mentors" %}{% assign people = mentors %}{% assign heading = "Mentoring" %}{% else %}{% assign people = members %}{% assign heading = "Team members" %}{% endif %}
+<section class="section">
+  <h2 class="section__title">{{ heading }}{% if g == "members" %} <span class="muted small">{{ people | size }} members</span>{% endif %}</h2>
+  <div class="people">
+    {%- for p in people %}
+    {%- assign open_tasks = 0 -%}{%- assign done_tasks = 0 -%}
+    {%- for ph in site.data.tasks -%}{%- for t in ph.tasks -%}
+      {%- if t.owners contains p.id or t.owners contains "all" -%}
+        {%- if t.status == "done" -%}{%- assign done_tasks = done_tasks | plus: 1 -%}{%- else -%}{%- assign open_tasks = open_tasks | plus: 1 -%}{%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}{%- endfor %}
+    <article class="person{% if p.mentor %} person--lead{% endif %}">
+      <div class="person__top">
+        <div class="person__avatar" aria-hidden="true">{{ p.initial_en | default: p.initial }}</div>
+        <div>
+          <h3 class="person__name">{% include t.html o=p k="name" %}</h3>
+          <p class="person__role">{% include t.html o=p k="role" %}</p>
+        </div>
+      </div>
+      <p class="person__bg">{% include t.html o=p k="background" %}</p>
+      {%- assign focus = p.focus_en | default: p.focus %}
+      {%- if focus %}
+      <h4>Areas of work</h4>
+      <ul>
+        {%- for f in focus %}
+        <li>{{ f }}</li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+      {%- if assigned > 0 and p.mentor != true %}
+      <p class="card__meta">Tasks: {{ open_tasks }} open, {{ done_tasks }} done · <a href="{{ '/en/tasks/' | relative_url }}">View tasks</a></p>
+      {%- endif %}
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+{%- endfor %}
+
+<div class="callout">
+  <p class="callout__title">Task assignment</p>
+  {%- if assigned == 0 %}
+  <p>Tasks have not been assigned yet. Once they are, each member's tasks appear on this page and on the <a href="{{ '/en/tasks/' | relative_url }}">Steps and tasks</a> page. Email addresses and phone numbers are not published here.</p>
+  {%- else %}
+  <p>Tasks were assigned at the <a href="{{ '/en/meetings/2026-12-12-kickoff/' | relative_url }}">12 December meeting</a>. Each member's tasks appear in their card above and on the <a href="{{ '/en/tasks/' | relative_url }}">Steps and tasks</a> page. Email addresses and phone numbers are not published here.</p>
+  {%- endif %}
+</div>

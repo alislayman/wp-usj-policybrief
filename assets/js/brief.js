@@ -6,7 +6,27 @@
   if (!box) return;
   var enc = null;
   try { enc = JSON.parse(document.getElementById("brief-enc").textContent); } catch (e) {}
-  var SS_KEY = "wp:brief";
+  // المفتاح المحفوظ للجلسة مرتبط بملح الملف: النصان العربي والإنجليزي يتشاركانه ما دام ملحهما واحداً.
+  var SS_KEY = "wp:brief" + (enc && enc.salt ? ":" + enc.salt : "");
+  var EN = document.documentElement.lang === "en";
+  var ENC_FILE = box.getAttribute("data-file") || "brief_enc.json";
+  // عناوين الأقسام التي يتعرّف عليها العرض، ونصوص الرسائل، بلغة الصفحة.
+  var T = EN ? {
+    summary: "Executive summary", recs: "Recommendations", refs: "References", caption: /^(Table|Figure)/, source: /^Source/,
+    genre: "Policy brief", by: "Prepared by: ", version: "Version ", open: "Open", opening: "Opening…",
+    shortpw: "The new password is too short (at least 8 characters).",
+    savedNew: "The file was downloaded with the new password. Upload it to the _data folder. After publishing, this text opens with the new password only: save the other language with the same new password too.",
+    saved: "The file was downloaded. Upload it to the _data folder in the repository in place of the old file.",
+    encfail: "Encryption failed. Try again.", tools: "The page tools could not be loaded. Reload it.", empty: "No saved text yet.", wrong: "The brief password is not correct."
+  } : {
+    summary: "الملخص التنفيذي", recs: "التوصيات", refs: "المراجع", caption: /^(الجدول|الشكل)/, source: /^المصدر/,
+    genre: "ورقة سياسات", by: "إعداد: ", version: "الإصدار ", open: "فتح", opening: "جارٍ الفتح…",
+    shortpw: "كلمة المرور الجديدة قصيرة (8 أحرف على الأقل).",
+    savedNew: "نُزّل الملف بكلمة المرور الجديدة. ارفعه إلى المجلد _data، وبعد النشر يُفتح هذا النص بالكلمة الجديدة فقط: احفظ نص اللغة الأخرى بالكلمة الجديدة نفسها أيضاً.",
+    saved: "نُزّل الملف. ارفعه إلى المجلد _data في المستودع مكان الملف القديم.",
+    encfail: "تعذّر التشفير. أعد المحاولة.", tools: "تعذّر تحميل أدوات الصفحة. أعد تحميلها.", empty: "لا يوجد نص محفوظ بعد.", wrong: "كلمة مرور الورقة غير صحيحة."
+  };
+  var DIR = EN ? "ltr" : "rtl";
   var ITER = 600000;
   var subtle = window.crypto && window.crypto.subtle;
   var $ = function (id) { return document.getElementById(id); };
@@ -45,16 +65,16 @@
     }
     Array.prototype.forEach.call(root.querySelectorAll("h2"), function (h) {
       var t = h.textContent.trim();
-      if (t.indexOf("الملخص التنفيذي") === 0) {
+      if (t.indexOf(T.summary) === 0) {
         var wrap = document.createElement("div");
         wrap.className = "summary-box";
         h.parentNode.insertBefore(wrap, h);
         var n = h;
         while (n && !(n !== h && n.tagName === "H2")) { var next = n.nextElementSibling; wrap.appendChild(n); n = next; }
-      } else if (t.indexOf("التوصيات") === 0 || t.indexOf("المراجع") === 0) {
+      } else if (t.indexOf(T.recs) === 0 || t.indexOf(T.refs) === 0) {
         var el = h.nextElementSibling;
         while (el && el.tagName !== "H2" && el.tagName !== "OL" && el.tagName !== "UL") el = el.nextElementSibling;
-        if (el && el.tagName !== "H2") el.className = t.indexOf("التوصيات") === 0 ? "recs" : "refs";
+        if (el && el.tagName !== "H2") el.className = t.indexOf(T.recs) === 0 ? "recs" : "refs";
       }
     });
     Array.prototype.forEach.call(root.querySelectorAll("table"), function (tb) {
@@ -62,9 +82,9 @@
       fig.className = "fig";
       var prev = tb.previousElementSibling, next = tb.nextElementSibling;
       tb.parentNode.insertBefore(fig, tb);
-      if (prev && prev.tagName === "P" && /^(الجدول|الشكل)/.test(prev.textContent.trim())) { prev.className = "fig__caption"; fig.appendChild(prev); }
+      if (prev && prev.tagName === "P" && T.caption.test(prev.textContent.trim())) { prev.className = "fig__caption"; fig.appendChild(prev); }
       fig.appendChild(tb);
-      if (next && next.tagName === "P" && /^المصدر/.test(next.textContent.trim())) { next.className = "fig__source"; fig.appendChild(next); }
+      if (next && next.tagName === "P" && T.source.test(next.textContent.trim())) { next.className = "fig__source"; fig.appendChild(next); }
     });
     Array.prototype.forEach.call(root.querySelectorAll("a[href]"), function (a) {
       if (/^https?:/.test(a.getAttribute("href"))) { a.rel = "noopener"; if (a.textContent.indexOf("http") === 0) a.dir = "ltr"; }
@@ -89,7 +109,7 @@
   }
 
   // ---------- التنزيل
-  function fileBase() { return "policy-brief-v" + (box.getAttribute("data-version") || "0").replace(/[^0-9.]/g, ""); }
+  function fileBase() { return "policy-brief-v" + (box.getAttribute("data-version") || "0").replace(/[^0-9.]/g, "") + (EN ? "-en" : ""); }
   function save(blob, name) {
     if (window.Protect && window.Protect.save) return window.Protect.save(blob, name);
     var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
@@ -98,21 +118,21 @@
     var tmp = document.createElement("div");
     render(state.md, tmp);
     Array.prototype.forEach.call(tmp.querySelectorAll(".no-print"), function (n) { n.remove(); });
-    Array.prototype.forEach.call(tmp.querySelectorAll("table"), function (t) { t.setAttribute("border", "1"); t.setAttribute("cellpadding", "5"); t.setAttribute("dir", "rtl"); });
+    Array.prototype.forEach.call(tmp.querySelectorAll("table"), function (t) { t.setAttribute("border", "1"); t.setAttribute("cellpadding", "5"); t.setAttribute("dir", DIR); });
     var esc = function (s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;"); };
-    var css = "@page{size:21cm 29.7cm;margin:2.2cm}body{font-family:Arial,sans-serif;font-size:11pt;line-height:1.5;direction:rtl;text-align:justify}" +
+    var css = "@page{size:21cm 29.7cm;margin:2.2cm}body{font-family:Arial,sans-serif;font-size:11pt;line-height:1.5;direction:" + DIR + ";text-align:" + (EN ? "left" : "justify") + "}" +
       "h1{font-size:16pt;text-align:center;margin:0 0 6pt}h2{font-size:12.5pt;color:#7a2a0d;margin:14pt 0 4pt}h3{font-size:11.5pt;margin:10pt 0 3pt}" +
       "p{margin:0 0 6pt}.meta{text-align:center;color:#555;font-size:10pt;margin:0 0 3pt}table{border-collapse:collapse;width:100%;font-size:9.5pt}" +
-      "th,td{border:1px solid #999;padding:3pt 5pt;text-align:right;vertical-align:top}th{background:#eee}.summary-box{border:1.5pt solid #333;padding:6pt 10pt;margin-bottom:10pt}" +
-      ".fig__caption{font-weight:bold;font-size:10pt}.fig__source{font-size:9pt;color:#555}.refs{font-size:9.5pt;text-align:right;list-style:none;padding:0}.refs li{margin-bottom:4pt}";
-    return "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40' dir='rtl' lang='ar'>" +
+      "th,td{border:1px solid #999;padding:3pt 5pt;text-align:" + (EN ? "left" : "right") + ";vertical-align:top}th{background:#eee}.summary-box{border:1.5pt solid #333;padding:6pt 10pt;margin-bottom:10pt}" +
+      ".fig__caption{font-weight:bold;font-size:10pt}.fig__source{font-size:9pt;color:#555}.refs{font-size:9.5pt;text-align:" + (EN ? "left" : "right") + ";list-style:none;padding:0}.refs li{margin-bottom:4pt}";
+    return "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40' dir='" + DIR + "' lang='" + (EN ? "en" : "ar") + "'>" +
       "<head><meta charset='utf-8'><title>" + esc(box.getAttribute("data-title")) + "</title>" +
       "<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->" +
       "<style>" + css + "</style></head><body>" +
-      "<p class='meta'>" + esc(box.getAttribute("data-series")) + "</p><p class='meta'><b>ورقة سياسات</b></p>" +
+      "<p class='meta'>" + esc(box.getAttribute("data-series")) + "</p><p class='meta'><b>" + T.genre + "</b></p>" +
       "<h1>" + esc(box.getAttribute("data-title")) + "</h1>" +
-      "<p class='meta'>إعداد: " + esc(box.getAttribute("data-authors")) + "</p>" +
-      "<p class='meta' style='margin-bottom:12pt'>الإصدار " + esc(box.getAttribute("data-version")) + "</p>" +
+      "<p class='meta'>" + T.by + esc(box.getAttribute("data-authors")) + "</p>" +
+      "<p class='meta' style='margin-bottom:12pt'>" + T.version + esc(box.getAttribute("data-version")) + "</p>" +
       tmp.innerHTML + "</body></html>";
   }
 
@@ -132,7 +152,7 @@
   function saveEncrypted() {
     var text = $("brief-text").value.replace(/\r\n/g, "\n");
     var newPw = $("brief-newpw").value;
-    if (newPw && normalize(newPw).length < 8) { $("brief-save-msg").textContent = "كلمة المرور الجديدة قصيرة (8 أحرف على الأقل)."; return; }
+    if (newPw && normalize(newPw).length < 8) { $("brief-save-msg").textContent = T.shortpw; return; }
     var salt = newPw ? crypto.getRandomValues(new Uint8Array(16)) : state.salt;
     var iter = newPw ? ITER : state.iter;
     var keyP = newPw ? derive(newPw, salt, iter) : Promise.resolve(state.key);
@@ -140,13 +160,11 @@
     keyP.then(function (key) {
       return subtle.encrypt({ name: "AES-GCM", iv: iv }, key, new TextEncoder().encode(text)).then(function (ct) {
         var out = { v: 1, kdf: "PBKDF2-SHA256", iter: iter, salt: enc64(salt), iv: enc64(iv), ct: enc64(new Uint8Array(ct)) };
-        save(new Blob([JSON.stringify(out) + "\n"], { type: "application/json" }), "brief_enc.json");
+        save(new Blob([JSON.stringify(out) + "\n"], { type: "application/json" }), ENC_FILE);
         state.md = text;
-        $("brief-save-msg").textContent = newPw
-          ? "نُزّل الملف بكلمة المرور الجديدة. ارفعه إلى المجلد _data، وبعد النشر تُفتح الورقة بالكلمة الجديدة فقط."
-          : "نُزّل الملف. ارفعه إلى المجلد _data في المستودع مكان الملف القديم.";
+        $("brief-save-msg").textContent = newPw ? T.savedNew : T.saved;
       });
-    }).catch(function () { $("brief-save-msg").textContent = "تعذّر التشفير. أعد المحاولة."; });
+    }).catch(function () { $("brief-save-msg").textContent = T.encfail; });
   }
 
   box.addEventListener("click", function (ev) {
@@ -163,9 +181,9 @@
   });
 
   // ---------- الفتح
-  if (!subtle || !window.marked) { $("brief-msg").textContent = "تعذّر تحميل أدوات الصفحة. أعد تحميلها."; return; }
+  if (!subtle || !window.marked) { $("brief-msg").textContent = T.tools; return; }
   if (!enc || !enc.ct) {
-    $("brief-msg").textContent = "لا يوجد نص محفوظ بعد.";
+    $("brief-msg").textContent = T.empty;
     $("brief-open").disabled = true;
     return;
   }
@@ -177,11 +195,11 @@
     var pw = $("brief-pw").value;
     if (!pw) return;
     var btn = $("brief-open");
-    btn.disabled = true; btn.textContent = "جارٍ الفتح…"; $("brief-msg").textContent = "";
+    btn.disabled = true; btn.textContent = T.opening; $("brief-msg").textContent = "";
     derive(pw, state.salt, state.iter).then(function (key) {
       return decrypt(key).then(function (md) { state.key = key; remember(key); show(md); });
-    }).catch(function () { $("brief-msg").textContent = "كلمة مرور الورقة غير صحيحة."; })
-      .then(function () { btn.disabled = false; btn.textContent = "فتح"; });
+    }).catch(function () { $("brief-msg").textContent = T.wrong; })
+      .then(function () { btn.disabled = false; btn.textContent = T.open; });
   });
 
   var cached = null;

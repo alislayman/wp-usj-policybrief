@@ -8,7 +8,16 @@
     var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
     return Math.round((target - today) / 86400000);
   }
+  var EN = document.documentElement.lang === "en";
+  function labelEn(n) {
+    if (n > 1) return n + " days left";
+    if (n === 1) return "tomorrow";
+    if (n === 0) return "today";
+    if (n === -1) return "passed yesterday";
+    return "passed " + (-n) + " days ago";
+  }
   function label(n) {
+    if (EN) return labelEn(n);
     if (n > 10) return "باقٍ " + n + " يوماً";
     if (n > 2) return "باقٍ " + n + " أيام";
     if (n === 2) return "باقٍ يومان";

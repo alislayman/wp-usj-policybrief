@@ -1,0 +1,74 @@
+---
+layout: doc
+title: Policy brief
+permalink: /en/brief/
+mirror: /brief/
+doc_title: "After its proven use against civilian objects and the environment: Is it not time to ban white phosphorus?"
+series: "“War on Climate” series · Third workshop: War and environmental degradation in the region"
+genre: "Policy brief"
+authors: "Maysaa Hassan Atwi, Mounir Kabalan, Soundous Chamdine, Abbas Hayek · Mentor: Ali Slayman"
+year: 2026
+brief: true
+no_print_button: true
+lead: "The policy brief on white phosphorus and fires in south Lebanon. The page is protected by its own password."
+---
+{%- comment -%}
+  English version of the brief. The text is not written in this file: it is stored encrypted in _data/brief_enc_en.json
+  and opens only with the brief password (the same password as the Arabic text). Status, version and update date are
+  read from the Arabic page brief.html (see "mirror" above), so they are edited there only.
+{%- endcomment -%}
+{%- assign src = site.pages | where: "permalink", "/brief/" | first -%}
+<div id="brief" class="brief" data-version="{{ src.version }}" data-file="brief_enc_en.json" data-title="{{ page.doc_title | escape }}" data-authors="{{ page.authors | escape }}" data-series="{{ page.series | escape }}" data-repo="{{ site.repository }}">
+
+  <form id="brief-lock" class="brief-lock no-print" autocomplete="off" onsubmit="return false">
+    <h2>The brief is locked</h2>
+    <p>The text of the brief is protected by its own password, different from the platform password. The team mentor opens it to participants when the time comes.</p>
+    <label for="brief-pw">Brief password</label>
+    <div class="brief-lock__row">
+      <input id="brief-pw" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" dir="ltr" required>
+      <button class="btn btn--primary" type="submit" id="brief-open" disabled>Open</button>
+    </div>
+    <p class="brief-lock__msg" id="brief-msg" role="alert"></p>
+  </form>
+
+  <div id="brief-toolbar" class="brief-toolbar no-print" hidden>
+    <button class="btn btn--ghost" type="button" data-brief="word">Download Word</button>
+    <button class="btn btn--ghost" type="button" data-brief="md">Download text (Markdown)</button>
+    <button class="btn btn--ghost" type="button" data-brief="print">Print / PDF</button>
+    <button class="btn btn--ghost" type="button" data-brief="edit">Edit text</button>
+    <button class="btn btn--ghost" type="button" data-brief="lock">Lock the brief</button>
+  </div>
+
+  <div id="brief-view" hidden></div>
+
+  <div id="brief-editor" class="brief-editor no-print" hidden>
+    <div class="callout">
+      <p class="callout__title">How is an edit saved?</p>
+      <p>The text is written in Markdown and never leaves your browser. When you finish, click “Download encrypted file”: a file named <code>brief_enc_en.json</code> is downloaded. Upload it to the <code>_data</code> folder in the repository in place of the old file (the “Open upload page” button below). After a minute or two the new text appears here. This is the English text only: the Arabic text is edited on the Arabic page.</p>
+    </div>
+    <div class="brief-editor__grid">
+      <div>
+        <label for="brief-text">Text (Markdown)</label>
+        <textarea id="brief-text" dir="ltr" spellcheck="false"></textarea>
+      </div>
+      <div>
+        <p class="brief-editor__label">Preview</p>
+        <div id="brief-preview" class="brief-editor__preview"></div>
+      </div>
+    </div>
+    <div class="brief-editor__save">
+      <div>
+        <label for="brief-newpw">New brief password (optional)</label>
+        <input id="brief-newpw" type="text" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Leave empty to keep the current password">
+      </div>
+      <div class="brief-toolbar">
+        <button class="btn btn--primary" type="button" data-brief="save">Download encrypted file</button>
+        <a class="btn btn--ghost" id="brief-upload" href="https://github.com/{{ site.repository }}/upload/{{ site.edit_branch | default: 'main' }}/_data" target="_blank" rel="noopener">Open upload page</a>
+        <button class="btn btn--ghost" type="button" data-brief="md">Download a readable copy</button>
+        <button class="btn btn--ghost" type="button" data-brief="cancel">Close the editor</button>
+      </div>
+      <p class="brief-lock__msg" id="brief-save-msg" role="status"></p>
+    </div>
+  </div>
+</div>
+<script type="application/json" id="brief-enc">{{ site.data.brief_enc_en | jsonify }}</script>

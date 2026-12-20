@@ -12,14 +12,20 @@ __pycache__/
 # ملفات عمل صفحة الأدلة: تبقى خارج المستودع. نسختها المشفَّرة في _private/evidence-src.bin
 # (انظر scripts/evidence.mjs).
 /evidence_content.html
+/evidence_content_en.html
 /_data/fire_stats.json
+/_data/fire_stats_en.json
 /_data/sources.yml
+/_data/sources_en.yml
 /_data/wp_incidents.yml
+/_data/wp_incidents_en.yml
 /_data/localities.yml
 /_data/place_ar.yml
 /_data/team_prewar_fires.yml
+/_data/team_prewar_fires_en.yml
 /assets/data/
 /data/
 /scripts/build_stats.py
+/scripts/stats_i18n.py
 /scripts/fetch_data.py
 /scripts/georef/

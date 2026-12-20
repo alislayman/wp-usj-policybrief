@@ -1,6 +1,6 @@
-{%- comment -%} رسم بياني من ملف _data/fire_stats.json. الاستخدام: {% include viz.html key="annual_zone" type="columns" sub="..." note="..." %}
+{%- comment -%} رسم بياني من ملف _data/fire_stats.json (وفي الصفحات الإنجليزية من _data/fire_stats_en.json). الاستخدام: {% include viz.html key="annual_zone" type="columns" sub="..." note="..." %}
 النوع: columns (الافتراضي) أو bars (أعمدة أفقية) أو lines (خطوط). {%- endcomment -%}
-{%- assign _c = site.data.fire_stats.charts[include.key] -%}
+{%- if page.lang == "en" -%}{%- assign _c = site.data.fire_stats_en.charts[include.key] -%}{%- assign _ui = site.data.ui.en -%}{%- else -%}{%- assign _c = site.data.fire_stats.charts[include.key] -%}{%- assign _ui = site.data.ui.ar -%}{%- endif -%}
 <figure class="viz" data-viz="{{ include.type | default: 'columns' }}" data-view="chart" data-name="{{ include.key }}">
   <div class="viz__head">
     <div>
@@ -8,8 +8,8 @@
       {%- if include.sub %}<p class="viz__sub">{{ include.sub }}</p>{% endif %}
     </div>
     <div class="viz__actions">
-      <button class="viz__toggle" type="button" aria-pressed="false">عرض الجدول</button>
-      <button class="viz__toggle viz__save" type="button">تنزيل صورة</button>
+      <button class="viz__toggle" type="button" aria-pressed="false">{{ _ui.show_table }}</button>
+      <button class="viz__toggle viz__save" type="button">{{ _ui.save_image }}</button>
     </div>
   </div>
   <ul class="viz__legend"></ul>

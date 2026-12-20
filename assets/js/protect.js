@@ -46,7 +46,7 @@ window.Protect = (function () {
     if (!a || a.origin !== location.origin) return;
     if (!/\/(assets\/(files|data)|data)\//.test(a.pathname)) return;
     ev.preventDefault();
-    download(a.pathname).catch(function () { alert("تعذّر فتح الملف. أعد تحميل الصفحة وأدخل كلمة المرور ثم حاول مجدداً."); });
+    download(a.pathname).catch(function () { alert(document.documentElement.lang === "en" ? "The file could not be opened. Reload the page, enter the password and try again." : "تعذّر فتح الملف. أعد تحميل الصفحة وأدخل كلمة المرور ثم حاول مجدداً."); });
   });
 
   return { bytes: bytes, text: text, json: json, download: download, save: save, lock: lock, active: !!buildId };

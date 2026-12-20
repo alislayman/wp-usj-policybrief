@@ -1,0 +1,150 @@
+---
+layout: default
+title: Home
+permalink: /en/
+---
+{%- assign brief = site.pages | where: "permalink", "/brief/" | first -%}
+{%- assign proposal = site.pages | where: "permalink", "/proposal/" | first -%}
+
+{%- assign total = 0 -%}{%- assign done = 0 -%}
+{%- for ph in site.data.tasks -%}{%- for t in ph.tasks -%}
+  {%- assign total = total | plus: 1 -%}
+  {%- if t.status == "done" -%}{%- assign done = done | plus: 1 -%}{%- endif -%}
+{%- endfor -%}{%- endfor -%}
+{%- assign pct = done | times: 100 | divided_by: total -%}
+
+{%- assign items = site.data.timeline | sort: "date" -%}
+{%- assign next = nil -%}
+{%- for it in items -%}{%- if it.status != "done" and next == nil -%}{%- assign next = it -%}{%- endif -%}{%- endfor -%}
+
+<div class="wrap">
+  <section class="hero">
+    <p class="hero__series">“War on Climate” series · Third workshop: War and environmental degradation in the region · Saint Joseph University of Beirut</p>
+    <h1 class="hero__title">After its proven use against civilian objects and the environment: Is it not time to ban white phosphorus?</h1>
+    <p class="hero__subtitle">The team's working platform for preparing the policy brief: the proposal, the tasks, the timeline, meeting minutes, the draft brief, and all the evidence it rests on.</p>
+    <div class="hero__status">
+      <span>Brief status: {% include badge.html group="brief" key=brief.status %}</span>
+      <span>Version {{ brief.version }}</span>
+      <span>Last updated: {% include date_ar.html date=brief.updated %}</span>
+      <span>Proposal: {% include badge.html group="brief" key=proposal.status %} (version {{ proposal.version }})</span>
+    </div>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="{{ '/en/tasks/' | relative_url }}">Steps and tasks</a>
+      <a class="btn btn--ghost" href="{{ '/en/proposal/' | relative_url }}">Updated proposal</a>
+      <a class="btn btn--ghost" href="{{ '/en/evidence/' | relative_url }}">Evidence and data</a>
+      <a class="btn btn--ghost" href="{{ '/en/brief/' | relative_url }}">Policy brief</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">Where do we stand? <a href="{{ '/en/tasks/' | relative_url }}">All tasks</a></h2>
+    <div class="tiles">
+      <div class="tile">
+        <p class="tile__label">Tasks completed</p>
+        <p class="tile__value">{{ done }} <small>of {{ total }}</small></p>
+        <div class="progress" style="margin-top:.5rem">
+          <div class="progress__track" role="img" aria-label="Progress {{ pct }}%"><div class="progress__bar" style="width: {{ pct }}%"></div></div>
+          <span class="progress__label">{{ pct }}%</span>
+        </div>
+      </div>
+      {%- if next %}
+      <div class="tile tile--accent">
+        <p class="tile__label">Next milestone</p>
+        <p class="tile__value" style="font-size:1.25rem">{% include t.html o=next k="title" %}</p>
+        <p class="tile__note">{% include date_ar.html date=next.date %}</p>
+      </div>
+      {%- endif %}
+      <div class="tile">
+        <p class="tile__label">Team</p>
+        <p class="tile__value">{{ site.data.participants | where_exp: "p", "p.mentor != true" | size }} <small>researchers</small></p>
+        <p class="tile__note">Mentored by Ali Slayman. <a href="{{ '/en/team/' | relative_url }}">Participants</a></p>
+      </div>
+      {%- assign final = site.data.timeline | where: "final", true | first %}
+      {%- if final %}
+      <div class="tile">
+        <p class="tile__label">Final deadline</p>
+        <p class="tile__value" style="font-size:1.25rem">{% include date_ar.html date=final.date %}</p>
+        <p class="tile__note" data-days-until="{{ final.date | date: '%Y-%m-%d' }}">{% include t.html o=final k="title" %}</p>
+      </div>
+      {%- endif %}
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">Upcoming tasks <a href="{{ '/en/tasks/' | relative_url }}">View all</a></h2>
+    {%- assign all_tasks = "" | split: "" -%}
+    {%- for ph in site.data.tasks -%}{%- assign all_tasks = all_tasks | concat: ph.tasks -%}{%- endfor -%}
+    {%- assign upcoming = all_tasks | where_exp: "t", "t.status != 'done'" | where_exp: "t", "t.due" | sort: "due" %}
+    <div class="phase">
+      <ul class="task-list">
+        {%- for t in upcoming limit: 6 %}
+        <li class="task">
+          <span>{% include badge.html group="task" key=t.status %}</span>
+          <div>
+            <p class="task__title">{% include t.html o=t k="title" %}</p>
+            {%- if t.note %}<p class="task__note">{% include t.html o=t k="note" %}</p>{% endif %}
+          </div>
+          <div class="task__meta">
+            {%- if t.owners and t.owners.size > 0 %}
+            <ul class="chip-list">
+              {%- for o in t.owners %}
+              {%- if o == "all" %}<li class="chip">Everyone</li>
+              {%- else %}{%- assign person = site.data.participants | where: "id", o | first %}<li class="chip">{{ person.name_en | default: person.name | default: o }}</li>
+              {%- endif %}
+              {%- endfor %}
+            </ul>
+            {%- endif %}
+            <span class="task__due">{% include date_ar.html date=t.due %}</span>
+          </div>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">Sections of the platform</h2>
+    <div class="grid">
+      <a class="card" href="{{ '/en/proposal/' | relative_url }}">
+        <h3 class="card__title">Proposal</h3>
+        <p class="card__text">The updated one-page proposal, with a Word version to download.</p>
+      </a>
+      <a class="card" href="{{ '/en/tasks/' | relative_url }}">
+        <h3 class="card__title">Steps and tasks</h3>
+        <p class="card__text">Six phases from setup to delivery on 23 December, with an owner, a due date and a status for every task.</p>
+      </a>
+      <a class="card" href="{{ '/en/timeline/' | relative_url }}">
+        <h3 class="card__title">Timeline</h3>
+        <p class="card__text">Milestones, meetings and delivery dates. Updated continuously.</p>
+      </a>
+      <a class="card" href="{{ '/en/team/' | relative_url }}">
+        <h3 class="card__title">Participants</h3>
+        <p class="card__text">The four researchers and the team mentor, with the background of each.</p>
+      </a>
+      <a class="card" href="{{ '/en/meetings/' | relative_url }}">
+        <h3 class="card__title">Meetings</h3>
+        <p class="card__text">Minutes for every meeting: date, participants, decisions and resulting tasks.</p>
+      </a>
+      <a class="card" href="{{ '/en/interviews/' | relative_url }}">
+        <h3 class="card__title">Interview guide</h3>
+        <p class="card__text">Questions for the interview with the legal expert and the interview with the environmental researcher, with a Word version to download.</p>
+      </a>
+      <a class="card" href="{{ '/en/brief/' | relative_url }}">
+        <h3 class="card__title">Policy brief</h3>
+        <p class="card__text">The text of the brief as it stands. The page is protected by its own password.</p>
+      </a>
+      <a class="card" href="{{ '/en/evidence/' | relative_url }}">
+        <h3 class="card__title">Evidence and data</h3>
+        <p class="card__text">An interactive explorer with a map and filters, charts, the white phosphorus incident register, the legal framework and the source register. The page is protected by the brief password.</p>
+      </a>
+      <a class="card" href="{{ site.shared_drive }}" target="_blank" rel="noopener">
+        <h3 class="card__title">Shared files</h3>
+        <p class="card__text">The team folder on Google Drive: the proposal, the interview guide and every file we share. It opens for team members only.</p>
+      </a>
+      <a class="card" href="{{ '/en/guide/' | relative_url }}">
+        <h3 class="card__title">How do I update the site?</h3>
+        <p class="card__text">A short guide to editing tasks and the timeline, adding meeting minutes and changing the status of the brief.</p>
+      </a>
+    </div>
+  </section>
+</div>

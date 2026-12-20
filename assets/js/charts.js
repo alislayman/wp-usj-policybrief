@@ -23,10 +23,25 @@
   "use strict";
   var NS = "http://www.w3.org/2000/svg";
   var SYNC = {};
+  /* لغة الصفحة: الإنجليزية تقلب اتجاه الأعمدة الأفقية ومحاذاة النصوص، وتبدّل نصوص الواجهة */
+  var EN = document.documentElement.lang === "en";
+  var L = EN ? {
+    na: "n/a", category: "Category", total: "Total", chart: "Chart", highlighted: "Highlighted", otherYears: "Other years", others: "Others",
+    showChart: "Show chart", showTable: "Show table", save: "Save image",
+    ariaCols: ". Use the right and left arrow keys to move between columns, or show the table.",
+    ariaBars: ". Use the up and down arrow keys to move between categories, or show the table.",
+    ariaLines: ". Use the right and left arrow keys to move, or show the table."
+  } : {
+    na: "غير متاح", category: "الفئة", total: "المجموع", chart: "رسم بياني", highlighted: "مُبرز", otherYears: "بقية السنوات", others: "الباقي",
+    showChart: "عرض الرسم", showTable: "عرض الجدول", save: "تنزيل صورة",
+    ariaCols: ". استخدم السهمين الأيمن والأيسر للتنقل بين الأعمدة، أو اعرض الجدول.",
+    ariaBars: ". استخدم السهمين الأعلى والأسفل للتنقل بين الفئات، أو اعرض الجدول.",
+    ariaLines: ". استخدم السهمين الأيمن والأيسر للتنقل، أو اعرض الجدول."
+  };
   function makeFmt(cfg) {
     var dec = cfg.decimals || 0, suf = cfg.suffix || "";
     return function (n) {
-      if (n === null || n === undefined || isNaN(n)) return "غير متاح";
+      if (n === null || n === undefined || isNaN(n)) return L.na;
       var v = dec ? (Math.round(n * Math.pow(10, dec)) / Math.pow(10, dec)).toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: dec })
         : Math.round(n).toLocaleString("en-US");
       return v + suf;
@@ -90,6 +105,11 @@
   function hbarPath(xRight, y, w, hgt) {
     var r = Math.min(4, hgt / 2, w);
     if (w <= 0) return "";
+    if (EN) {                                              // في الإنجليزية: من اليسار إلى اليمين، والطرف الأيمن مستدير
+      var x1 = xRight + w;
+      return "M" + xRight + "," + y + "H" + (x1 - r) + "Q" + x1 + "," + y + " " + x1 + "," + (y + r) +
+        "V" + (y + hgt - r) + "Q" + x1 + "," + (y + hgt) + " " + (x1 - r) + "," + (y + hgt) + "H" + xRight + "Z";
+    }
     var x0 = xRight - w;
     return "M" + xRight + "," + y + "H" + (x0 + r) + "Q" + x0 + "," + y + " " + x0 + "," + (y + r) +
       "V" + (y + hgt - r) + "Q" + x0 + "," + (y + hgt) + " " + (x0 + r) + "," + (y + hgt) + "H" + xRight + "Z";
@@ -150,9 +170,9 @@
     clear(tw);
     var S = cfg.series;
     var table = h("table", null, null, tw), thead = h("thead", null, null, table), trh = h("tr", null, null, thead);
-    h("th", null, cfg.catLabel || "الفئة", trh);
+    h("th", null, cfg.catLabel || L.category, trh);
     S.forEach(function (s) { h("th", "num", single ? (cfg.valueName || s.name) : s.name, trh); });
-    if (totals) h("th", "num", "المجموع", trh);
+    if (totals) h("th", "num", L.total, trh);
     var tb = h("tbody", null, null, table);
     cfg.categories.forEach(function (c, i) {
       var tr = h("tr", null, null, tb);
@@ -197,7 +217,7 @@
     }
     function showTip(i) {
       var rows = S.map(function (s, si) { return [single ? (cfg.valueName || s.name) : s.name, fmt(s.values[i]), segColor(si, i)]; });
-      if (!single) rows.push(["المجموع", fmt(totals[i])]);
+      if (!single) rows.push([L.total, fmt(totals[i])]);
       tip.show((cfg.catPrefix || "") + cats[i], rows, cfg.unit, cols[i].cx, cols[i].top);
     }
     function setActive(i, fromSync) {
@@ -226,7 +246,7 @@
       var bw = Math.max(2, Math.min(24, band - (band > 8 ? 2 : 1)));
       var y = function (v) { return m.t + ih - (v / yMax) * ih; };
       svg = el("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img", tabindex: "0" });
-      svg.setAttribute("aria-label", (cfg.title || "رسم بياني") + ". استخدم السهمين الأيمن والأيسر للتنقل بين الأعمدة، أو اعرض الجدول.");
+      svg.setAttribute("aria-label", (cfg.title || L.chart) + L.ariaCols);
       plot.insertBefore(svg, tip.node);
 
       if (cfg.band) {
@@ -293,7 +313,7 @@
           var ex = m.l + (e.at + 0.5) * band;
           el("line", { class: "viz-event", x1: ex, x2: ex, y1: m.t - 6, y2: m.t + ih }, svg);
           var onRight = ex < W * 0.55;
-          var et = el("text", { class: "viz-event-label", x: ex + (onRight ? 5 : -5), y: m.t - 12 - (k % 2) * 13, "text-anchor": onRight ? "end" : "start", direction: "rtl" }, svg);
+          var et = el("text", { class: "viz-event-label", x: ex + (onRight ? 5 : -5), y: m.t - 12 - (k % 2) * 13, "text-anchor": onRight === EN ? "start" : "end", direction: EN ? "ltr" : "rtl" }, svg);
           et.textContent = e.label;
         });
       }
@@ -311,8 +331,8 @@
     /* مفتاح الألوان: لسلسلتين فأكثر، أو لحالة الإبراز */
     var items = [];
     if (single && cfg.highlight) {
-      items.push([cfg.highlightName || "مُبرز", "var(--viz-1)"]);
-      items.push([cfg.restName || "بقية السنوات", "var(--viz-muted)"]);
+      items.push([cfg.highlightName || L.highlighted, "var(--viz-1)"]);
+      items.push([cfg.restName || L.otherYears, "var(--viz-muted)"]);
     } else if (!single) {
       S.forEach(function (s) { items.push([s.name, colorVar(s.color)]); });
     }
@@ -353,16 +373,18 @@
       if (svg) plot.removeChild(svg);
       rows = [];
       var W = Math.max(280, plot.clientWidth);
-      var rowH = 26, m = { t: 6, r: Math.min(190, Math.max(96, W * 0.34)), b: 26, l: 44 };
+      var labW = Math.min(190, Math.max(96, W * 0.34));
+      var rowH = 26, m = EN ? { t: 6, r: 44, b: 26, l: labW } : { t: 6, r: labW, b: 26, l: 44 };
       var H = m.t + n * rowH + m.b;
       var iw = W - m.l - m.r;
       var xMax = niceMax(maxV * 1.04);
       if (cfg.integer) xMax = Math.max(2, Math.ceil(xMax));
       var step = tickStep(xMax, cfg.integer);
-      var xr = W - m.r;                                   // خط الأساس عند اليمين
-      var x = function (v) { return xr - (v / xMax) * iw; };
+      var xr = EN ? m.l : W - m.r;                        // خط الأساس: عند اليمين بالعربية وعند اليسار بالإنجليزية
+      var sgn = EN ? 1 : -1;
+      var x = function (v) { return xr + sgn * (v / xMax) * iw; };
       svg = el("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img", tabindex: "0" });
-      svg.setAttribute("aria-label", (cfg.title || "رسم بياني") + ". استخدم السهمين الأعلى والأسفل للتنقل بين الفئات، أو اعرض الجدول.");
+      svg.setAttribute("aria-label", (cfg.title || L.chart) + L.ariaBars);
       plot.insertBefore(svg, tip.node);
       for (var v = 0; v <= xMax + 1e-9; v += step) {
         el("line", { class: v === 0 ? "viz-axis" : "viz-grid", x1: x(v), x2: x(v), y1: m.t, y2: H - m.b }, svg);
@@ -377,14 +399,14 @@
           var p = el("path", { class: "viz-bar", d: hbarPath(xr, y0 + 4, Math.max(1, w), bh) }, g);
           p.style.fill = barColor(i);
         }
-        var lab = el("text", { class: "viz-cat", x: xr + 8, y: y0 + rowH / 2 + 4, "text-anchor": "end", direction: "rtl" }, g);
+        var lab = el("text", { class: "viz-cat", x: xr - sgn * 8, y: y0 + rowH / 2 + 4, "text-anchor": "end", direction: EN ? "ltr" : "rtl" }, g);
         lab.textContent = c;
-        var vt = el("text", { class: "viz-val", x: xr - w - 6, y: y0 + rowH / 2 + 4, "text-anchor": "end" }, g);
+        var vt = el("text", { class: "viz-val", x: xr + sgn * (w + 6), y: y0 + rowH / 2 + 4, "text-anchor": EN ? "start" : "end" }, g);
         vt.textContent = fmt(val);
         var hit = el("rect", { class: "viz-hit" + (on && on.pick ? " viz-hit--pick" : ""), x: 0, y: y0, width: W, height: rowH }, g);
         hit.addEventListener("pointerenter", function () { setActive(i); });
         if (on && on.pick) hit.addEventListener("click", function () { on.pick(i); });
-        rows.push({ g: g, cx: xr - w / 2, y: y0 });
+        rows.push({ g: g, cx: xr + sgn * w / 2, y: y0 });
       });
       svg.addEventListener("pointerleave", function () { setActive(-1); });
       svg.addEventListener("keydown", function (ev) {
@@ -397,8 +419,8 @@
     }
     var items = [];
     if (cfg.highlight) {
-      items.push([cfg.highlightName || "مُبرز", "var(--viz-1)"]);
-      items.push([cfg.restName || "الباقي", "var(--viz-muted)"]);
+      items.push([cfg.highlightName || L.highlighted, "var(--viz-1)"]);
+      items.push([cfg.restName || L.others, "var(--viz-muted)"]);
     } else if (cfg.legend) {
       cfg.legend.forEach(function (it) { items.push([it[0], colorVar(it[1])]); });
     }
@@ -442,7 +464,7 @@
       var y = function (v) { return m.t + ih - (v / yMax) * ih; };
       xs = cats.map(function (_, i) { return x(i); });
       svg = el("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img", tabindex: "0" });
-      svg.setAttribute("aria-label", (cfg.title || "رسم بياني") + ". استخدم السهمين الأيمن والأيسر للتنقل، أو اعرض الجدول.");
+      svg.setAttribute("aria-label", (cfg.title || L.chart) + L.ariaLines);
       plot.insertBefore(svg, tip.node);
       for (var v = 0; v <= yMax + 1e-9; v += step) {
         el("line", { class: v === 0 ? "viz-axis" : "viz-grid", x1: m.l, x2: W - m.r, y1: y(v), y2: y(v) }, svg);
@@ -569,21 +591,23 @@
     canvas.width = CW * scale; canvas.height = (headH + H + footH) * scale;
     ctx.scale(scale, scale);
     ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, CW, headH + H + footH);
-    ctx.direction = "rtl"; ctx.textAlign = "right"; ctx.textBaseline = "alphabetic";
+    ctx.direction = EN ? "ltr" : "rtl"; ctx.textAlign = EN ? "left" : "right"; ctx.textBaseline = "alphabetic";
+    var edge = EN ? pad : CW - pad, dirSign = EN ? 1 : -1;
     var yy = pad + 16;
     ctx.fillStyle = "#1d1b18"; ctx.font = "bold 16px " + font;
-    titleLines.forEach(function (l) { ctx.fillText(l, CW - pad, yy); yy += 24; });
+    titleLines.forEach(function (l) { ctx.fillText(l, edge, yy); yy += 24; });
     ctx.fillStyle = "#57524a"; ctx.font = "13px " + font; yy -= 4;
-    subLines.forEach(function (l) { ctx.fillText(l, CW - pad, yy); yy += 19; });
+    subLines.forEach(function (l) { ctx.fillText(l, edge, yy); yy += 19; });
     ctx.font = "12.5px " + font; yy += 4;
     legRows.forEach(function (row) {
-      var xx = CW - pad;
+      var xx = edge;
       row.forEach(function (c) {
+        var kw = c.it.line ? 18 : 12;
         ctx.fillStyle = c.it.color;
-        if (c.it.line) ctx.fillRect(xx - 18, yy - 5, 18, 2); else ctx.fillRect(xx - 12, yy - 10, 12, 12);
+        if (c.it.line) ctx.fillRect(EN ? xx : xx - kw, yy - 5, kw, 2); else ctx.fillRect(EN ? xx : xx - kw, yy - 10, kw, 12);
         ctx.fillStyle = "#57524a";
-        ctx.fillText(c.it.text, xx - (c.it.line ? 24 : 18), yy);
-        xx -= c.w;
+        ctx.fillText(c.it.text, xx + dirSign * (c.it.line ? 24 : 18), yy);
+        xx += dirSign * c.w;
       });
       yy += 22;
     });
@@ -595,7 +619,7 @@
       URL.revokeObjectURL(url);
       ctx.fillStyle = "#6b655c"; ctx.font = "11.5px " + font;
       var ny = headH + H + 18;
-      noteLines.forEach(function (l) { ctx.fillText(l, CW - pad, ny); ny += 17; });
+      noteLines.forEach(function (l) { ctx.fillText(l, edge, ny); ny += 17; });
       canvas.toBlob(function (blob) {
         if (!blob) return;
         var a = document.createElement("a");
@@ -619,7 +643,7 @@
       btn.addEventListener("click", function () {
         var toTable = fig.getAttribute("data-view") !== "table";
         fig.setAttribute("data-view", toTable ? "table" : "chart");
-        btn.textContent = toTable ? "عرض الرسم" : "عرض الجدول";
+        btn.textContent = toTable ? L.showChart : L.showTable;
         btn.setAttribute("aria-pressed", toTable ? "true" : "false");
         if (!toTable && fig.__render) fig.__render();
       });
@@ -646,8 +670,8 @@
     h("h3", "viz__title", "", box);
     h("p", "viz__sub", "", box).hidden = true;
     var acts = h("div", "viz__actions", null, head);
-    var t = h("button", "viz__toggle", "عرض الجدول", acts); t.type = "button"; t.setAttribute("aria-pressed", "false");
-    var s = h("button", "viz__toggle viz__save", "تنزيل صورة", acts); s.type = "button";
+    var t = h("button", "viz__toggle", L.showTable, acts); t.type = "button"; t.setAttribute("aria-pressed", "false");
+    var s = h("button", "viz__toggle viz__save", L.save, acts); s.type = "button";
     h("ul", "viz__legend", null, fig);
     h("div", "viz__plot", null, fig);
     h("div", "viz__table", null, fig);

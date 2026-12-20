@@ -166,9 +166,13 @@ main { padding-block: 2rem 4rem; min-height: 60vh; }
 .nav__link { color: var(--ink-2); text-decoration: none; padding: .3rem .7rem; border-radius: 8px; font-size: .95rem; font-weight: 500; }
 .nav__link:hover { background: var(--neutral-soft); color: var(--ink); }
 .nav__link.is-current { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+/* مبدّل اللغة: في السطر الأول من الترويسة مقابل العنوان، وعلى الشاشات الصغيرة قبل زر القائمة */
+.lang-switch { order: 1; margin-inline-start: auto; border: 1px solid var(--line-strong); border-radius: 8px; padding: .22rem .8rem; font-size: .9rem; font-weight: 600; color: var(--ink-2); text-decoration: none; white-space: nowrap; }
+.lang-switch:hover { background: var(--neutral-soft); color: var(--ink); }
+.nav { order: 2; }
 @media (max-width: 900px) {
-  .nav-toggle__label { display: inline-block; }
-  .nav { display: none; flex-basis: 100%; flex-direction: column; padding-block: .5rem; border-top: 1px solid var(--line); }
+  .nav-toggle__label { display: inline-block; order: 2; }
+  .nav { display: none; order: 3; flex-basis: 100%; flex-direction: column; padding-block: .5rem; border-top: 1px solid var(--line); }
   .nav-toggle:checked ~ .nav { display: flex; }
   .nav__link { padding: .55rem .7rem; }
 }
@@ -573,3 +577,15 @@ details.fold[open] > summary { border-bottom: 1px solid var(--line); margin-bott
   .doc__body .refs a { text-decoration: underline; }
   details.fold:not([open]) { display: none; }
 }
+
+
+/* ---------- النسخة الإنجليزية (من اليسار إلى اليمين) ---------- */
+html[lang="en"] { --serif: Georgia, "Times New Roman", Times, serif; }
+html[lang="en"] body { line-height: 1.65; }
+html[lang="en"] h1, html[lang="en"] h2, html[lang="en"] h3, html[lang="en"] h4 { line-height: 1.3; }
+html[lang="en"] .doc__title { line-height: 1.3; }
+html[lang="en"] .doc__body { font-size: 1.08rem; line-height: 1.75; text-align: start; hyphens: manual; }
+html[lang="en"] .segbar { direction: ltr; }
+html[lang="en"] .leaflet-popup-content { direction: ltr; }
+html[lang="en"] .xp__detail .xp__close { float: right; }
+html[lang="en"] .viz__tip { direction: ltr; }

@@ -1,7 +1,7 @@
-{%- comment -%} شارة حالة. الاستخدام: {% include badge.html group="task" key="done" %} {%- endcomment -%}
+{%- comment -%} شارة حالة بلغة الصفحة. الاستخدام: {% include badge.html group="task" key="done" %} {%- endcomment -%}
 {%- assign _s = site.data.statuses[include.group][include.key] -%}
 {%- if _s -%}
-<span class="badge badge--{{ _s.tone }}">{{ _s.label }}</span>
+<span class="badge badge--{{ _s.tone }}">{% if page.lang == "en" %}{{ _s.label_en | default: _s.label }}{% else %}{{ _s.label }}{% endif %}</span>
 {%- else -%}
 <span class="badge badge--neutral">{{ include.key }}</span>
 {%- endif -%}

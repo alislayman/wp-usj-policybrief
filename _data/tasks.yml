@@ -9,202 +9,274 @@
 #   note   : ملاحظة قصيرة (اختياري)
 
 - phase: "1. التأسيس والمقترح"
+  phase_en: "1. Setup and proposal"
   start: 2026-12-11
   end: 2026-12-16
   tasks:
     - title: إنشاء منصة المتابعة (هذا الموقع) وهيكل العمل
+      title_en: Create the tracking platform (this site) and the work structure
       due: 2026-12-11
       status: done
     - title: صياغة المقترح المحدَّث في صفحة واحدة وفق ملاحظات التحسين
+      title_en: Draft the updated proposal on one page, in line with the improvement comments
       due: 2026-12-11
       status: done
     - title: "اجتماع الانطلاق: وضع الخطة وتوزيع المهام"
+      title_en: "Kickoff meeting: set the plan and assign the tasks"
       owners: [all]
       due: 2026-12-12
       status: done
       note: عُقد بحضور الجميع ودام 45 دقيقة. المحضر في صفحة «الاجتماعات».
+      note_en: Held with everyone present and lasted 45 minutes. The minutes are on the “Meetings” page.
     - title: التحقق من توصيف ذخائر الفوسفور الأبيض في البروتوكول الثالث (دخانية أم مضيئة) وتعديل المقترح
+      title_en: Check how white phosphorus munitions are characterized in Protocol III (smoke or illuminating) and amend the proposal
       owners: [ali]
       due: 2026-12-12
       status: done
       note: المادة 1 تستثني الذخائر ذات الأثر الحارق العرضي وتذكر منها المضيئة والدخانية معاً. عُدّل المقترح (الإصدار 2.3)، ويبقى على الفريق القانوني مطابقة الصياغة مع النص العربي الرسمي.
+      note_en: Article 1 excludes munitions with an incidental incendiary effect and mentions both illuminating and smoke munitions among them. The proposal was amended (version 2.3), and it remains for the legal team to check the wording against the official Arabic text.
     - title: مراجعة الفريق للمقترح المعدَّل واعتماده
+      title_en: Team review and approval of the amended proposal
       owners: [all]
       due: 2026-12-23
       status: doing
       note: بانتظار تأكيد الاعتماد.
+      note_en: Awaiting confirmation of the approval.
     - title: تأكيد شروط الإخراج وطريقة التسليم مع الجهة المنظِّمة
+      title_en: Confirm the layout requirements and the submission method with the organizing body
       due: 2026-12-16
       status: todo
       note: الحجم المطلوب، القالب، وصيغة الملف.
+      note_en: The required length, the template, and the file format.
 
 - phase: "2. الشق القانوني"
+  phase_en: "2. Legal part"
   start: 2026-12-12
   end: 2026-12-17
   tasks:
     - title: "المراجعة القانونية: البروتوكول الثالث، قواعد القانون الدولي الإنساني، تعريف الإبادة البيئية"
+      title_en: "Legal review: Protocol III, the rules of international humanitarian law, the definition of ecocide"
       owners: [maysaa, mounir]
       due: 2026-12-16
       status: todo
     - title: البحث عن النصوص والقوانين التي تدعم المقترح وتصلح دليلاً قانونياً
+      title_en: Search for the texts and laws that support the proposal and can serve as legal evidence
       owners: [maysaa, mounir]
       due: 2026-12-17
       status: todo
     - title: قراءة تقرير «Uncontrolled Burn» (هيومن رايتس ووتش وعيادة هارفارد، 2026) واستخلاص ما يخص لبنان والتوصيات
+      title_en: Read the report “Uncontrolled Burn” (Human Rights Watch and the Harvard clinic, 2026) and extract what concerns Lebanon and the recommendations
       owners: [maysaa, mounir]
       due: 2026-12-16
       status: todo
     - title: فتح الوثائق الرسمية التي لم تُقرأ بعد والتحقق من أرقامها
+      title_en: Open the official documents that have not been read yet and verify their figures
       owners: [maysaa, mounir]
       due: 2026-12-17
       status: todo
       note: رسالتا لبنان إلى الأمم المتحدة، تقرير المفوضية السامية (كانون الأول 2026)، تقرير المجلس الوطني للبحوث العلمية عن الحرب الأولى، النص العربي الرسمي للبروتوكول الثالث.
+      note_en: Lebanon's two letters to the United Nations, the OHCHR report (December 2026), the report of the National Council for Scientific Research (CNRS-L) on the first war, the official Arabic text of Protocol III.
 
 - phase: "3. توثيق الحرائق"
+  phase_en: "3. Fire documentation"
   start: 2026-12-11
   end: 2026-12-21
   tasks:
     - title: جمع بيانات الحرائق من NASA FIRMS و EFFIS وتحليلها (قراءة أولى)
+      title_en: Collect the fire data from NASA FIRMS and EFFIS and analyze it (first reading)
       due: 2026-12-11
       status: done
       note: في صفحة «الأدلة والبيانات».
+      note_en: On the “Evidence and data” page.
     - title: "مقارنة الفترات: ثلاث سنوات قبل الحرب (2020 إلى 2022) وأربع بعد بدئها (2023 إلى 2026)"
+      title_en: "Comparison of periods: three years before the war (2020 to 2022) and four after it began (2023 to 2026)"
       due: 2026-12-11
       status: done
       note: في صفحة «الأدلة والبيانات».
+      note_en: On the “Evidence and data” page.
     - title: حصر التقارير الرسمية وتقارير المنظمات عن الحرائق وعن استخدام الفوسفور الأبيض (قراءة أولى)
+      title_en: Inventory of the official reports and the reports by organizations on the fires and on the use of white phosphorus (first reading)
       due: 2026-12-11
       status: done
       note: سجل المصادر في صفحة «الأدلة والبيانات»، ويحتاج إلى مراجعة الفريق.
+      note_en: The source register is on the “Evidence and data” page, and it needs review by the team.
     - title: توثيق الحرائق في الفترات المحددة من المصادر المفتوحة وتحضيرها للدمج مع الشق القانوني
+      title_en: Document the fires in the specified periods from open sources and prepare them for integration with the legal part
       owners: [soundous, abbas, ali]
       due: 2026-12-17
       status: doing
     - title: تحديث سجل حوادث الفوسفور الأبيض والذخائر الحارقة حتى نهاية 2026 والتحقق من كل حادثة
+      title_en: Update the register of white phosphorus and incendiary munition incidents up to the end of 2026 and verify every incident
       owners: [soundous, abbas, ali]
       due: 2026-12-16
       status: doing
     - title: "توثيق الاعتداءات بين الحربين (2025): فتح الأخبار الأصلية عن القذائف الفوسفورية والقنابل الحارقة ومطابقتها مع المساحات المحترقة"
+      title_en: "Document the attacks between the two wars (2025): open the original news reports on white phosphorus shells and incendiary bombs and match them with the burnt areas"
       owners: [soundous, abbas, ali]
       due: 2026-12-16
       status: todo
-      note: يُضاف البحث عن بلاغات ما قبل 2023 لضبط خط الأساس.
     - title: التحقق من بيانات الحرائق ومطابقتها زمنياً ومكانياً مع الحوادث الموثّقة
+      title_en: Verify the fire data and match it in time and place with the documented incidents
       owners: [soundous, abbas, ali]
       due: 2026-12-21
       status: doing
       note: نوقشت طريقة التحقق في اجتماع 16 كانون الأول.
+      note_en: The verification method was discussed at the 16 December meeting.
     - title: مراجعة حدود منطقة الخط الأصفر والبحث عن مصدر أدق لها
+      title_en: Review the boundary of the Yellow Line zone and look for a more accurate source for it
       owners: [soundous, abbas, ali]
       due: 2026-12-17
       status: done
       note: اعتُمدت الخريطة التي نشرها الجيش الإسرائيلي في 18 حزيران 2026، وأُضيفت القرى التي يقطعها الخط أو تلاصقه.
+      note_en: The map published by the Israeli army on 18 June 2026 was adopted, and the villages cut by the line or adjacent to it were added.
     - title: تنزيل نقاط الحرائق لعام 2026 من NASA FIRMS مباشرة
+      title_en: Download the fire points for 2026 directly from NASA FIRMS
       owners: [ali]
       due: 2026-12-19
       status: done
       note: المصدران المعتمدان للحرائق هما NASA FIRMS و EFFIS فقط.
+      note_en: The two sources adopted for the fires are NASA FIRMS and EFFIS only.
     - title: "دمج مخرجات الفريق مع صفحة الأدلة: خريطة تفاعلية بفلاتر ورسوم جديدة"
+      title_en: "Merge the team's outputs with the evidence page: an interactive map with filters and new charts"
       owners: [ali]
       due: 2026-12-19
       status: done
       note: يشمل رصد الفريق لهجمات الفوسفور الأبيض ومطابقته مع نقاط الحرائق. ملفات النسخة الثانية في مجلد الفريق على Drive.
+      note_en: Includes the team's monitoring of white phosphorus attacks and its matching with the fire points. The files of the second version are in the team folder on Drive.
     - title: فحص مواقع الحوادث المتحقَّق منها بصور Sentinel-2 قبل كل حادثة وبعدها
+      title_en: Examine the sites of the verified incidents with Sentinel-2 images before and after each incident
       owners: [soundous, abbas, ali]
       due: 2026-12-17
       status: todo
       note: إن سمح الوقت.
+      note_en: If time allows.
     - title: "الأثر الزراعي والاقتصادي: تحديث أرقام الخسائر وسبل العيش حتى 2026"
+      title_en: "Agricultural and economic impact: update the figures on losses and livelihoods up to 2026"
       due: 2026-12-17
       status: todo
       note: لم تُوزَّع في اجتماع 12 كانون الأول.
+      note_en: Not assigned at the 12 December meeting.
     - title: الأدبيات العلمية حول أثر الفوسفور الأبيض على التربة والمياه والغطاء النباتي
+      title_en: The scientific literature on the impact of white phosphorus on soil, water and vegetation cover
       due: 2026-12-17
       status: todo
       note: لم تُوزَّع في اجتماع 12 كانون الأول.
+      note_en: Not assigned at the 12 December meeting.
 
 - phase: "4. المقابلتان"
+  phase_en: "4. The two interviews"
   start: 2026-12-12
   end: 2026-12-23
   tasks:
     - title: تأمين المقابلة مع خبير في القانون الدولي وتحديد موعدها
+      title_en: Secure the interview with an expert in international law and set its date
       owners: [mounir]
       due: 2026-12-16
       status: done
       note: البروفيسور حسن جوني. الموعد الاثنين 21 كانون الأول.
+      note_en: Professor Hassan Jouni. The date is Monday 21 December.
     - title: تأمين المقابلة مع باحث بيئي وتحديد موعدها
+      title_en: Secure the interview with an environmental researcher and set its date
       owners: [mounir]
       due: 2026-12-16
       status: done
       note: الباحث البيئي بشار أبو سعيفان. الموعد السبت 19 كانون الأول.
+      note_en: The environmental researcher Bashar Abou Saifan. The date is Saturday 19 December.
     - title: إعداد دليل الأسئلة للمقابلتين
+      title_en: Prepare the interview guide for the two interviews
       owners: [ali]
       due: 2026-12-15
       status: done
       note: في صفحة «دليل المقابلتين»، وملفه في مجلد الفريق المشترك.
+      note_en: On the “Interview guide” page, and its file is in the team's shared folder.
     - title: إجراء المقابلة مع الباحث البيئي
+      title_en: Conduct the interview with the environmental researcher
       owners: [maysaa, mounir]
       due: 2026-12-19
       status: doing
       note: السبت 19 كانون الأول.
+      note_en: Saturday 19 December.
     - title: إجراء المقابلة مع خبير القانون الدولي
+      title_en: Conduct the interview with the international law expert
       owners: [maysaa, mounir]
       due: 2026-12-21
       status: todo
       note: الاثنين 21 كانون الأول.
+      note_en: Monday 21 December.
     - title: تلخيص المقابلتين
+      title_en: Summarize the two interviews
       owners: [maysaa, mounir]
       due: 2026-12-22
       status: todo
       note: قبل اجتماع 23 كانون الأول. يُكتب الملخص في صفحة كل مقابلة ضمن «الاجتماعات».
+      note_en: Before the 23 December meeting. The summary is written on the page of each interview under “Meetings”.
     - title: دمج مادة المقابلتين في الورقة
+      title_en: Integrate the material of the two interviews into the brief
       owners: [maysaa, mounir]
       due: 2026-12-23
       status: todo
 
 - phase: "5. الصياغة"
+  phase_en: "5. Drafting"
   start: 2026-12-11
   end: 2026-12-23
   tasks:
     - title: مسودة أولى للورقة (الإصدار 0.1) مبنية على الأدلة المتاحة
+      title_en: A first draft of the brief (version 0.1) based on the available evidence
       due: 2026-12-11
       status: done
       note: محفوظة في صفحة «ورقة السياسات» ومحمية بكلمة مرور خاصة إلى أن يفتحها مشرف الفريق.
+      note_en: Stored on the “Policy brief” page and protected by a separate password until the team mentor opens it.
     - title: المسودة الأولى الكاملة للنقاش، تتضمن نتائج المقابلتين والمراجعة القانونية وتوثيق الحرائق
+      title_en: The complete first draft for discussion, including the results of the two interviews, the legal review and the fire documentation
       owners: [all]
       due: 2026-12-23
       status: todo
       note: تُناقش في اجتماع الأربعاء 23 كانون الأول. الصياغة مشتركة بين الجميع.
+      note_en: To be discussed at the meeting on Wednesday 23 December. The drafting is shared by everyone.
     - title: ضبط التوصيات الثلاث والجهات الموجَّهة إليها
+      title_en: Fine-tune the three recommendations and the parties they are addressed to
       owners: [all]
       due: 2026-12-23
       status: todo
     - title: الشكل أو الجدول الرئيسي للورقة وتوثيق المراجع
+      title_en: The main figure or table of the brief, and the documentation of the references
       owners: [all]
       due: 2026-12-23
       status: todo
 
 - phase: "6. المراجعة والتسليم"
+  phase_en: "6. Review and submission"
   start: 2026-12-23
   end: 2026-12-23
   tasks:
     - title: اجتماع مناقشة المسودة الأولى
+      title_en: Meeting to discuss the first draft
       owners: [all]
       due: 2026-12-23
       status: todo
       note: الأربعاء 23 كانون الأول.
+      note_en: Wednesday 23 December.
     - title: مراجعة مشرف الفريق وإدخال ملاحظاته
+      title_en: Review by the team mentor and incorporation of the mentor's comments
       owners: [ali]
       status: todo
       note: بعد مناقشة المسودة الأولى.
+      note_en: After the discussion of the first draft.
     - title: اختصار المسودة إلى الحجم المطلوب (3 إلى 4 صفحات، نحو 1,900 كلمة)
+      title_en: Shorten the draft to the required length (3 to 4 pages, about 1,900 words)
       status: todo
     - title: التدقيق اللغوي والإخراج النهائي (3 إلى 4 صفحات)
+      title_en: Proofreading and final layout (3 to 4 pages)
       status: todo
     - title: التسليم النهائي للورقة
+      title_en: Final submission of the brief
       due: 2026-12-23
       status: todo
       note: الموعد المعلن. مناقشة المسودة الأولى في اليوم نفسه، وموعد النسخة النهائية يحتاج إلى تأكيد.
+      note_en: The announced date. The first draft is discussed on the same day, and the date of the final version needs confirmation.
     - title: إرسال التوصيات إلى الجهات الدولية واللبنانية المستهدفة
+      title_en: Send the recommendations to the targeted international and Lebanese bodies
       status: todo
       note: بعد اعتماد النسخة النهائية.
+      note_en: After the final version is approved.
