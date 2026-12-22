@@ -52,25 +52,25 @@
 - date: 2026-12-19
   title: المقابلة مع الباحث البيئي
   title_en: Interview with the environmental researcher
-  desc: السبت. وفق دليل الأسئلة، ويُكتب ملخصها بعدها.
-  desc_en: Saturday. Following the interview guide, and its summary is written afterward.
-  status: current
+  desc: السبت. عُقدت مع بشار أبو سعيفان، العضو المؤسس في الحركة الزراعية. ملخصها في صفحة المقابلة، ونصها الكامل في مجلد الفريق، ومادتها دخلت في الإصدار 0.8 من الورقة.
+  desc_en: Saturday. Held with Bashar Abou Saifan, a founding member of the Agricultural Movement. Its summary is on the interview page, its full text is in the team folder, and its material went into version 0.8 of the brief.
+  status: done
   type: meeting
 
-- date: 2026-12-21
+- date: 2026-12-22
   title: المقابلة مع خبير القانون الدولي
   title_en: Interview with the international law expert
-  desc: الاثنين. وفق دليل الأسئلة، ويُكتب ملخصها بعدها.
-  desc_en: Monday. Following the interview guide, and its summary is written afterward.
-  status: upcoming
+  desc: الثلاثاء. عُقدت بعد يوم من موعدها المقرَّر. محضرها لم يُرفع بعد، ومكانه جاهز في صفحة المقابلة وفي الورقة.
+  desc_en: Tuesday. Held one day after its planned date. Its record has not been uploaded yet, and the place for it is ready on the interview page and in the brief.
+  status: done
   type: meeting
 
 - date: 2026-12-22
   title: ملخصا المقابلتين
   title_en: Summaries of the two interviews
-  desc: بعد المقابلتين وقبل اجتماع الأربعاء، ليدخلا في المسودة الأولى.
-  desc_en: After the two interviews and before Wednesday's meeting, so that they go into the first draft.
-  status: upcoming
+  desc: ملخص مقابلة الباحث البيئي كُتب ودخل في الورقة. ملخص مقابلة خبير القانون الدولي ينتظر رفع محضرها، قبل اجتماع الأربعاء.
+  desc_en: The summary of the interview with the environmental researcher is written and has gone into the brief. The summary of the interview with the international law expert awaits the upload of its record, before Wednesday's meeting.
+  status: current
   type: deliverable
 
 - date: 2026-12-23

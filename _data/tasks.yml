@@ -173,15 +173,15 @@
       owners: [mounir]
       due: 2026-12-16
       status: done
-      note: البروفيسور حسن جوني. الموعد الاثنين 21 كانون الأول.
-      note_en: Professor Hassan Jouni. The date is Monday 21 December.
+      note: البروفيسور حسن جوني. كان الموعد الاثنين 21 كانون الأول، وعُقدت الثلاثاء 22 منه.
+      note_en: Professor Hassan Jouni. The date was Monday 21 December, and it was held on Tuesday 22 December.
     - title: تأمين المقابلة مع باحث بيئي وتحديد موعدها
       title_en: Secure the interview with an environmental researcher and set its date
       owners: [mounir]
       due: 2026-12-16
       status: done
-      note: الباحث البيئي بشار أبو سعيفان. الموعد السبت 19 كانون الأول.
-      note_en: The environmental researcher Bashar Abou Saifan. The date is Saturday 19 December.
+      note: بشار أبو سعيفان، عضو مؤسس في الحركة الزراعية. عُقدت السبت 19 كانون الأول.
+      note_en: Bashar Abou Saifan, a founding member of the Agricultural Movement. Held on Saturday 19 December.
     - title: إعداد دليل الأسئلة للمقابلتين
       title_en: Prepare the interview guide for the two interviews
       owners: [ali]
@@ -193,28 +193,30 @@
       title_en: Conduct the interview with the environmental researcher
       owners: [maysaa, mounir]
       due: 2026-12-19
-      status: doing
-      note: السبت 19 كانون الأول.
-      note_en: Saturday 19 December.
+      status: done
+      note: عُقدت السبت 19 كانون الأول. ملخصها في صفحتها ضمن «الاجتماعات»، ونصها الكامل في مجلد الفريق.
+      note_en: Held on Saturday 19 December. Its summary is on its page under “Meetings”, and its full text is in the team folder.
     - title: إجراء المقابلة مع خبير القانون الدولي
       title_en: Conduct the interview with the international law expert
       owners: [maysaa, mounir]
-      due: 2026-12-21
-      status: todo
-      note: الاثنين 21 كانون الأول.
-      note_en: Monday 21 December.
+      due: 2026-12-22
+      status: done
+      note: عُقدت الثلاثاء 22 كانون الأول. محضرها لم يُرفع بعد.
+      note_en: Held on Tuesday 22 December. Its record has not been uploaded yet.
     - title: تلخيص المقابلتين
       title_en: Summarize the two interviews
       owners: [maysaa, mounir]
       due: 2026-12-22
-      status: todo
-      note: قبل اجتماع 23 كانون الأول. يُكتب الملخص في صفحة كل مقابلة ضمن «الاجتماعات».
-      note_en: Before the 23 December meeting. The summary is written on the page of each interview under “Meetings”.
+      status: doing
+      note: ملخص مقابلة الباحث البيئي كُتب في صفحتها. ملخص مقابلة خبير القانون الدولي ينتظر رفع محضرها، قبل اجتماع 23 كانون الأول.
+      note_en: The summary of the interview with the environmental researcher is written on its page. The summary of the interview with the international law expert awaits the upload of its record, before the 23 December meeting.
     - title: دمج مادة المقابلتين في الورقة
       title_en: Integrate the material of the two interviews into the brief
       owners: [maysaa, mounir]
       due: 2026-12-23
-      status: todo
+      status: doing
+      note: مادة مقابلة الباحث البيئي دخلت في الإصدار 0.8. مواضع مقابلة خبير القانون الدولي بين قوسين معقوفين.
+      note_en: The material of the interview with the environmental researcher went into version 0.8. The spots for the interview with the international law expert are in square brackets.
 
 - phase: "5. الصياغة"
   phase_en: "5. Drafting"
