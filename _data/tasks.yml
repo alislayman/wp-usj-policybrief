@@ -143,6 +143,13 @@
       status: done
       note: يشمل رصد الفريق لهجمات الفوسفور الأبيض ومطابقته مع نقاط الحرائق. ملفات النسخة الثانية في مجلد الفريق على Drive.
       note_en: Includes the team's monitoring of white phosphorus attacks and its matching with the fire points. The files of the second version are in the team folder on Drive.
+    - title: "إعادة تنظيم الأدلة: رسوم بيانية بدل الجداول، وصفحة «المنصة التفاعلية» للخريطة والفلاتر"
+      title_en: "Reorganize the evidence: charts instead of tables, and a “Platform” page for the map and filters"
+      owners: [ali]
+      due: 2026-12-23
+      status: done
+      note: نقاط الحرائق من مستشعر VIIRS وحده. أُضيف توثيق جمعية «الجنوبيون الخضر» لهجمات الفوسفور الأبيض بين 2023 و2024. كل الصفحات تُفتح بكلمة مرور المنصة.
+      note_en: Fire points come from the VIIRS sensor alone. The documentation by the association Green Southerners of the white phosphorus attacks of 2023 to 2024 was added. All pages open with the platform password.
     - title: فحص مواقع الحوادث المتحقَّق منها بصور Sentinel-2 قبل كل حادثة وبعدها
       title_en: Examine the sites of the verified incidents with Sentinel-2 images before and after each incident
       owners: [soundous, abbas, ali]
@@ -215,8 +222,8 @@
       owners: [maysaa, mounir]
       due: 2026-12-23
       status: doing
-      note: مادة مقابلة الباحث البيئي دخلت في الإصدار 0.8. مواضع مقابلة خبير القانون الدولي بين قوسين معقوفين.
-      note_en: The material of the interview with the environmental researcher went into version 0.8. The spots for the interview with the international law expert are in square brackets.
+      note: مادة مقابلة الباحث البيئي دخلت في الورقة منذ الإصدار 0.8. مواضع مقابلة خبير القانون الدولي بين قوسين معقوفين.
+      note_en: The material of the interview with the environmental researcher has been in the brief since version 0.8. The spots for the interview with the international law expert are in square brackets.
 
 - phase: "5. الصياغة"
   phase_en: "5. Drafting"
@@ -227,15 +234,15 @@
       title_en: A first draft of the brief (version 0.1) based on the available evidence
       due: 2026-12-11
       status: done
-      note: محفوظة في صفحة «ورقة السياسات» ومحمية بكلمة مرور خاصة إلى أن يفتحها مشرف الفريق.
-      note_en: Stored on the “Policy brief” page and protected by a separate password until the team mentor opens it.
+      note: محفوظة في صفحة «ورقة السياسات».
+      note_en: Stored on the “Policy brief” page.
     - title: المسودة الأولى الكاملة للنقاش، تتضمن نتائج المقابلتين والمراجعة القانونية وتوثيق الحرائق
       title_en: The complete first draft for discussion, including the results of the two interviews, the legal review and the fire documentation
       owners: [all]
       due: 2026-12-23
-      status: todo
-      note: تُناقش في اجتماع الأربعاء 23 كانون الأول. الصياغة مشتركة بين الجميع.
-      note_en: To be discussed at the meeting on Wednesday 23 December. The drafting is shared by everyone.
+      status: doing
+      note: الإصدار 0.9 جاهز للنقاش في اجتماع الأربعاء 23 كانون الأول، وتنقصه مادة مقابلة خبير القانون الدولي. الصياغة مشتركة بين الجميع.
+      note_en: Version 0.9 is ready for discussion at the meeting on Wednesday 23 December; the material of the interview with the international law expert is still missing. The drafting is shared by everyone.
     - title: ضبط التوصيات الثلاث والجهات الموجَّهة إليها
       title_en: Fine-tune the three recommendations and the parties they are addressed to
       owners: [all]
@@ -245,7 +252,9 @@
       title_en: The main figure or table of the brief, and the documentation of the references
       owners: [all]
       due: 2026-12-23
-      status: todo
+      status: doing
+      note: دخلت الرسوم البيانية في نص الإصدار 0.9، وتُراجَع مع المراجع في الاجتماع.
+      note_en: Charts have entered the text of version 0.9; they will be reviewed with the references at the meeting.
 
 - phase: "6. المراجعة والتسليم"
   phase_en: "6. Review and submission"

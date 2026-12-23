@@ -13,6 +13,8 @@ __pycache__/
 # (انظر scripts/evidence.mjs).
 /evidence_content.html
 /evidence_content_en.html
+/platform_content.html
+/platform_content_en.html
 /_data/fire_stats.json
 /_data/fire_stats_en.json
 /_data/sources.yml

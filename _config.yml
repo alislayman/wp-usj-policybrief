@@ -75,5 +75,7 @@ exclude:
   - "_meetings/_template.md"
   - evidence_content.html
   - evidence_content_en.html
+  - platform_content.html
+  - platform_content_en.html
   - _config.build.yml
   - _config.ci.yml

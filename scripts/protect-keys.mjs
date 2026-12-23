@@ -1,20 +1,20 @@
 #!/usr/bin/env node
-// إدارة كلمتَي المرور (من دون أي مكتبة خارجية، Node 18 أو أحدث).
+// إدارة كلمة مرور المنصة (من دون أي مكتبة خارجية، Node 18 أو أحدث). للمنصة كلمة مرور واحدة.
 //
 //   node scripts/protect-keys.mjs platform
-//       يولّد زوج مفاتيح جديداً للمنصة ويحفظه في _protect/platform.json
-//       (المفتاح الخاص محفوظ مشفَّراً بكلمة مرور المنصة). استخدمه لتغيير كلمة مرور المنصة.
+//       يغيّر كلمة مرور المنصة: يولّد زوج مفاتيح جديداً ويحفظه في _protect/platform.json (المفتاح الخاص محفوظ
+//       مشفَّراً بالكلمة الجديدة)، ثم يعيد ختم المحتوى المختوم (نص الورقة، صفحتا الأدلة والمنصة التفاعلية، ملفات
+//       العمل) بالمفتاح الجديد. يحتاج إلى الكلمة الحالية ليفتح المحتوى المختوم، ثم إلى الكلمة الجديدة.
 //
-//   node scripts/protect-keys.mjs brief path/to/brief.md
-//       يشفّر نص الورقة (Markdown) بكلمة مرور الورقة ويحفظه في _data/brief_enc.json
-//
-// كلمة المرور تُطلب في الطرفية، أو تُقرأ من متغيّر البيئة PLATFORM_PASSWORD أو BRIEF_PASSWORD.
+// الكلمتان تُطلبان في الطرفية، أو تُقرآن من متغيّرَي البيئة OLD_PLATFORM_PASSWORD و PLATFORM_PASSWORD.
 // لا تكتب كلمة المرور في أي ملف داخل المستودع.
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+// ختم نص الورقة: node scripts/seal.mjs brief نص.md (لا يحتاج إلى كلمة مرور).
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createCipheriv, generateKeyPairSync, pbkdf2Sync, randomBytes } from "node:crypto";
 import { createInterface } from "node:readline";
+import { openBin, openJson, privateKey as openPrivate, sealBin, sealJson } from "./seal.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ITER = 600000;
@@ -50,26 +50,47 @@ async function password(envName, label) {
   return v;
 }
 
-const [cmd, file] = process.argv.slice(2);
+const SEALED_JSON = ["_data/brief_enc.json", "_data/brief_enc_en.json"];
+const SEALED_BIN = ["assets/secure/evidence.bin", "_private/evidence-src.bin"];
+
+const [cmd] = process.argv.slice(2);
 if (cmd === "platform") {
+  const cfgPath = join(ROOT, "_protect", "platform.json");
+  const sealed = [...SEALED_JSON, ...SEALED_BIN].filter((f) => existsSync(join(ROOT, f)));
+  // 1. افتح المحتوى المختوم بالمفتاح الحالي قبل تبديله.
+  const plain = {};
+  if (existsSync(cfgPath) && sealed.length) {
+    const old = process.env.OLD_PLATFORM_PASSWORD || (await ask("كلمة مرور المنصة الحالية: "));
+    let priv;
+    try { priv = openPrivate(old); } catch (e) { console.error(e.message + "."); process.exit(1); }
+    for (const f of sealed) {
+      const raw = readFileSync(join(ROOT, f));
+      try { plain[f] = SEALED_JSON.includes(f) ? openJson(JSON.parse(raw.toString("utf8")), priv) : openBin(raw, priv); }
+      catch (e) { console.error("تعذّر فتح " + f + " بالمفتاح الحالي. لم يُغيَّر شيء."); process.exit(1); }
+    }
+  }
+  // 2. زوج مفاتيح جديد محمي بالكلمة الجديدة.
   const pw = await password("PLATFORM_PASSWORD", "كلمة مرور المنصة الجديدة: ");
   const { publicKey, privateKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });
+  const pub = publicKey.export({ type: "spki", format: "der" }).toString("base64");
   const out = {
     v: 1,
-    note: "المفتاح العام يُستخدم عند البناء لتشفير الصفحات. المفتاح الخاص محفوظ مشفَّراً بكلمة مرور المنصة.",
-    publicKey: publicKey.export({ type: "spki", format: "der" }).toString("base64"),
+    note: "المفتاح العام يُستخدم عند البناء لتشفير الصفحات ولختم المحتوى. المفتاح الخاص محفوظ مشفَّراً بكلمة مرور المنصة.",
+    publicKey: pub,
     privateKey: seal(privateKey.export({ type: "pkcs8", format: "der" }), pw),
   };
   mkdirSync(join(ROOT, "_protect"), { recursive: true });
-  writeFileSync(join(ROOT, "_protect", "platform.json"), JSON.stringify(out, null, 2) + "\n");
-  console.log("كُتب الملف _protect/platform.json");
-} else if (cmd === "brief" && file) {
-  const pw = await password("BRIEF_PASSWORD", "كلمة مرور الورقة: ");
-  const text = readFileSync(file, "utf8").replace(/\r\n/g, "\n");
-  const out = { v: 1, ...seal(Buffer.from(text, "utf8"), pw) };
-  writeFileSync(join(ROOT, "_data", "brief_enc.json"), JSON.stringify(out) + "\n");
-  console.log("كُتب الملف _data/brief_enc.json (" + text.length + " حرفاً)");
+  writeFileSync(cfgPath, JSON.stringify(out, null, 2) + "\n");
+  writeFileSync(join(ROOT, "_data", "platform_pub.json"), JSON.stringify({
+    note: "المفتاح العام للمنصة (نسخة من _protect/platform.json). يستخدمه محرّر الورقة في المتصفح لختم النص. ليس سراً.",
+    publicKey: pub }, null, 2) + "\n");
+  // 3. أعد ختم المحتوى بالمفتاح الجديد.
+  for (const f of Object.keys(plain)) {
+    if (SEALED_JSON.includes(f)) writeFileSync(join(ROOT, f), JSON.stringify(sealJson(plain[f], publicKey)) + "\n");
+    else writeFileSync(join(ROOT, f), sealBin(plain[f], publicKey));
+  }
+  console.log("كُتب _protect/platform.json و _data/platform_pub.json، وأُعيد ختم " + Object.keys(plain).length + " ملف. ارفع هذه الملفات كلها معاً.");
 } else if (process.argv[1] && process.argv[1].endsWith("protect-keys.mjs")) {
-  console.error("الاستخدام:\n  node scripts/protect-keys.mjs platform\n  node scripts/protect-keys.mjs brief path/to/brief.md");
+  console.error("الاستخدام:\n  node scripts/protect-keys.mjs platform");
   process.exit(1);
 }

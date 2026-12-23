@@ -1,0 +1,4 @@
+{
+  "note": "المفتاح العام للمنصة (نسخة من _protect/platform.json). يستخدمه محرّر الورقة في المتصفح لختم النص. ليس سراً.",
+  "publicKey": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA6PhjYGdgAY651Jb8Pux4PvwSTtbhds9EKJ+hLqwdMN2Hnctij3bTGtNzqbROwFQXWpTeorME6JDXg13i2KRMT4b97RRpg9vqwvZknAM/GBo5rAWrKhqBuHdUYU1kCMtYntgEnsYWvx2vtKDBqf98cJiquSpSsILDLenzRJFbecU8zWXHMFi6UnAEifo8de6DiFS5LC9ersyJrxkIHQNPaL1HdKZFVry4eDQMi/qMYP8Xt9agz1/kJgNuEH4UR9Fh2NQOPgL+ECZLXLqrI+DnxTgG5OTFRvvP8mCFZHr+YfIBXsQIITfGAG5+if6x0GfoQXxYwp7gW3awxujZSwPGLQIDAQAB"
+}

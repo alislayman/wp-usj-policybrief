@@ -19,7 +19,7 @@ body_class: ""
 | Assign a task to a member | `_data/tasks.yml` | Under the task, add a line such as `owners: [maysaa, abbas]` or `owners: [all]`. The ids: `maysaa`, `mounir`, `soundous`, `abbas` and `ali`. The names appear automatically on the tasks page and the participants page. |
 | Add a task | `_data/tasks.yml` | Copy an existing task inside the appropriate phase and edit its fields. |
 | Change the status of the brief | `brief.html` | The `status` line at the top of the file: `draft` (Draft), `review` (Under review), `final` (Final version), `submitted` (Submitted) or `published` (Published). Also update `version` and `updated`. |
-| Edit the text of the brief | The “Policy brief” page itself | The text is stored encrypted and is not edited directly from GitHub. See “The two passwords” below. |
+| Edit the text of the brief | The “Policy brief” page itself | The text is stored encrypted and is not edited directly from GitHub. See “Editing the text of the brief” below. |
 | Edit the proposal | `proposal.html` | Each section is inside a `<div class="field">`. |
 | Edit the interview guide | `interviews.html` | Each question is inside an `<li>`. A core question starts with `<span class="lvl">أساسي</span>` in the Arabic file, and with `<span class="lvl">Core</span>` in the English file `en/interviews.html`. If you add a question, adjust the `start` number in the lists that follow it. |
 | Edit a participant's details or role | `_data/participants.yml` | The name, the role and the short bio, and you can add a `focus` list with the participant's areas of work. Do not add an email address or a phone number. |
@@ -54,19 +54,19 @@ The platform has two languages: Arabic at the usual addresses, and English under
 
 - If the English field of a task or a milestone is forgotten, the Arabic text appears in its place on the English page, and the page does not break.
 - When the figures are recomputed, `build_stats.py` stops if it finds an Arabic text with no translation (a new chart title or a new incident) and prints it: add its translation, then run it again.
-- The brief password is the same for the Arabic and English texts and for the evidence page in both languages.
+- The brief and the “Evidence and data” and “Platform” pages open in both languages with the same platform password.
 - The two Word files (the proposal and the interview guide) are in Arabic only.
 
 ## The evidence page
 
-The “Evidence and data” page is locked with the brief password, like the text of the brief. Its content and all its working files (the source register, the incident register, the raw data, the calculation scripts) are stored encrypted in the repository, and they are not edited directly on the GitHub website.
+The “Evidence and data” page shows the data as charts, and the “Platform” page shows the map, the filters and the charts that follow them. The content of both pages and all their working files (the templates `evidence_content.html` and `platform_content.html` and their English versions, the source register, the incident register, the raw data, the calculation scripts) are stored encrypted in the repository, and they are not edited directly on the GitHub website. Both pages open automatically for anyone who entered the platform password.
 
 It is edited on a computer, and this requires Node.js and Jekyll (and Python 3 if the figures are recalculated). From the root of the repository after downloading it:
 
 ```bash
-node scripts/evidence.mjs unpack   # asks for the brief password and unpacks the working files into their places
+node scripts/evidence.mjs unpack   # asks for the platform password and unpacks the working files into their places
 # ... edit the files (see the table below) ...
-node scripts/evidence.mjs pack     # builds the page and writes the two encrypted files again
+node scripts/evidence.mjs pack     # builds the two pages and writes the two encrypted files again (no password needed)
 node scripts/evidence.mjs clean    # deletes the readable working files from the folder
 ```
 
@@ -96,30 +96,22 @@ python3 scripts/build_stats.py          # recalculates the figures and the map d
 - The boundary of the Yellow Line zone is in `data/geo/idf_security_zone_2026_06_18.geojson`, and the method used to extract it is in `scripts/georef/`. If a more accurate boundary becomes available, replace the file and run `build_stats.py` again.
 - The lands of the villages around the line are in `data/geo/villages_near_line.geojson`. They are built with two scripts in `scripts/georef/`: the first, `fetch_villages_overture.py`, downloads the village boundaries (it requires `pip install pyarrow`), and the second, `build_villages.py`, classifies the villages by their position relative to the line. If the boundary of the zone changes, run the second one again before `build_stats.py`.
 
-## The two passwords
+## The password
 
-The platform is protected by two different passwords.
+The platform has one password, shared among the members of the team. It opens all the pages, including the text of the brief and the “Evidence and data” and “Platform” pages. It is entered once on each device if the “Remember me on this device” option stays enabled. To sign out of a shared device, click “Lock the platform on this device” at the bottom of any page.
 
-**The platform password** opens all the pages except the text of the brief and the evidence page, and it is shared among the members of the team. It is entered once on each device if the “Remember me on this device” option stays enabled. To sign out of a shared device, click “Lock the platform on this device” at the bottom of any page.
-
-**The brief password** opens the text of the policy brief and the “Evidence and data” page, and the team mentor keeps it until they decide to share it. It is requested once on each of the two pages and is forgotten when the tab is closed.
-
-How does the protection work? With every edit, GitHub Actions builds the site, then encrypts every page and every data file before publishing, and the decryption happens in the browser of whoever knows the password. Neither the password, nor the text of the brief, nor the content of the evidence page exists in any readable file inside the repository.
+How does the protection work? With every edit, GitHub Actions builds the site, then encrypts every page and every data file before publishing, and the decryption happens in the browser of whoever knows the password. The text of the brief and the content of the evidence and platform pages are stored in the repository encrypted with the platform key, because the repository is public: neither the password nor this content exists in any readable file inside it.
 
 ### Editing the text of the brief
 
-1. Open the “Policy brief” page and enter the brief password.
+1. Open the “Policy brief” page.
 2. Click “Edit text”, and edit the text (in Markdown format) while following the preview.
 3. Click “Download encrypted file”, and a file named `brief_enc_en.json` is downloaded (from the Arabic page: `brief_enc.json`).
 4. Click “Open upload page”, and upload the file to the `_data` folder in place of the old file, then **Commit changes**.
 
 The formatting rules that the English page recognizes: what follows the heading `## Executive summary` is placed in a frame, the numbered list after `## Recommendations` is displayed as recommendations, the list after `## References` is displayed as references, and a table preceded by a line that starts with “Table” and followed by a line that starts with “Source” is displayed with its title and its source. The Arabic page applies the same rules to the Arabic headings `## الملخص التنفيذي:`, `## التوصيات:` and `## المراجع:`.
 
-### Changing the brief password
-
-In the same editor, type the new password in the “New brief password” field before downloading the encrypted file, then upload it. After publishing, the brief opens only with the new password.
-
-This changes the password of the text you edited alone. The brief has two texts in two files (`brief_enc.json` for Arabic and `brief_enc_en.json` for English): repeat the step on the Arabic brief page with the same new password. The evidence page stays on the old password until it is encrypted again on a computer: run `unpack` with the old password, then `pack` with the new password after uploading the two new brief files to `_data`.
+Charts inside the brief: each chart sits where a separate line of the form `[[chart:key|title|source]]` is. The line can be moved or deleted, and its title and source can be edited. The charts themselves are stored with the text in the encrypted file, and they are updated on a computer with the command `node scripts/seal.mjs brief text.md --en --stats` (it takes the charts from the figures file after `evidence.mjs unpack`).
 
 ### Changing the platform password (on a computer)
 
@@ -129,7 +121,7 @@ This step requires Node.js and is run from the root of the repository after down
 node scripts/protect-keys.mjs platform
 ```
 
-The script asks for the new password and writes the file `_protect/platform.json`. Upload this file to the repository, and after publishing everyone is asked for the new password. Do not write the password in any file.
+The script asks for the current password and then the new one, writes the two files `_protect/platform.json` and `_data/platform_pub.json`, and encrypts the text of the brief and the evidence and platform pages again with the new key. Upload all the changed files together to the repository, and after publishing, the new password is requested from everyone. Do not write the password in any file.
 
 ## The Word file
 

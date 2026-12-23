@@ -42,7 +42,6 @@ SENSORS = {
     "viirs-snpp": "VIIRS_SNPP",        # VIIRS على Suomi NPP: السلسلة الأساسية منذ 2012
     "viirs-jpss1": "VIIRS_NOAA20",     # VIIRS على NOAA-20
     "viirs-jpss2": "VIIRS_NOAA21",     # VIIRS على NOAA-21 (منذ 2024)
-    "modis": "MODIS",                  # MODIS على Terra و Aqua
 }
 ALIASES = {
     "snpp": "viirs-snpp", "s-npp": "viirs-snpp", "viirs": "viirs-snpp",
@@ -209,7 +208,7 @@ def main():
         "fetched_at_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "bbox_west_south_east_north": bbox,
         "requested": {"start": start.isoformat(), "end": end.isoformat()},
-        "availability": {k: [v[0].isoformat(), v[1].isoformat()] for k, v in sorted(avail.items())},
+        "availability": {k: [v[0].isoformat(), v[1].isoformat()] for k, v in sorted(avail.items()) if k.startswith("VIIRS")},
         "note": "bbox points, not clipped to Lebanon; NRT rows have no 'type' value",
         "sensors": {},
     }

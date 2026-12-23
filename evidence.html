@@ -2,32 +2,16 @@
 title: الأدلة والبيانات
 permalink: /evidence/
 kicker: صفحة الإثبات
-lead: الأرقام والخرائط والمصادر والنصوص القانونية التي تستند إليها ورقة السياسات، مع المنهجية وحدودها. الصفحة محمية بكلمة مرور الورقة.
+lead: البيانات التي تستند إليها ورقة السياسات، معروضة رسوماً بيانية مع إمكانية عرض كل رسم كجدول، ومعها سجل المصادر وملفات التنزيل. الخريطة والفلاتر في صفحة «المنصة التفاعلية».
 charts: true
-map: true
 evidence: true
 no_edit: true
 ---
 {%- comment -%}
-  محتوى الصفحة غير مكتوب في هذا الملف. هو محفوظ مشفَّراً في assets/secure/evidence.bin ولا يُفتح إلا بكلمة مرور الورقة.
-  طريقة تعديله في صفحة «كيف أحدّث الموقع؟» (السكربت scripts/evidence.mjs).
+  محتوى الصفحة غير مكتوب في هذا الملف. هو محفوظ مختوماً في assets/secure/evidence.bin ويُفتح تلقائياً بعد الدخول
+  بكلمة مرور المنصة. طريقة تعديله في صفحة «كيف أحدّث الموقع؟» (السكربت scripts/evidence.mjs).
 {%- endcomment -%}
-<div id="evidence" class="brief" data-src="{{ '/assets/secure/evidence.bin' | relative_url }}" data-base="{{ site.baseurl }}">
-
-  <form id="evidence-lock" class="brief-lock no-print" autocomplete="off" onsubmit="return false">
-    <h2>صفحة الأدلة مقفلة</h2>
-    <p>هذه الصفحة تُفتح بكلمة مرور الورقة نفسها، غير كلمة مرور المنصة. يفتحها مشرف الفريق للمشاركين عندما يحين وقت ذلك.</p>
-    <label for="evidence-pw">كلمة مرور الورقة</label>
-    <div class="brief-lock__row">
-      <input id="evidence-pw" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" dir="ltr" required>
-      <button class="btn btn--primary" type="submit" id="evidence-open" disabled>فتح</button>
-    </div>
-    <p class="brief-lock__msg" id="evidence-msg" role="alert"></p>
-  </form>
-
-  <div id="evidence-toolbar" class="brief-toolbar no-print" hidden>
-    <button class="btn btn--ghost" type="button" data-evidence="lock">قفل الصفحة</button>
-  </div>
-
+<div id="evidence" class="brief" data-src="{{ '/assets/secure/evidence.bin' | relative_url }}" data-base="{{ site.baseurl }}" data-part="html">
+  <p class="brief-lock__msg" id="evidence-msg" role="status"></p>
   <div id="evidence-view" class="evidence-view" hidden></div>
 </div>

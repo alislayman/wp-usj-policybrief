@@ -74,6 +74,14 @@
   type: deliverable
 
 - date: 2026-12-23
+  title: "الإصدار 0.9 من الورقة، وصفحة المنصة التفاعلية"
+  title_en: "Version 0.9 of the brief, and the Platform page"
+  desc: الورقة تدين الجيش الإسرائيلي وتصف ما يجري بالإبادة البيئية، وفيها رسوم بيانية ونسب مئوية. صفحة الأدلة صارت رسوماً بيانية، والخريطة والفلاتر انتقلت إلى صفحة «المنصة التفاعلية». أُضيف توثيق «الجنوبيون الخضر» لهجمات 2023 إلى 2024، وكل الصفحات تُفتح بكلمة مرور واحدة.
+  desc_en: The brief condemns the Israeli army and describes what is happening as ecocide, with charts and percentages. The evidence page is now made of charts, and the map and filters moved to the “Platform” page. The Green Southerners documentation of the attacks of 2023 to 2024 was added, and all pages open with a single password.
+  status: done
+  type: milestone
+
+- date: 2026-12-23
   title: اجتماع مناقشة المسودة الأولى
   title_en: Meeting to discuss the first draft
   desc: الأربعاء. قراءة المسودة الأولى للورقة بعد ملخصَي المقابلتين وحسم الملاحظات.

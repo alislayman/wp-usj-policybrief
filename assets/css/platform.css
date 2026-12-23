@@ -1,0 +1,146 @@
+/* صفحة «المنصة التفاعلية»: الخريطة بنصف الشاشة والرسوم بالنصف الآخر.
+   تُحمَّل في صفحتَي المنصة فقط (page.platform) بعد main.css. كل ما تحتاجه الخريطة وفلاترها معرَّف هنا،
+   والرسوم (.viz) والبطاقات (.tile) والأزرار (.btn) من main.css. العناصر يبنيها assets/js/map.js. */
+
+/* ---------- الصفحة بعرض الشاشة كله، ورأسها مختصر ---------- */
+body.is-platform .wrap { max-width: none; padding-inline: clamp(10px, 1.4vw, 22px); }
+body.is-platform main { padding-block: .6rem 1.5rem; min-height: 0; }
+body.is-platform .site-header__inner { padding-block: .5rem; }
+body.is-platform .page-head { margin: 0 0 .45rem; }
+body.is-platform .page-head h1 { font-size: 1.2rem; line-height: 1.5; margin: 0; }
+body.is-platform .page-head .kicker, body.is-platform .page-head .lead { display: none; }
+.pf { margin: 0; }
+.pf .xp { margin: 0; }
+.pf [hidden] { display: none !important; }
+
+/* ---------- شريط الفلاتر المختصر ---------- */
+.pf-bar { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: .45rem .7rem .5rem; margin: 0 0 .6rem; box-shadow: var(--shadow); }
+.pf-bar__row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .4rem .7rem; }
+.pf-field { display: flex; flex-direction: column; gap: .12rem; min-width: 0; font-size: .88rem; }
+.pf-field > span { font-size: .74rem; font-weight: 600; color: var(--ink-2); line-height: 1.4; }
+.pf-field select, .pf-field input[type=date] { font: inherit; font-size: .88rem; line-height: 1.5; height: 2.05rem; padding: .2rem .5rem; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); min-width: 0; max-width: 100%; }
+.pf-bar .pf-field select { width: 16rem; }
+.pf-bar .pf-field + .pf-field select { width: 11.5rem; }
+.pf-btn { font: inherit; font-size: .84rem; font-weight: 500; line-height: 1.5; padding: .2rem .8rem; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-2); cursor: pointer; white-space: nowrap; }
+.pf-btn:hover { color: var(--ink); border-color: var(--ink-2); }
+.pf-btn--adv { height: 2.05rem; font-weight: 600; color: var(--ink); display: inline-flex; align-items: center; gap: .4rem; }
+.pf-badge { display: inline-block; min-width: 1.25rem; padding: 0 .3rem; border-radius: 999px; background: var(--accent); color: var(--surface); font-size: .74rem; font-weight: 700; line-height: 1.25rem; text-align: center; }
+.pf-counts { margin: 0; margin-inline-start: auto; align-self: center; display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem 1.1rem; font-size: .84rem; color: var(--ink-2); }
+.pf-counts b { color: var(--ink); font-weight: 700; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.pf-chips { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem .4rem; margin: .45rem 0 0; padding: 0; }
+.pf-chips:empty { display: none; }
+.pf-chips li { margin: 0; max-width: 100%; }
+.pf-chip { font: inherit; font-size: .8rem; line-height: 1.5; display: inline-flex; align-items: center; gap: .4rem; max-width: 100%; padding-block: .08rem; padding-inline: .65rem .45rem; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface-2); color: var(--ink); cursor: pointer; text-align: start; }
+.pf-chip:hover { border-color: var(--ink-2); }
+.pf-chip__x { font-size: 1.05rem; line-height: 1; color: var(--ink-2); }
+.pf-chip--all { background: none; border-style: dashed; color: var(--ink-2); padding-inline: .65rem; }
+
+/* ---------- النصفان: الخريطة ثابتة في نصفها، والرسوم تُمرَّر في نصفها ---------- */
+.pf-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .8rem; height: calc(100vh - var(--pf-top, 11rem) - .7rem); min-height: 26rem; }
+@supports (height: 100dvh) { .pf-grid { height: calc(100dvh - var(--pf-top, 11rem) - .7rem); } }
+.pf-map { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.pf-map__stage { position: relative; flex: 1 1 auto; display: flex; min-height: 12rem; }
+.pf-map .map { flex: 1 1 auto; width: 100%; height: auto; min-height: 0; border: 1px solid var(--line); border-radius: var(--radius); z-index: 0; background: var(--surface-2); }
+.pf-map__foot { flex: none; display: flex; justify-content: flex-end; margin-top: .4rem; }
+.pf-tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .3rem; }
+.pf-tools .pf-btn { font-size: .78rem; padding: .1rem .6rem; }
+/* مفتاح الخريطة يطفو فوق زاويتها الجنوبية الشرقية، حيث لا بيانات، ويُطوى بنقرة */
+.pf-legend { position: absolute; z-index: 1; right: 8px; bottom: 24px; width: max-content; max-width: min(15.5rem, calc(100% - 16px)); max-height: calc(100% - 36px); overflow-y: auto; scrollbar-width: thin; padding: .1rem .6rem; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 8px; box-shadow: var(--shadow); }
+.pf-legend[open] { padding-bottom: .4rem; }
+.pf-legend summary { cursor: pointer; font-size: .78rem; font-weight: 600; color: var(--ink); line-height: 1.9; }
+.pf-side { min-width: 0; min-height: 0; overflow-y: auto; padding-inline-end: .4rem; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+.pf-side:focus-visible { outline-offset: -2px; }
+
+/* ---------- نصف الرسوم ---------- */
+.pf-side .xp__kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; margin: 0 0 .6rem; }
+.pf-side .tile { padding: .5rem .7rem .55rem; box-shadow: none; min-width: 0; }
+.pf-side .tile__label { font-size: .76rem; line-height: 1.45; margin: 0 0 .1rem; }
+.pf-side .tile__value { font-size: 1.3rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.pf-side .tile__value small { font-size: .78rem; }
+.pf-side .tile__note { font-size: .72rem; line-height: 1.5; margin: .2rem 0 0; }
+.pf-side .xp__charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 0 .8rem; align-items: start; }
+.pf-side .xp__charts > .viz--wide { grid-column: 1 / -1; }
+.pf-side .viz { margin: 0 0 .7rem; padding: .8rem .9rem .7rem; min-width: 0; }
+.pf-side .viz__title { font-size: .96rem; }
+.pf-side .viz__note { margin-top: .35rem; }
+.pf-side #xp-cover { margin: 0 0 .5rem; }
+.pf .xp__detail { background: var(--surface); border: 1px solid var(--line); border-inline-start: 4px solid var(--ink-2); border-radius: var(--radius); padding: .7rem 1rem; margin: 0 0 .6rem; font-size: .88rem; line-height: 1.7; }
+.pf .xp__detail h4 { margin: 0 0 .2rem; font-size: 1rem; }
+.pf .xp__detail p { margin: .15rem 0; }
+.pf .xp__detail .xp__close { float: inline-end; font: inherit; font-size: .8rem; padding: .05rem .6rem; border-radius: 6px; border: 1px solid var(--line-strong); background: none; color: var(--ink-2); cursor: pointer; }
+
+/* ---------- عناصر الخريطة ---------- */
+.pf .xp-canvas { position: absolute; pointer-events: none; }
+.pf .xp-inc { display: block; box-sizing: border-box; width: 14px; height: 14px; transform: rotate(45deg); border: 2px solid #ffffff; box-shadow: 0 0 0 1px #1d1b18; border-radius: 2px; }
+.pf .xp-inc--n { display: flex; align-items: center; justify-content: center; }
+.pf .xp-inc b { transform: rotate(-45deg); font: 700 10px/1 var(--sans); color: #ffffff; text-shadow: 0 0 2px rgba(0, 0, 0, .9), 0 0 1px rgba(0, 0, 0, .9); font-variant-numeric: tabular-nums; }
+.pf .xp-inc.is-on { box-shadow: 0 0 0 1px #1d1b18, 0 0 0 5px rgba(29, 27, 24, .28); }
+.pf .xp-pf { display: block; width: 14px; height: 14px; border-radius: 50%; background: #ffffff; border: 2px solid #1d1b18; box-shadow: inset 0 0 0 2px #ffffff, inset 0 0 0 7px #8d877c; }
+.pf .map-legend { display: flex; flex-direction: column; gap: .08rem; font-size: .72rem; line-height: 1.4; color: var(--ink-2); margin: 0; padding: 0; list-style: none; }
+.pf .map-legend li { display: flex; align-items: flex-start; gap: .45rem; margin: 0; }
+.pf .map-legend i { display: inline-block; flex: none; margin-top: .22rem; }
+.pf .map-legend .lg-h { font-weight: 600; color: var(--ink); margin-top: .25rem; }
+.pf .map-legend .lg-h:first-child { margin-top: 0; }
+.pf .map-legend .lg-br { display: none; }
+.pf .map-legend .lg-dot { width: 10px; height: 10px; border-radius: 50%; }
+.pf .map-legend .lg-sq { width: 12px; height: 12px; border-radius: 3px; opacity: .6; }
+.pf .map-legend .lg-dia { width: 10px; height: 10px; transform: rotate(45deg); border: 1.5px solid #fff; box-shadow: 0 0 0 1px #1d1b18; border-radius: 2px; margin-inline: 2px; }
+.pf .leaflet-popup-content { direction: rtl; text-align: start; font-size: .88rem; line-height: 1.6; margin: .7rem .9rem; }
+html[lang="en"] .pf .leaflet-popup-content { direction: ltr; }
+.pf .leaflet-popup-content b { font-weight: 700; }
+.pf-pop-btn { display: block; margin-top: .45rem; font: inherit; font-size: .84rem; font-weight: 600; padding: .2rem .8rem; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: #ffffff; cursor: pointer; }
+.pf-pop-btn:hover { filter: brightness(1.08); }
+.pf .leaflet-container .leaflet-control-attribution { font-size: 10px; }
+
+/* ---------- نافذة الفلاتر المتقدمة ---------- */
+.pf-modal { border: 0; padding: 0; background: transparent; color: var(--ink); width: min(47rem, calc(100vw - 1.2rem)); max-width: none; max-height: none; overflow: visible; }
+.pf-modal::backdrop { background: rgba(20, 19, 17, .55); }
+.pf-modal__box { display: flex; flex-direction: column; margin: 0; max-height: min(46rem, calc(100vh - 2rem)); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 12px; box-shadow: 0 12px 40px rgba(0, 0, 0, .28); overflow: hidden; }
+@supports (height: 100dvh) { .pf-modal__box { max-height: min(46rem, calc(100dvh - 2rem)); } }
+.pf-modal__head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .6rem 1rem; border-bottom: 1px solid var(--line); }
+.pf-modal__head h2 { margin: 0; font-size: 1.08rem; }
+.pf-modal__x { font: inherit; font-size: 1.4rem; line-height: 1; width: 2rem; height: 2rem; border-radius: 8px; border: 1px solid transparent; background: none; color: var(--ink-2); cursor: pointer; }
+.pf-modal__x:hover { border-color: var(--line-strong); color: var(--ink); }
+.pf-modal__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: .8rem 1rem 1rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 1.4rem; align-content: start; }
+.pf-set { border: 0; margin: 0; padding: 0; min-width: 0; }
+.pf-set--wide { grid-column: 1 / -1; }
+.pf-set > legend { font-size: .9rem; font-weight: 700; color: var(--ink); padding: 0; margin: 0 0 .35rem; }
+.pf-set__row { display: flex; flex-wrap: wrap; gap: .4rem .6rem; margin-bottom: .45rem; }
+.pf-set__row .pf-field { flex: 1 1 8.5rem; }
+.pf-set__row .pf-field select, .pf-set__row .pf-field input { width: 100%; }
+.pf .xp__chips { display: flex; flex-wrap: wrap; gap: .3rem .4rem; margin-top: 0; }
+.pf .xp__chips + .xp__chips { margin-top: .4rem; }
+.pf .xp__chips label { display: inline-flex; align-items: center; gap: .35rem; font-size: .84rem; line-height: 1.5; padding: .12rem .6rem; border: 1px solid var(--line-strong); border-radius: 999px; cursor: pointer; background: var(--surface); color: var(--ink-2); }
+.pf .xp__chips input { accent-color: var(--accent); margin: 0; }
+.pf .xp__chips label:has(input:checked) { color: var(--ink); border-color: var(--ink-2); background: var(--surface-2); }
+.pf .xp__chips label:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pf .xp__chips select { font: inherit; font-size: .84rem; border: 0; background: transparent; color: inherit; padding: 0; }
+.pf-modal__foot { flex: none; display: flex; align-items: center; gap: .5rem; padding: .6rem 1rem; border-top: 1px solid var(--line); background: var(--surface-2); }
+.pf-modal__msg { flex: 1 1 auto; min-width: 0; font-size: .8rem; line-height: 1.5; color: var(--ink-2); }
+.pf-modal__foot .pf-btn, .pf-modal__foot .btn { font-size: .9rem; padding: .35rem 1rem; }
+
+/* ---------- شاشات أضيق ---------- */
+@media (max-width: 1180px) {
+  .pf-side .xp__kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pf-bar .pf-field select { width: 13rem; }
+}
+@media (max-width: 899px) {
+  .pf-grid { display: block; height: auto; min-height: 0; }
+  .pf-map__stage { flex: none; height: 48vh; min-height: 16rem; }
+  .pf-side { overflow: visible; padding-inline-end: 0; margin-top: .8rem; }
+  .pf-bar .pf-field, .pf-bar .pf-field + .pf-field { flex: 1 1 8.5rem; }
+  .pf-bar .pf-field select, .pf-bar .pf-field + .pf-field select { width: 100%; }
+  .pf-counts { margin-inline-start: 0; flex: 1 1 12rem; }
+}
+@media (max-width: 640px) {
+  .pf-modal__body { grid-template-columns: minmax(0, 1fr); }
+  .pf-modal__foot { flex-wrap: wrap; }
+  .pf-modal__msg { flex-basis: 100%; order: 3; }
+}
+@media print {
+  .pf-bar, .pf-tools, .pf-modal { display: none !important; }
+  .pf-grid { display: block; height: auto; }
+  .pf-map__stage { height: 14cm; }
+  .pf-legend { position: static; max-width: none; box-shadow: none; }
+  .pf-side { overflow: visible; }
+}

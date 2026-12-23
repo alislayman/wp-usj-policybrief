@@ -18,7 +18,7 @@ on:
         description: "آخر يوم (اتركه فارغاً لأحدث يوم متاح)"
         default: ""
       sensors:
-        description: "المستشعرات: viirs-snpp, viirs-jpss1 (NOAA-20), viirs-jpss2 (NOAA-21), modis"
+        description: "المستشعرات: viirs-snpp, viirs-jpss1 (NOAA-20), viirs-jpss2 (NOAA-21)"
         default: "viirs-snpp,viirs-jpss1"
 
 permissions:

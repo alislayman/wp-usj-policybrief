@@ -1,58 +1,35 @@
-// صفحة ورقة السياسات: النص محفوظ مشفَّراً (AES-256-GCM، المفتاح مشتق من كلمة مرور الورقة بـPBKDF2).
-// يُفكّ التشفير في المتصفح فقط، ولا تُرسَل كلمة المرور ولا النص إلى أي خادم.
+// صفحة ورقة السياسات: النص ورسومه البيانية محفوظة في المستودع مختومة بمفتاح المنصة العام (scripts/seal.mjs).
+// تُفتح تلقائياً لمن دخل بكلمة مرور المنصة، في المتصفح فقط، من دون كلمة مرور ثانية.
+// الرسوم: سطر في النص بالصيغة [[chart:المفتاح|عنوان اختياري|مصدر اختياري]] يُستبدل بالرسم المحفوظ بهذا المفتاح.
 (function () {
   "use strict";
   var box = document.getElementById("brief");
   if (!box) return;
   var enc = null;
   try { enc = JSON.parse(document.getElementById("brief-enc").textContent); } catch (e) {}
-  // المفتاح المحفوظ للجلسة مرتبط بملح الملف: النصان العربي والإنجليزي يتشاركانه ما دام ملحهما واحداً.
-  var SS_KEY = "wp:brief" + (enc && enc.salt ? ":" + enc.salt : "");
   var EN = document.documentElement.lang === "en";
   var ENC_FILE = box.getAttribute("data-file") || "brief_enc.json";
   // عناوين الأقسام التي يتعرّف عليها العرض، ونصوص الرسائل، بلغة الصفحة.
   var T = EN ? {
     summary: "Executive summary", recs: "Recommendations", refs: "References", caption: /^(Table|Figure)/, source: /^Source/,
-    genre: "Policy brief", by: "Prepared by: ", version: "Version ", open: "Open", opening: "Opening…",
-    shortpw: "The new password is too short (at least 8 characters).",
-    savedNew: "The file was downloaded with the new password. Upload it to the _data folder. After publishing, this text opens with the new password only: save the other language with the same new password too.",
+    genre: "Policy brief", by: "Prepared by: ", version: "Version ", opening: "Opening…",
     saved: "The file was downloaded. Upload it to the _data folder in the repository in place of the old file.",
-    encfail: "Encryption failed. Try again.", tools: "The page tools could not be loaded. Reload it.", empty: "No saved text yet.", wrong: "The brief password is not correct."
+    encfail: "Encryption failed. Try again.", tools: "The page tools could not be loaded. Reload it.", empty: "No saved text yet.",
+    locked: "The text could not be opened. Enter the platform password again.", relock: "Enter the password",
+    chart: "Chart: ", nochart: "Chart not found: "
   } : {
     summary: "الملخص التنفيذي", recs: "التوصيات", refs: "المراجع", caption: /^(الجدول|الشكل)/, source: /^المصدر/,
-    genre: "ورقة سياسات", by: "إعداد: ", version: "الإصدار ", open: "فتح", opening: "جارٍ الفتح…",
-    shortpw: "كلمة المرور الجديدة قصيرة (8 أحرف على الأقل).",
-    savedNew: "نُزّل الملف بكلمة المرور الجديدة. ارفعه إلى المجلد _data، وبعد النشر يُفتح هذا النص بالكلمة الجديدة فقط: احفظ نص اللغة الأخرى بالكلمة الجديدة نفسها أيضاً.",
+    genre: "ورقة سياسات", by: "إعداد: ", version: "الإصدار ", opening: "جارٍ الفتح…",
     saved: "نُزّل الملف. ارفعه إلى المجلد _data في المستودع مكان الملف القديم.",
-    encfail: "تعذّر التشفير. أعد المحاولة.", tools: "تعذّر تحميل أدوات الصفحة. أعد تحميلها.", empty: "لا يوجد نص محفوظ بعد.", wrong: "كلمة مرور الورقة غير صحيحة."
+    encfail: "تعذّر التشفير. أعد المحاولة.", tools: "تعذّر تحميل أدوات الصفحة. أعد تحميلها.", empty: "لا يوجد نص محفوظ بعد.",
+    locked: "تعذّر فتح النص. أدخل كلمة مرور المنصة من جديد.", relock: "إدخال كلمة المرور",
+    chart: "رسم بياني: ", nochart: "رسم غير موجود: "
   };
   var DIR = EN ? "ltr" : "rtl";
-  var ITER = 600000;
-  var subtle = window.crypto && window.crypto.subtle;
   var $ = function (id) { return document.getElementById(id); };
-  var lockForm = $("brief-lock"), toolbar = $("brief-toolbar"), view = $("brief-view"), editor = $("brief-editor");
-  var state = { md: "", key: null, salt: null, iter: ITER };
-
-  function b64(s) { var bin = atob(s), a = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return a; }
-  function enc64(a) { var s = "", n = 0x8000; for (var i = 0; i < a.length; i += n) s += String.fromCharCode.apply(null, a.subarray(i, i + n)); return btoa(s); }
-  function normalize(pw) {
-    return pw.normalize("NFKC").trim().toLowerCase()
-      .replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
-      .replace(/[۰-۹]/g, function (d) { return String(d.charCodeAt(0) - 0x06f0); });
-  }
-  function derive(pw, salt, iter) {
-    return subtle.importKey("raw", new TextEncoder().encode(normalize(pw)), "PBKDF2", false, ["deriveKey"]).then(function (base) {
-      return subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: salt, iterations: iter }, base, { name: "AES-GCM", length: 256 }, true, ["encrypt", "decrypt"]);
-    });
-  }
-  function decrypt(key) {
-    return subtle.decrypt({ name: "AES-GCM", iv: b64(enc.iv) }, key, b64(enc.ct)).then(function (p) { return new TextDecoder().decode(p); });
-  }
-  function remember(key) {
-    return subtle.exportKey("raw", key).then(function (raw) {
-      try { sessionStorage.setItem(SS_KEY, enc64(new Uint8Array(raw))); } catch (e) {}
-    });
-  }
+  var toolbar = $("brief-toolbar"), view = $("brief-view"), editor = $("brief-editor"), msg = $("brief-msg");
+  var state = { md: "", figs: {} };
+  var CHART = /^\[\[chart:([a-z0-9_]+)((?:\|[^\]]*)*)\]\]$/;
 
   // ---------- العرض
   function structure(root) {
@@ -90,22 +67,52 @@
       if (/^https?:/.test(a.getAttribute("href"))) { a.rel = "noopener"; if (a.textContent.indexOf("http") === 0) a.dir = "ltr"; }
     });
   }
-  function render(md, target) {
+  // الرسوم البيانية: كل فقرة من سطر واحد بالصيغة [[chart:key|title|note]].
+  // live: يرسم الرسم الفعلي (يحتاج إلى أن تكون الصفحة معروضة). وإلا يضع إطاراً يدل على مكانه.
+  function figures(root, live) {
+    var out = [];
+    Array.prototype.forEach.call(root.querySelectorAll("p"), function (p) {
+      var m = CHART.exec(p.textContent.trim());
+      if (!m) return;
+      var parts = m[2] ? m[2].split("|").slice(1).map(function (s) { return s.trim(); }) : [];
+      var def = state.figs[m[1]];
+      if (!def || !live || !window.Viz) {
+        p.className = "brief-figslot no-print";
+        p.textContent = (def ? T.chart : T.nochart) + (parts[0] || (def && def.cfg && def.cfg.title) || m[1]);
+        p.setAttribute("data-chart", m[1]);
+        return;
+      }
+      var fig = window.Viz.skeleton(m[1], "viz--brief");
+      var cfg = JSON.parse(JSON.stringify(def.cfg));
+      if (parts[0]) cfg.title = parts[0];
+      if (def.sub && cfg.sub === undefined) cfg.sub = def.sub;
+      if (parts[1]) cfg.note = parts[1]; else if (def.note && cfg.note === undefined) cfg.note = def.note;
+      p.parentNode.replaceChild(fig, p);
+      window.Viz.render(fig, def.type || "columns", cfg);
+      var note = fig.querySelector(".viz__note");
+      if (note && cfg.note) { note.textContent = cfg.note; note.hidden = false; }
+      out.push(fig);
+    });
+    return out;
+  }
+  function render(md, target, live) {
     target.innerHTML = window.marked.parse(md, { gfm: true, breaks: false });
     structure(target);
+    return figures(target, live);
   }
   function show(md) {
     state.md = md;
-    render(md, view);
-    lockForm.hidden = true; editor.hidden = true; toolbar.hidden = false; view.hidden = false;
+    editor.hidden = true; toolbar.hidden = false; view.hidden = false; msg.textContent = "";
+    render(md, view, true);
   }
-  function lock(message) {
-    try { sessionStorage.removeItem(SS_KEY); } catch (e) {}
-    state.md = ""; state.key = null;
-    view.innerHTML = ""; $("brief-text").value = ""; $("brief-preview").innerHTML = "";
-    view.hidden = true; toolbar.hidden = true; editor.hidden = true; lockForm.hidden = false;
-    $("brief-msg").textContent = message || "";
-    $("brief-pw").value = "";
+  function fail(text, relock) {
+    view.hidden = true; toolbar.hidden = true; editor.hidden = true;
+    msg.textContent = text;
+    if (relock) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "btn btn--primary"; b.setAttribute("data-lock", ""); b.textContent = T.relock;
+      msg.appendChild(document.createElement("br")); msg.appendChild(b);
+    }
   }
 
   // ---------- التنزيل
@@ -114,9 +121,20 @@
     if (window.Protect && window.Protect.save) return window.Protect.save(blob, name);
     var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
   }
-  function wordDoc() {
+  function wordHtml(images) {
     var tmp = document.createElement("div");
-    render(state.md, tmp);
+    render(state.md, tmp, false);
+    var n = 0;
+    Array.prototype.forEach.call(tmp.querySelectorAll(".brief-figslot"), function (slot) {
+      var img = images[n++];
+      if (!img) { slot.remove(); return; }
+      var wrap = document.createElement("div");
+      var esc = function (s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); };
+      wrap.innerHTML = "<p class='fig__caption'>" + esc(img.title) + "</p>" + (img.sub ? "<p class='fig__source'>" + esc(img.sub) + "</p>" : "") +
+        "<p style='text-align:center'><img data-wsrc=\"" + img.name + "\" width=\"" + img.w + "\" height=\"" + img.h + "\" alt=\"" + esc(img.title) + "\"></p>" +
+        (img.note ? "<p class='fig__source'>" + esc(img.note) + "</p>" : "");
+      slot.parentNode.replaceChild(wrap, slot);
+    });
     Array.prototype.forEach.call(tmp.querySelectorAll(".no-print"), function (n) { n.remove(); });
     Array.prototype.forEach.call(tmp.querySelectorAll("table"), function (t) { t.setAttribute("border", "1"); t.setAttribute("cellpadding", "5"); t.setAttribute("dir", DIR); });
     var esc = function (s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;"); };
@@ -133,37 +151,71 @@
       "<h1>" + esc(box.getAttribute("data-title")) + "</h1>" +
       "<p class='meta'>" + T.by + esc(box.getAttribute("data-authors")) + "</p>" +
       "<p class='meta' style='margin-bottom:12pt'>" + T.version + esc(box.getAttribute("data-version")) + "</p>" +
-      tmp.innerHTML + "</body></html>";
+      tmp.innerHTML.replace(/data-wsrc=/g, "src=") + "</body></html>";  // الاسم يصير src في النص فقط، كي لا يطلب المتصفح الصورة
+  }
+  function b64utf8(s) {
+    var a = new TextEncoder().encode(s), out = "", n = 0x8000;
+    for (var i = 0; i < a.length; i += n) out += String.fromCharCode.apply(null, a.subarray(i, i + n));
+    return btoa(out);
+  }
+  function lines76(s) { return s.replace(/(.{76})/g, "$1\r\n"); }
+  // ملف Word من صفحة ويب واحدة (MHTML): النص ومعه صور الرسوم، كي تظهر الرسوم داخل Word.
+  function mhtml(html, images) {
+    var B = "----=_NextPart_brief_000", base = "file:///C:/brief/";
+    var out = ["MIME-Version: 1.0", 'Content-Type: multipart/related; type="text/html"; boundary="' + B + '"', "",
+      "--" + B, 'Content-Type: text/html; charset="utf-8"', "Content-Transfer-Encoding: base64", "Content-Location: " + base + "brief.htm", "", lines76(b64utf8(html)), ""];
+    images.forEach(function (img) {
+      out.push("--" + B, "Content-Type: image/png", "Content-Transfer-Encoding: base64", "Content-Location: " + base + img.name, "", lines76(img.data.split(",")[1]), "");
+    });
+    out.push("--" + B + "--", "");
+    return out.join("\r\n");
+  }
+  function downloadWord() {
+    var figs = Array.prototype.slice.call(view.querySelectorAll("figure.viz"));
+    var canPng = window.Viz && window.Viz.png;
+    if (!figs.length || !canPng) { save(new Blob(["\ufeff", wordHtml([])], { type: "application/msword" }), fileBase() + ".doc"); return; }
+    Promise.all(figs.map(function (fig, i) {
+      return window.Viz.png(fig).then(function (data) {
+        return new Promise(function (resolve) {
+          var im = new Image();
+          im.onload = function () {
+            var w = 600, h = Math.round(w * im.naturalHeight / im.naturalWidth);
+            var q = function (s) { var e = fig.querySelector(s); return e && !e.hidden ? e.textContent.trim() : ""; };
+            resolve({ name: "fig" + (i + 1) + ".png", data: data, w: w, h: h, title: q(".viz__title"), sub: q(".viz__sub"), note: q(".viz__note") });
+          };
+          im.onerror = function () { resolve(null); };
+          im.src = data;
+        });
+      }).catch(function () { return null; });
+    })).then(function (images) {
+      var ok = images.filter(Boolean);
+      if (ok.length !== images.length) { save(new Blob(["\ufeff", wordHtml([])], { type: "application/msword" }), fileBase() + ".doc"); return; }
+      save(new Blob([mhtml(wordHtml(images), images)], { type: "application/msword" }), fileBase() + ".doc");
+    });
   }
 
   // ---------- المحرّر
   var timer = null;
   function openEditor() {
     $("brief-text").value = state.md;
-    render(state.md, $("brief-preview"));
+    render(state.md, $("brief-preview"), false);
     view.hidden = true; toolbar.hidden = true; editor.hidden = false;
     $("brief-save-msg").textContent = "";
   }
   $("brief-text").addEventListener("input", function () {
     clearTimeout(timer);
     var ta = this;
-    timer = setTimeout(function () { state.md = ta.value; render(state.md, $("brief-preview")); }, 250);
+    timer = setTimeout(function () { state.md = ta.value; render(state.md, $("brief-preview"), false); }, 250);
   });
-  function saveEncrypted() {
+  // يختم النص المعدَّل (ومعه الرسوم كما هي) بالمفتاح العام للمنصة: لا يحتاج إلى أي كلمة مرور.
+  function saveSealed() {
     var text = $("brief-text").value.replace(/\r\n/g, "\n");
-    var newPw = $("brief-newpw").value;
-    if (newPw && normalize(newPw).length < 8) { $("brief-save-msg").textContent = T.shortpw; return; }
-    var salt = newPw ? crypto.getRandomValues(new Uint8Array(16)) : state.salt;
-    var iter = newPw ? ITER : state.iter;
-    var keyP = newPw ? derive(newPw, salt, iter) : Promise.resolve(state.key);
-    var iv = crypto.getRandomValues(new Uint8Array(12));
-    keyP.then(function (key) {
-      return subtle.encrypt({ name: "AES-GCM", iv: iv }, key, new TextEncoder().encode(text)).then(function (ct) {
-        var out = { v: 1, kdf: "PBKDF2-SHA256", iter: iter, salt: enc64(salt), iv: enc64(iv), ct: enc64(new Uint8Array(ct)) };
-        save(new Blob([JSON.stringify(out) + "\n"], { type: "application/json" }), ENC_FILE);
-        state.md = text;
-        $("brief-save-msg").textContent = newPw ? T.savedNew : T.saved;
-      });
+    var pub = box.getAttribute("data-pub");
+    if (!pub || !window.Protect || !window.Protect.seal) { $("brief-save-msg").textContent = T.encfail; return; }
+    window.Protect.seal(JSON.stringify({ v: 1, md: text, figs: state.figs }), pub).then(function (out) {
+      save(new Blob([JSON.stringify(out) + "\n"], { type: "application/json" }), ENC_FILE);
+      state.md = text;
+      $("brief-save-msg").textContent = T.saved;
     }).catch(function () { $("brief-save-msg").textContent = T.encfail; });
   }
 
@@ -172,41 +224,30 @@
     if (!b) return;
     var act = b.getAttribute("data-brief");
     if (act === "print") window.print();
-    else if (act === "lock") lock("");
     else if (act === "edit") openEditor();
     else if (act === "cancel") { state.md = $("brief-text").value; show(state.md); }
-    else if (act === "save") saveEncrypted();
+    else if (act === "save") saveSealed();
     else if (act === "md") { var t = editor.hidden ? state.md : $("brief-text").value; save(new Blob([t], { type: "text/markdown;charset=utf-8" }), fileBase() + ".md"); }
-    else if (act === "word") save(new Blob(["﻿", wordDoc()], { type: "application/msword" }), fileBase() + ".doc");
+    else if (act === "word") downloadWord();
   });
 
   // ---------- الفتح
-  if (!subtle || !window.marked) { $("brief-msg").textContent = T.tools; return; }
-  if (!enc || !enc.ct) {
-    $("brief-msg").textContent = T.empty;
-    $("brief-open").disabled = true;
-    return;
+  function start() {
+    if (!(window.crypto && window.crypto.subtle) || !window.marked || !window.Protect) { fail(T.tools); return; }
+    if (!enc || !enc.ct) { fail(T.empty); return; }
+    msg.textContent = T.opening;
+    window.Protect.openSealed(enc).then(function (plain) {
+      var payload = JSON.parse(new TextDecoder().decode(plain));
+      state.figs = payload.figs || {};
+      show(payload.md || "");
+    }).catch(function () { fail(T.locked, true); });
   }
-  state.salt = b64(enc.salt); state.iter = enc.iter || ITER;
-  $("brief-open").disabled = false;
-
-  lockForm.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    var pw = $("brief-pw").value;
-    if (!pw) return;
-    var btn = $("brief-open");
-    btn.disabled = true; btn.textContent = T.opening; $("brief-msg").textContent = "";
-    derive(pw, state.salt, state.iter).then(function (key) {
-      return decrypt(key).then(function (md) { state.key = key; remember(key); show(md); });
-    }).catch(function () { $("brief-msg").textContent = T.wrong; })
-      .then(function () { btn.disabled = false; btn.textContent = T.open; });
-  });
-
-  var cached = null;
-  try { cached = sessionStorage.getItem(SS_KEY); } catch (e) {}
-  if (cached) {
-    subtle.importKey("raw", b64(cached), "AES-GCM", true, ["encrypt", "decrypt"]).then(function (key) {
-      return decrypt(key).then(function (md) { state.key = key; show(md); });
-    }).catch(function () { try { sessionStorage.removeItem(SS_KEY); } catch (e) {} });
+  // الرسوم تحتاج إلى سكربت الرسوم (charts.js)، وهو يُحمَّل قبل هذا الملف. إذا تأخر تحميله انتظرناه قليلاً،
+  // وإذا لم يصل يُعرض النص ومكان كل رسم فارغ.
+  function whenReady(tries) {
+    var needsViz = !!document.querySelector('script[src*="charts.js"]');
+    if (needsViz && !window.Viz && tries > 0) { setTimeout(function () { whenReady(tries - 1); }, 100); return; }
+    start();
   }
+  if (document.readyState === "complete") whenReady(50); else window.addEventListener("load", function () { whenReady(50); });
 })();

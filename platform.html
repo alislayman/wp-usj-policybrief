@@ -1,0 +1,20 @@
+---
+title: المنصة التفاعلية
+permalink: /platform/
+kicker: خريطة وفلاتر ورسوم
+lead: الحرائق وهجمات الفوسفور الأبيض على خريطة واحدة. غيّر الفلتر فتتغير الخريطة والرسوم معاً.
+charts: true
+map: true
+evidence: true
+platform: true
+body_class: is-platform
+no_edit: true
+---
+{%- comment -%}
+  محتوى الصفحة غير مكتوب في هذا الملف. هو محفوظ مختوماً في assets/secure/evidence.bin (الجزء platform) ويُفتح تلقائياً
+  بعد الدخول بكلمة مرور المنصة. قالبه ملف العمل platform_content.html (انظر scripts/evidence.mjs).
+{%- endcomment -%}
+<div id="evidence" class="brief" data-src="{{ '/assets/secure/evidence.bin' | relative_url }}" data-base="{{ site.baseurl }}" data-part="platform">
+  <p class="brief-lock__msg" id="evidence-msg" role="status"></p>
+  <div id="evidence-view" class="evidence-view" hidden></div>
+</div>

@@ -2,32 +2,16 @@
 title: Evidence and data
 permalink: /en/evidence/
 kicker: Evidence page
-lead: The figures, maps, sources and legal texts that the policy brief rests on, with the methodology and its limits. The page is protected by the brief password.
+lead: The data that the policy brief rests on, shown as charts, each with a table view, together with the source register and the download files. The map and its filters are on the Platform page.
 charts: true
-map: true
 evidence: true
 no_edit: true
 ---
 {%- comment -%}
-  English version of the evidence page. The content is not written in this file: both languages are stored encrypted in
-  assets/secure/evidence.bin and open only with the brief password. See scripts/evidence.mjs and the guide page.
+  English version of the evidence page. The content is not written in this file: both languages are stored sealed in
+  assets/secure/evidence.bin and open automatically after the platform password. See scripts/evidence.mjs and the guide page.
 {%- endcomment -%}
-<div id="evidence" class="brief" data-src="{{ '/assets/secure/evidence.bin' | relative_url }}" data-base="{{ site.baseurl }}">
-
-  <form id="evidence-lock" class="brief-lock no-print" autocomplete="off" onsubmit="return false">
-    <h2>The evidence page is locked</h2>
-    <p>This page opens with the brief password, which is different from the platform password. The team mentor opens it to participants when the time comes.</p>
-    <label for="evidence-pw">Brief password</label>
-    <div class="brief-lock__row">
-      <input id="evidence-pw" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" dir="ltr" required>
-      <button class="btn btn--primary" type="submit" id="evidence-open" disabled>Open</button>
-    </div>
-    <p class="brief-lock__msg" id="evidence-msg" role="alert"></p>
-  </form>
-
-  <div id="evidence-toolbar" class="brief-toolbar no-print" hidden>
-    <button class="btn btn--ghost" type="button" data-evidence="lock">Lock the page</button>
-  </div>
-
+<div id="evidence" class="brief" data-src="{{ '/assets/secure/evidence.bin' | relative_url }}" data-base="{{ site.baseurl }}" data-part="html">
+  <p class="brief-lock__msg" id="evidence-msg" role="status"></p>
   <div id="evidence-view" class="evidence-view" hidden></div>
 </div>
