@@ -88,7 +88,7 @@
     return n;
   }
   function clear(n) { while (n && n.firstChild) n.removeChild(n.firstChild); }
-  var COLORS = { "1": "var(--viz-1)", "2": "var(--viz-2)", "3": "var(--viz-3)", "4": "var(--viz-4)", "5": "var(--viz-5)",
+  var COLORS = { "1": "var(--viz-1)", "2": "var(--viz-2)", "3": "var(--viz-3)", "4": "var(--viz-4)", "5": "var(--viz-5)", "zone": "var(--viz-zone)",
     muted: "var(--viz-muted)", ink: "var(--ink)" };
   function colorVar(c) { return COLORS[c] || COLORS["1"]; }
   function niceMax(v) {
@@ -185,7 +185,7 @@
     items.forEach(function (it) {
       var li = h("li", null, null, legend);
       var key = h("span", "viz__key" + (it[2] ? " viz__key--" + it[2] : ""), null, li);
-      if (it[2] === "dash" || it[2] === "target") key.style.borderTopColor = it[1]; else key.style.background = it[1];
+      if (it[2] === "dash" || it[2] === "target" || it[2] === "solid") key.style.borderTopColor = it[1]; else key.style.background = it[1];
       li.appendChild(document.createTextNode(it[0]));
     });
     if (cfg.ref) {
@@ -283,7 +283,7 @@
     var sel = cfg.selected;
 
     function segColor(si, i) {
-      if (single && cfg.highlight) return hl[i] ? "var(--viz-1)" : "var(--viz-muted)";
+      if (single && cfg.highlight) return hl[i] ? colorVar(S[0].color) : "var(--viz-muted)";
       return colorVar(S[si].color);
     }
     function showTip(i) {
@@ -446,17 +446,21 @@
         cols.push({ g: g, cx: cx, top: cnt > 0 ? (mbars ? laneBase - (cnt / markMax) * laneH - 12 : laneY - 8) : top });
       });
       function place(list) {
+        /* الأرقام تبقى فوق أعمدتها. من الأقصر إلى الأطول: حين يتلاصق رقمان متجاوران يُرفع رقم العمود الأطول
+           بالقدر اللازم فقط ليعلو جاره، فتصعد الأرقام مع الأعمدة ولا يُحذف منها شيء */
         var boxes = [];
-        list.sort(function (a, b) { return b[3] - a[3]; }).forEach(function (c) {
-          var w = c[2].length * 5.6 + 1, bx0 = c[0] - w / 2, bx1 = c[0] + w / 2;
-          for (var lift = 0; lift <= 22; lift += 11) {                 // عند التراكب يُرفع الرقم صفاً ثم صفّين، ولا يُحذف
-            var by0 = c[1] - lift - 9, by1 = c[1] - lift + 1, hitQ = false;
-            for (var q = 0; q < boxes.length && !hitQ; q++) { var b = boxes[q]; hitQ = bx0 < b[1] && bx1 > b[0] && by0 < b[3] && by1 > b[2]; }
-            if (hitQ) continue;
-            boxes.push([bx0, bx1, by0, by1]);
-            el("text", { class: "viz-val viz-val--xs", x: c[0], y: c[1] - lift, "text-anchor": "middle" }, svg).textContent = c[2];
-            return;
+        list.sort(function (a, b) { return a[3] - b[3] || a[0] - b[0]; }).forEach(function (c) {
+          var w = c[2].length * 5.6 + 3.5, bx0 = c[0] - w / 2, bx1 = c[0] + w / 2, yy = c[1];
+          for (var pass = 0; pass < 6; pass++) {
+            var moved = false;
+            for (var q = 0; q < boxes.length; q++) {
+              var b = boxes[q];
+              if (bx0 < b[1] && bx1 > b[0] && yy - 8.5 < b[3] && yy + 0.5 > b[2]) { yy = b[2] - 1; moved = true; }
+            }
+            if (!moved) break;
           }
+          boxes.push([bx0, bx1, yy - 8.5, yy + 0.5]);
+          el("text", { class: "viz-val viz-val--xs", x: c[0], y: yy, "text-anchor": "middle" }, svg).textContent = c[2];
         });
       }
       place(want); place(wantM);
@@ -490,7 +494,7 @@
     /* مفتاح الألوان: لسلسلتين فأكثر، أو لحالة الإبراز، أو حين ترافق السلسلةَ علامات أو شرطات مرجعية */
     var items = [];
     if (single && cfg.highlight) {
-      items.push([cfg.highlightName || L.highlighted, "var(--viz-1)"]);
+      items.push([cfg.highlightName || L.highlighted, colorVar(S[0].color)]);
       items.push([cfg.restName || L.otherYears, "var(--viz-muted)"]);
     } else if (!single) {
       S.forEach(function (s) { items.push([s.name, colorVar(s.color)]); });
@@ -526,7 +530,7 @@
     function barColor(i, si) {
       if (multi) return colorVar(S[si].color);
       if (cfg.colors && cfg.colors[i]) return colorVar(cfg.colors[i]);
-      if (cfg.highlight) return hl[i] ? "var(--viz-1)" : "var(--viz-muted)";
+      if (cfg.highlight) return hl[i] ? colorVar(s0.color) : "var(--viz-muted)";
       return colorVar(s0.color);
     }
     function setActive(i) {
@@ -623,7 +627,7 @@
     if (multi) {
       S.forEach(function (s) { items.push([s.name, colorVar(s.color)]); });
     } else if (cfg.highlight) {
-      items.push([cfg.highlightName || L.highlighted, "var(--viz-1)"]);
+      items.push([cfg.highlightName || L.highlighted, colorVar(s0.color)]);
       items.push([cfg.restName || L.others, "var(--viz-muted)"]);
     } else if (cfg.legend) {
       cfg.legend.forEach(function (it) { items.push([it[0], colorVar(it[1])]); });
@@ -1018,7 +1022,7 @@
         var edge = EN ? ox : ox + pw;
         var t = el("text", { class: "viz-panel-title", x: edge, y: oy0 + 13, "text-anchor": "start", direction: EN ? "ltr" : "rtl" }, svg);
         t.textContent = heads[pi][0];
-        if (heads[pi][1]) el("text", { class: "viz-map-stat", x: edge, y: oy0 + 28, "text-anchor": "start", direction: EN ? "ltr" : "rtl" }, svg).textContent = heads[pi][1];
+        if (heads[pi][1]) el("text", { class: G ? "viz-panel-title" : "viz-map-stat", x: edge, y: oy0 + 28, "text-anchor": "start", direction: EN ? "ltr" : "rtl" }, svg).textContent = heads[pi][1];
         lines[pi].forEach(function (ln, li) {
           var tx = el("text", { class: "viz-map-stat", x: edge, y: oy0 + 30 + subH + li * 15, "text-anchor": "start", direction: EN ? "ltr" : "rtl" }, svg);
           tx.textContent = ln[0] + ": ";
@@ -1071,7 +1075,7 @@
       });
       svg.addEventListener("pointerleave", function () { if (active) active.classList.remove("is-active"); active = null; tip.hide(); });
     }
-    var items = [[N.pts, "var(--viz-1)", "dot"], [N.ba, "var(--viz-1)", "area"], [N.zone, "var(--viz-5)", "dash"]];
+    var items = [[N.pts, "var(--viz-1)", "dot"], [N.ba, "var(--viz-1)", "area"], [N.zone, "var(--viz-zone)", "solid"]];
     if (P.some(function (p) { return p.att && p.att.length; })) items.push([N.att, "var(--ink)", "mark"]);
     legendItems(fig, items.filter(function (it) { return it[0]; }), cfg, fmt);
     var nn = function (s) { return { name: s.name, decimals: s.decimals, suffix: s.suffix, values: s.values.map(function (v) { return v === null || v === undefined ? NaN : v; }) }; };
@@ -1110,9 +1114,9 @@
     var legend = [];
     Array.prototype.forEach.call(fig.querySelectorAll(".viz__legend li"), function (li) {
       var key = li.querySelector(".viz__key"), kc = key ? getComputedStyle(key) : null;
-      var line = key && /--line|--dash|--target/.test(key.className);
+      var line = key && /--line|--dash|--target|--solid/.test(key.className);
       if (key && /--area/.test(key.className) && kc) { legend.push({ text: li.textContent.trim(), color: kc.backgroundColor, line: false, alpha: 0.4 }); return; }
-      var shape = key ? (/--dot/.test(key.className) ? "dot" : /--mark/.test(key.className) ? "mark" : /--dash/.test(key.className) ? "dash" : "") : "";
+      var shape = key ? (/--dot/.test(key.className) ? "dot" : /--mark/.test(key.className) ? "mark" : /--dash/.test(key.className) ? "dash" : /--solid/.test(key.className) ? "solid" : "") : "";
       legend.push({ text: li.textContent.trim(), color: kc ? (line ? kc.borderTopColor : kc.backgroundColor) : "#888", line: line, shape: shape });
     });
     fig.classList.remove("viz--export");
@@ -1160,6 +1164,7 @@
         if (c.it.shape === "dot") { ctx.beginPath(); ctx.arc(kcx, yy - 4, 4.5, 0, Math.PI * 2); ctx.fill(); }
         else if (c.it.shape === "mark") { ctx.beginPath(); ctx.moveTo(kcx, yy - 10.5); ctx.lineTo(kcx + 6.5, yy - 4); ctx.lineTo(kcx, yy + 2.5); ctx.lineTo(kcx - 6.5, yy - 4); ctx.closePath(); ctx.fill(); }
         else if (c.it.shape === "dash") { ctx.fillRect(kx0, yy - 5, 7, 2); ctx.fillRect(kx0 + 11, yy - 5, 7, 2); }
+        else if (c.it.shape === "solid") ctx.fillRect(kx0, yy - 6, kw, 3);
         else if (c.it.line) ctx.fillRect(kx0, yy - 5, kw, 2); else ctx.fillRect(kx0, yy - 10, kw, 12);
         ctx.globalAlpha = 1;
         ctx.fillStyle = "#57524a";

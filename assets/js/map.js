@@ -16,8 +16,8 @@
   var DAY = 86400000, SEP = EN ? ", " : "، ";
   var KM_LAT = 110.9, KM_LON = 111.32 * Math.cos(33.25 * Math.PI / 180);   // كما في scripts/build_stats.py
   /* خلفية الخريطة فاتحة دائماً، لذلك تُثبَّت ألوان الوضع الفاتح عليها حتى في الوضع الداكن (القيم نفسها في main.css). */
-  var HEX = { "1": "#cf4f1f", "2": "#257de0", "3": "#0f8a6d", "4": "#7b3fa8", "5": "#b38600", muted: "#8d877c" };
-  var INK = "#1d1b18", ZONE = "#b7791f", BURNT = "#8a5a2b", MUTED = "#8d877c", BLUE_LINE = "#1f5fbf";
+  var HEX = { "1": "#cf4f1f", "2": "#257de0", "3": "#0f8a6d", "4": "#7b3fa8", "5": "#b38600", zone: "#dba800", muted: "#8d877c" };
+  var INK = "#1d1b18", ZONE = "#dba800", BURNT = "#8a5a2b", MUTED = "#8d877c", BLUE_LINE = "#1f5fbf";
   var PHASES = EN ? ["Before 8 October 2023", "First war", "Between the two wars", "Since 2 March 2026"]
     : ["قبل 8 تشرين الأول 2023", "الحرب الأولى", "بين الحربين", "منذ 2 آذار 2026"];
   var GROUPS = EN ? ["Inside the Yellow Line zone", "Village belt", "Rest of the south", "Rest of Lebanon"]
@@ -301,7 +301,7 @@
     pane("xpBase", 405); pane("xpShapes", 410); var ptsPane = pane("xpPoints", 450, true); pane("xpOver", 460);
     var svgBase = L.svg({ pane: "xpBase" }), cvShapes = L.canvas({ pane: "xpShapes", padding: 0.3 }), svgOver = L.svg({ pane: "xpOver" });
     var layers = {};
-    layers.zone = L.geoJSON(d.zone, { renderer: svgBase, style: { color: ZONE, weight: 2.5, fillColor: ZONE, fillOpacity: 0.08 }, interactive: false });
+    layers.zone = L.geoJSON(d.zone, { renderer: svgBase, style: { color: ZONE, weight: 3, fillColor: ZONE, fillOpacity: 0.1 }, interactive: false });
     layers.april = L.geoJSON(d.april, { renderer: svgBase, style: { color: ZONE, weight: 1.5, dashArray: "6 5", fill: false }, interactive: false });
     layers.pilots = L.layerGroup((d.pilots || []).map(function (g) {
       return L.geoJSON(g, { renderer: svgBase, style: { color: INK, weight: 1.5, dashArray: "2 4", fillOpacity: 0.04, fillColor: INK }, interactive: false });
@@ -827,14 +827,14 @@
         if (vv) setTile(1, "Share of the village’s land burnt since October 2023", vv.bp + "%", "", "Area: " + vv.a + " km². " + villagePos(vv) + ".");
         else setTile(1, "The Yellow Line zone’s share of Lebanon’s fire points", lebN ? n1(100 * zoneN / lebN) + "%" : "0%", "", n0(zoneN) + " of " + n0(lebN) + ". The zone is " + ZONE_PCT + "% of Lebanon’s area.");
         setTile(2, "Burnt area (EFFIS)", n0(baHa), "hectares", n0(baSel.length) + " polygons" + (vv ? "" : ", " + n0(baZone) + " hectares inside the zone"));
-        setTile(3, "Documented white phosphorus attacks", n0(nAtt), "attacks", "One town on one day counts once. With fire points or burnt area recorded within " + R + " km: " + n0(hits) + (gsIn.length ? ". Green Southerners count: " + n0(gsAtt) + " attacks in " + n0(gsIn.length) + " records" : ""));
+        setTile(3, "Documented white phosphorus attacks", n0(nAtt), "attacks", "One town on one day counts once. With fire points or burnt area recorded within " + R + " km: " + n0(hits) + (gsIn.length ? ". As counted by Green Southerners and WhitePhosphorus.info: " + n0(gsAtt) + " attacks in " + n0(gsIn.length) + " records" : ""));
         setCounts([["Fire points", n0(vis.length)], ["White phosphorus attacks", n0(nAtt)], ["Burnt hectares", n0(baHa)]]);
       } else {
         setTile(0, "نقاط الحرائق", n0(vis.length), "نقطة", note1);
         if (vv) setTile(1, "احترق من أراضي القرية منذ تشرين الأول 2023", vv.bp + "%", "", "المساحة: " + vv.a + " كلم². " + villagePos(vv) + ".");
         else setTile(1, "حصة منطقة الخط الأصفر من نقاط حرائق لبنان", lebN ? n1(100 * zoneN / lebN) + "%" : "0%", "", n0(zoneN) + " من " + n0(lebN) + ". المنطقة " + ZONE_PCT + "% من مساحة لبنان.");
         setTile(2, "المساحة المحترقة (EFFIS)", n0(baHa), "هكتار", "عدد المضلّعات: " + n0(baSel.length) + (vv ? "" : "، داخل المنطقة: " + n0(baZone) + " هكتار"));
-        setTile(3, "هجمات الفوسفور الأبيض الموثقة", n0(nAtt), "هجوم", "كل بلدة في يوم واحد هجوم واحد. سُجّلت في محيطها (" + R + " كلم) نقاط حرائق أو مساحة محترقة: " + n0(hits) + (gsIn.length ? ". بتعداد «الجنوبيون الخضر»: " + n0(gsAtt) + " هجوماً في " + n0(gsIn.length) + " سجلاً" : ""));
+        setTile(3, "هجمات الفوسفور الأبيض الموثقة", n0(nAtt), "هجوم", "كل بلدة في يوم واحد هجوم واحد. سُجّلت في محيطها (" + R + " كلم) نقاط حرائق أو مساحة محترقة: " + n0(hits) + (gsIn.length ? ". بتعداد «الجنوبيون الخضر» و WhitePhosphorus.info: " + n0(gsAtt) + " هجوماً في " + n0(gsIn.length) + " سجلاً" : ""));
         setCounts([["نقاط الحرائق", n0(vis.length)], ["هجمات الفوسفور الأبيض", n0(nAtt)], ["هكتارات محترقة", n0(baHa)]]);
       }
       lastCounts = { points: vis.length, attacks: nAtt, records: incIn.length, ha: Math.round(baHa) };
@@ -973,7 +973,7 @@
             categories: cats, unit: HA, catLabel: cap(dim), valueName: HV, series: [{ name: HB, color: "1", values: all.map(Math.round) }] };
         } else {
           cfg = { title: BT + dim, categories: cats, unit: HA, catLabel: cap(dim),
-            series: [{ name: GROUPS[0], color: "1", values: z.map(Math.round) }, { name: GROUPS[1], color: "3", values: bl.map(Math.round) },
+            series: [{ name: GROUPS[0], color: "zone", values: z.map(Math.round) }, { name: GROUPS[1], color: "3", values: bl.map(Math.round) },
               { name: EN ? "Outside the zone and the belt" : "خارج المنطقة والحزام", color: "2", values: rs.map(Math.round) }] };
         }
       } else if (g === "dist") {
@@ -1108,7 +1108,7 @@
       if (lg.firstChild) brk();
       if (layerOn.burnt) item("lg-sq", { background: byCat ? HEX["1"] : BURNT }, byCat ? G.burntCat : G.burnt);
       if (layerOn.hrw17) item("", { width: "14px", height: "14px", border: "1.25px solid " + INK, borderRadius: "50%" }, G.hrw);
-      if (layerOn.zone) item("", { width: "16px", height: "10px", border: "2.5px solid " + ZONE, background: "rgba(183,121,31,.12)" }, G.zone);
+      if (layerOn.zone) item("", { width: "16px", height: "10px", border: "2.5px solid " + ZONE, background: "rgba(219,168,0,.14)" }, G.zone);
       if (layerOn.april) item("", { width: "16px", height: "0", borderTop: "2px dashed " + ZONE }, G.april);
       if (layerOn.pilots) item("", { width: "16px", height: "10px", border: "1.5px dotted " + INK }, G.pilot);
       if (layerOn.teamline) item("", { width: "16px", height: "0", borderTop: "1.5px dashed " + INK }, G.teamline);

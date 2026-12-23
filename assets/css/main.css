@@ -68,6 +68,7 @@
   --viz-3: #0f8a6d;
   --viz-4: #7b3fa8;
   --viz-5: #b38600;  /* لون خامس لمصادر التوثيق فقط (مع 4 و2 و3)، لا يجاور البرتقالي. فُحص بمدقق الألوان للسطحين الفاتح والداكن */
+  --viz-zone: #dba800;  /* أصفر منطقة الخط الأصفر في كل الرسوم. فُحص بالمدقق مع 1 و2 و3 و4: يمرّ في الفصل اللوني، وتباينه مع الأبيض دون 3:1 فتُكتب القيم على الأعمدة */
   --viz-muted: #c4beb3;
   --viz-band: rgba(207, 79, 31, .1);
   --viz-grid: #ece8e0;
@@ -103,6 +104,7 @@
     --viz-3: #00a888;
     --viz-4: #d05ac0;
     --viz-5: #b89a2b;
+    --viz-zone: #f2c230;  /* أفتح من نطاق الإضاءة المعتاد عمداً: لون دلالي يجب أن يُقرأ أصفر على السطح الداكن */
     --viz-muted: #5c574e;
     --viz-band: rgba(231, 102, 36, .16);
     --viz-grid: #2c2924;
@@ -430,12 +432,13 @@ details.fold[open] > summary { border-bottom: 1px solid var(--line); margin-bott
 .viz__key { width: 12px; height: 12px; border-radius: 3px; flex: none; }
 .viz__key--line { height: 0; width: 18px; border-top: 2px dashed var(--ink-2); border-radius: 0; }
 .viz__key--dash { height: 0; width: 18px; border-top: 2px dashed var(--ink-2); border-radius: 0; background: none !important; }
+.viz__key--solid { height: 0; width: 18px; border-top: 3px solid var(--ink-2); border-radius: 0; background: none !important; }
 .viz__key--band { background: var(--viz-band); border: 1px solid var(--viz-1); }
 .viz__key--target { height: 0; width: 14px; border-top: 2.5px solid var(--ink); border-radius: 0; background: none !important; }
 .viz__key--mark { width: 9px; height: 9px; border-radius: 1px; transform: rotate(45deg); margin-inline: 2px; }
 .viz__actions { display: flex; gap: .4rem; flex-wrap: wrap; }
 /* عند تنزيل الصورة تُثبَّت ألوان الوضع الفاتح */
-.viz--export { --viz-surface: #ffffff; --viz-1: #cf4f1f; --viz-2: #257de0; --viz-3: #0f8a6d; --viz-4: #7b3fa8; --viz-5: #b38600; --viz-muted: #c4beb3; --viz-grid: #ece8e0; --viz-axis: #c2bcb1; --viz-band: rgba(207, 79, 31, .1); --ink: #1d1b18; --ink-2: #5f5a52; --ink-3: #7d776d; }
+.viz--export { --viz-surface: #ffffff; --viz-1: #cf4f1f; --viz-2: #257de0; --viz-3: #0f8a6d; --viz-4: #7b3fa8; --viz-5: #b38600; --viz-zone: #dba800; --viz-muted: #c4beb3; --viz-grid: #ece8e0; --viz-axis: #c2bcb1; --viz-band: rgba(207, 79, 31, .1); --ink: #1d1b18; --ink-2: #5f5a52; --ink-3: #7d776d; }
 .viz__plot { position: relative; direction: ltr; }
 .viz__plot svg { display: block; width: 100%; height: auto; overflow: visible; }
 .viz__plot text { font-family: var(--sans); fill: var(--ink-2); font-size: 12px; }
@@ -493,7 +496,7 @@ details.fold[open] > summary { border-bottom: 1px solid var(--line); margin-bott
 .viz__plot .viz-map-ba { fill: var(--viz-1); fill-opacity: .4; }
 .viz__plot .viz-map-pt { fill: var(--viz-1); }
 .viz__plot .viz-map-zone-halo { fill: none; stroke: var(--viz-surface); stroke-width: 3.4; stroke-opacity: .85; stroke-linejoin: round; }
-.viz__plot .viz-map-zone { fill: none; stroke: var(--viz-5); stroke-width: 1.8; stroke-dasharray: 5 3; stroke-linejoin: round; }
+.viz__plot .viz-map-zone { fill: none; stroke: var(--viz-zone); stroke-width: 1.8; stroke-linejoin: round; }
 .viz__plot .viz-map-att { fill: var(--ink); stroke: var(--viz-surface); stroke-width: 1; }
 .viz__plot .viz-map-att--sm { stroke-width: .6; }
 .viz__plot .viz-map-att.is-active { stroke: var(--viz-5); stroke-width: 2; }
