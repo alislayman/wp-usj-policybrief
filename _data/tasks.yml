@@ -279,8 +279,8 @@
     - title: اختصار المسودة إلى الحجم المطلوب (3 إلى 4 صفحات، نحو 1,900 كلمة)
       title_en: Shorten the draft to the required length (3 to 4 pages, about 1,900 words)
       status: done
-      note: الإصدار 1.1 المختصر نحو 1,750 كلمة من دون المراجع، بشكلين (الخريطتان، ورسم الهجمات والحرائق) و17 مرجعاً. يُطبع في أربع صفحات للمتن وصفحة للمراجع. النسخة الموسّعة (الإصدار 1.0، نحو 4,500 كلمة وخمسة أشكال) باقية في الصفحة نفسها بزر «النسخة الموسّعة».
-      note_en: The short version 1.1 runs to about 1,750 words in Arabic without the references, with two figures (the two maps, and the attacks and fires chart) and 17 references. It prints on four pages of text plus a page of references. The extended version (1.0, about 4,500 words and five figures) remains on the same page behind the “Extended version” button.
+      note: الإصدار 1.2 المختصر نحو 1,775 كلمة من دون المراجع والأشكال، بثلاثة أشكال (خريطتا لبنان قبل الحرب ومنذ بدئها، ورسم حصة منطقة الخط الأصفر من المساحة المحترقة في لبنان، ورسم الهجمات والحرائق) و17 مرجعاً. النسخة الموسّعة (نحو 4,500 كلمة وستة أشكال) باقية في الصفحة نفسها بزر «النسخة الموسّعة».
+      note_en: The short version 1.2 runs to about 1,775 words in Arabic without the references and figures, with three figures (the two maps of Lebanon before the war and since it began, the chart of the Yellow Line zone's share of the burnt area in Lebanon, and the attacks and fires chart) and 17 references. The extended version (about 4,500 words and six figures) remains on the same page behind the “Extended version” button.
     - title: التدقيق اللغوي والإخراج النهائي (3 إلى 4 صفحات)
       title_en: Proofreading and final layout (3 to 4 pages)
       status: todo

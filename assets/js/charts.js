@@ -265,6 +265,8 @@
     var markColor = colorVar((marks && marks.color) || "ink");
     var mbars = !!(marks && marks.style === "bars");            // العلامات أعمدة صغيرة بأعدادها بدل المعيّنات
     var allVals = cfg.values === "all";                         // القيمة فوق كل عمود
+    var shareOf = (grouped && typeof cfg.shareOf === "number") ? cfg.shareOf : -1;   // فوق كل عمود آخر: نسبته من هذه السلسلة
+    var pctFmt = makeFmt({ decimals: 1, suffix: "%" });
     var bands = cfg.bands || (cfg.band ? [cfg.band] : null);
     var markMax = marks ? Math.max.apply(null, marks.values.map(function (v) { return v || 0; }).concat([1])) : 1;
     var hl = {};
@@ -287,6 +289,9 @@
     function showTip(i) {
       var rows = S.map(function (s, si) { return [single ? (cfg.valueName || s.name) : s.name, fmt(s.values[i]), segColor(si, i)]; });
       if (!single && !grouped) rows.push([L.total, fmt(totals[i])]);
+      if (shareOf >= 0 && S[shareOf].values[i] > 0) S.forEach(function (s, si) {
+        if (si !== shareOf) rows.push([cfg.shareName || "%", pctFmt(100 * (s.values[i] || 0) / S[shareOf].values[i])]);
+      });
       if (targets) rows.push([targets.name, fmt(targets.values[i])]);
       if (marks) {
         rows.push([marks.name, intFmt(marks.values[i] || 0)]);
@@ -327,7 +332,9 @@
         });
       }
       H += Math.max(0, evRows.length - 2) * 13;
-      var m = { t: 22 + (evs ? Math.max(5, evRows.length * 13 - 8) : 0) + lane, r: 8, b: 30, l: 46 };
+      var twoLine = (cfg.tickLabels || []).some(function (t) { return Array.isArray(t); });
+      if (twoLine) H += 13;
+      var m = { t: 22 + (evs ? Math.max(5, evRows.length * 13 - 8) : 0) + lane, r: 8, b: twoLine ? 43 : 30, l: 46 };
       var iw = W - m.l - m.r, ih = H - m.t - m.b;
       var yMax = niceMax(maxV * (marks || allVals ? 1.14 : 1.04));     // مع العلامات أو التسميات: فسحة فوق أعلى عمود لتسمية القيمة
       if (cfg.integer) yMax = Math.max(2, Math.ceil(yMax));
@@ -335,7 +342,8 @@
       var band = iw / n;
       var bw = Math.max(2, Math.min(allVals && n <= 10 ? 44 : 24, band - (band > 8 ? 2 : 1)));
       var k = grouped ? S.length : 1;
-      var gw = grouped ? Math.max(k * 2, Math.min(k * 16 + (k - 1) * 2, band - (band > 14 ? 6 : 2))) : bw;
+      var gcap = allVals && n <= 4 ? 46 : 16;                  // فئات قليلة: أعمدة أعرض تتسع تسمياتها
+      var gw = grouped ? Math.max(k * 2, Math.min(k * gcap + (k - 1) * 2, band - (band > 14 ? 6 : 2))) : bw;
       var gg = grouped && gw / k >= 6 ? 2 : 1;
       var sw = grouped ? Math.max(1.5, (gw - (k - 1) * gg) / k) : bw;
       var y = function (v) { return m.t + ih - (v / yMax) * ih; };
@@ -357,7 +365,7 @@
       var laneY = m.t - LANE + 20;                           // مركز العلامات
       var laneBase = m.t - 10, laneH = lane - 38;            // أعمدة العلامات: قاعدتها وأقصى ارتفاعها (مع فسحة لصفّين من الأرقام)
       if (marks) el("line", { class: mbars ? "viz-axis" : "viz-lane", x1: m.l, x2: W - m.r, y1: mbars ? laneBase : m.t - 3, y2: mbars ? laneBase : m.t - 3 }, svg);
-      var want = [], wantM = [];                             // تسميات القيم: تُوضع بعد الرسم، الأكبر أولاً، ويُترك ما يتراكب
+      var want = [], wantM = [], pcts = [];                  // تسميات القيم: تُوضع بعد الرسم، الأكبر أولاً، ويُترك ما يتراكب
 
       var labelEvery = 1;
       if (!cfg.ticks) {
@@ -382,6 +390,7 @@
             p = el("path", { class: "viz-bar", d: barPath(cx - gw / 2 + si * (sw + gg), gy, sw, Math.max(1, y(0) - gy), true) }, g);
             if (gy < top) top = gy;
             if (allVals) want.push([cx - gw / 2 + si * (sw + gg) + sw / 2, gy - 4, fmt(val), val]);
+            if (shareOf >= 0 && si !== shareOf && S[shareOf].values[i] > 0) pcts.push([cx - gw / 2 + si * (sw + gg) + sw / 2, gy - (allVals ? 17 : 5), pctFmt(100 * val / S[shareOf].values[i])]);
           } else {
             var y1 = y(acc + val), y0 = y(acc);
             var gap = (si > 0 && acc > 0) ? 2 : 0;
@@ -403,7 +412,9 @@
         var showLabel = tickSet ? tickSet[i] : (i % labelEvery === 0);
         if (showLabel) {
           var tx = el("text", { x: cx, y: H - m.b + 18, "text-anchor": "middle" }, svg);
-          tx.textContent = (cfg.tickLabels && cfg.tickLabels[i]) || c;
+          var tl = (cfg.tickLabels && cfg.tickLabels[i]) || c;
+          if (Array.isArray(tl)) { tx.setAttribute("direction", EN ? "ltr" : "rtl"); tl.forEach(function (ln, li) { el("tspan", { x: cx, dy: li ? 13 : 0 }, tx).textContent = ln; }); }
+          else tx.textContent = tl;
         }
         /* تسمية مباشرة انتقائية: القيمة القصوى والأعمدة المُبرزة فقط */
         var direct = !allVals && !cfg.compact && ((i === maxI) || (single && hl[i] && n <= 20));
@@ -449,6 +460,7 @@
         });
       }
       place(want); place(wantM);
+      pcts.forEach(function (c) { el("text", { class: "viz-val viz-pct", x: c[0], y: c[1], "text-anchor": "middle" }, svg).textContent = c[2]; });
 
       if (cfg.ref) {
         var ry = y(cfg.ref.value);
@@ -958,7 +970,8 @@
       }
       return d;
     }
-    function attR(nn) { return nn >= 10 ? 6.2 : nn >= 4 ? 4.6 : 3.2; }
+    function attR(nn) { return (nn >= 10 ? 6.2 : nn >= 4 ? 4.6 : 3.2) * (cfg.attScale || 1); }
+    function sFmt(s) { return (s.decimals || s.suffix) ? makeFmt(s) : fmt; }
     function render() {
       if (svg) plot.removeChild(svg);
       var W = Math.max(280, plot.clientWidth);
@@ -966,7 +979,7 @@
       var pw = side ? (W - gap * (P.length - 1)) / P.length : W, k = pw / cfg.w, ph = cfg.h * k;
       var lines = P.map(function (_, pi) {
         return S.filter(function (s) { return s.values[pi] !== null && s.values[pi] !== undefined; })
-          .map(function (s) { return [s.name, fmt(s.values[pi])]; });
+          .map(function (s) { return [s.name, sFmt(s)(s.values[pi])]; });
       });
       var maxLines = Math.max.apply(null, lines.map(function (l) { return l.length; }).concat([0]));
       var heads = cfg.categories.map(function (c) { var q = String(c).indexOf(EN ? ", " : "، "); return q < 0 ? [c, ""] : [c.slice(0, q), c.slice(q + 2)]; });
@@ -986,7 +999,7 @@
         lines[pi].forEach(function (ln, li) {
           var tx = el("text", { class: "viz-map-stat", x: edge, y: oy0 + 30 + subH + li * 15, "text-anchor": "start", direction: EN ? "ltr" : "rtl" }, svg);
           tx.textContent = ln[0] + ": ";
-          var b = el("tspan", { class: "viz-map-num" }, tx); b.textContent = ln[1];
+          var b = el("tspan", { class: "viz-map-num" }, tx); b.textContent = "\u2066" + ln[1] + "\u2069";
         });
         var cp = el("clipPath", { id: uid + "-" + pi }, defs);
         el("rect", { x: ox, y: oy, width: pw, height: ph, rx: 4 }, cp);
@@ -994,11 +1007,13 @@
         var g = el("g", { "clip-path": "url(#" + uid + "-" + pi + ")" }, svg);
         el("path", { class: "viz-map-land", d: scalePath(cfg.land, k, ox, oy) }, g);
         if (p.ba) el("path", { class: "viz-map-ba", d: scalePath(p.ba, k, ox, oy) }, g);
-        el("path", { class: "viz-map-zone", d: scalePath(cfg.zone, k, ox, oy) }, g);
         if (p.pts && p.pts.length) el("path", { class: "viz-map-pt", d: dots(p.pts, k, ox, oy, W < 500 ? 1.5 : 1.25) }, g);
+        var zd = scalePath(cfg.zone, k, ox, oy);                       // حدود المنطقة فوق النقاط، وتحتها خط فاتح يُبقيها مقروءة
+        el("path", { class: "viz-map-zone-halo", d: zd }, g);
+        el("path", { class: "viz-map-zone", d: zd }, g);
         (p.att || []).forEach(function (a) {
           var ax = a[0] * k + ox, ay = a[1] * k + oy;
-          var mk = el("path", { class: "viz-map-att", d: diamond(ax, ay, attR(a[2])) }, g);
+          var mk = el("path", { class: "viz-map-att" + (cfg.attScale && cfg.attScale < 1 ? " viz-map-att--sm" : ""), d: diamond(ax, ay, attR(a[2])) }, g);
           mk.addEventListener("pointerenter", function () {
             if (active) active.classList.remove("is-active");
             active = mk; mk.classList.add("is-active");
@@ -1008,7 +1023,8 @@
         (cfg.places || []).forEach(function (pl) {                   // أسماء البلدات فوق كل شيء، وتُقلب جهتها قرب حافة الإطار
           var px = pl[0] * k + ox, py = pl[1] * k + oy;
           var flip = EN ? pl[0] > cfg.w * 0.82 : pl[0] < cfg.w * 0.18;
-          (cfg.places || []).forEach(function (o) {                    // بلدة أخرى في جهة الكتابة وعلى السطر نفسه: يُقلب الاسم إلى الجهة الأخرى
+          if (pl[3] === "w") flip = EN; else if (pl[3] === "e") flip = !EN;        // جهة محدَّدة للاسم: غرب البلدة (فوق البحر) أو شرقها
+          else (cfg.places || []).forEach(function (o) {                // بلدة أخرى في جهة الكتابة وعلى السطر نفسه: يُقلب الاسم إلى الجهة الأخرى
             var dx = EN ? o[0] - pl[0] : pl[0] - o[0];
             if (o !== pl && dx > 0 && dx < cfg.w * 0.17 && Math.abs(o[1] - pl[1]) < cfg.h * 0.06) flip = true;
           });
@@ -1018,7 +1034,7 @@
         });
         el("rect", { class: "viz-map-frame", x: ox + 0.5, y: oy + 0.5, width: pw - 1, height: ph - 1, rx: 4 }, svg);
         if (cfg.km) {
-          var bar = cfg.km * (cfg.w / cfg.wkm) * k, sx = ox + 10, sy = oy + ph - 10;
+          var bar = cfg.km * (cfg.w / cfg.wkm) * k, sx = cfg.scaleAt === "br" ? ox + pw - 10 - bar : ox + 10, sy = oy + ph - 10;
           el("line", { class: "viz-map-scale", x1: sx, x2: sx + bar, y1: sy, y2: sy }, svg);
           var st = el("text", { class: "viz-map-place", x: sx + bar / 2, y: sy - 4, "text-anchor": "middle", direction: EN ? "ltr" : "rtl" }, svg);
           st.textContent = N.scale || (cfg.km + " km");
@@ -1029,9 +1045,9 @@
     var items = [[N.pts, "var(--viz-1)", "dot"], [N.ba, "var(--viz-1)", "area"], [N.zone, "var(--viz-5)", "dash"]];
     if (P.some(function (p) { return p.att && p.att.length; })) items.push([N.att, "var(--ink)", "mark"]);
     legendItems(fig, items.filter(function (it) { return it[0]; }), cfg, fmt);
-    dataTable(fig, { categories: cfg.categories, series: S.map(function (s) {
-      return { name: s.name, values: s.values.map(function (v) { return v === null || v === undefined ? NaN : v; }) };
-    }), catLabel: cfg.catLabel }, fmt, false, null);
+    var nn = function (s) { return { name: s.name, decimals: s.decimals, suffix: s.suffix, values: s.values.map(function (v) { return v === null || v === undefined ? NaN : v; }) }; };
+    dataTable(fig, { categories: cfg.categories, series: S.filter(function (s) { return !(s.decimals || s.suffix); }).map(nn),
+      tableExtra: S.filter(function (s) { return s.decimals || s.suffix; }).map(nn), catLabel: cfg.catLabel }, fmt, false, null);
     render();
     watch(fig, plot, render);
     return render;
