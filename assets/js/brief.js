@@ -195,6 +195,7 @@
           var im = new Image();
           im.onload = function () {
             var w = 600, h = Math.round(w * im.naturalHeight / im.naturalWidth);
+            if (h > 640) { w = Math.round(w * 640 / h); h = 640; }          // صورة طويلة (شبكة خرائط): تُصغَّر لتبقى في صفحة واحدة
             var q = function (s) { var e = fig.querySelector(s); return e && !e.hidden ? e.textContent.trim() : ""; };
             resolve({ name: "fig" + (i + 1) + ".png", data: data, w: w, h: h, title: q(".viz__title"), sub: q(".viz__sub"), note: q(".viz__note") });
           };

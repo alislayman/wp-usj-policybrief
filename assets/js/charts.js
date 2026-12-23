@@ -975,23 +975,46 @@
     function render() {
       if (svg) plot.removeChild(svg);
       var W = Math.max(280, plot.clientWidth);
-      var side = P.length > 1 && W >= 500, gap = 14;
-      var pw = side ? (W - gap * (P.length - 1)) / P.length : W, k = pw / cfg.w, ph = cfg.h * k;
+      var side = P.length > 1 && W >= (cfg.groups ? 400 : 500), gap = 14;
+      /* المجموعات (مثلاً: قبل الحرب، منذ بدء الحرب): على الشاشة العريضة كل مجموعة صف بعنوانه، وعلى الضيقة كل مجموعة عمود */
+      var G = cfg.groups || null, GH = G ? 26 : 0, cells = [], ncol;
+      if (G) {
+        gap = 10;
+        ncol = side ? Math.max.apply(null, G.map(function (g) { return g.n; })) : G.length;
+        G.forEach(function (g, gi) { for (var j = 0; j < g.n; j++) cells.push(side ? { c: j, r: gi } : { c: gi, r: j }); });
+      } else {
+        ncol = side ? P.length : 1;
+        P.forEach(function (_, pi) { cells.push(side ? { c: pi, r: 0 } : { c: 0, r: pi }); });
+      }
+      var nrow = Math.max.apply(null, cells.map(function (c) { return c.r; })) + 1;
+      var pw = (W - gap * (ncol - 1)) / ncol, k = pw / cfg.w, ph = cfg.h * k;
       var lines = P.map(function (_, pi) {
-        return S.filter(function (s) { return s.values[pi] !== null && s.values[pi] !== undefined; })
-          .map(function (s) { return [s.name, sFmt(s)(s.values[pi])]; });
+        return S.filter(function (s) { return s.head !== false && s.values[pi] !== null && s.values[pi] !== undefined; })
+          .map(function (s) { return [s.short || s.name, sFmt(s)(s.values[pi])]; });
       });
       var maxLines = Math.max.apply(null, lines.map(function (l) { return l.length; }).concat([0]));
-      var heads = cfg.categories.map(function (c) { var q = String(c).indexOf(EN ? ", " : "، "); return q < 0 ? [c, ""] : [c.slice(0, q), c.slice(q + 2)]; });
+      var heads = cfg.categories.map(function (c, pi) {
+        if (P[pi] && P[pi].head) return P[pi].head;
+        var q = String(c).indexOf(EN ? ", " : "، "); return q < 0 ? [c, ""] : [c.slice(0, q), c.slice(q + 2)];
+      });
       var hasSub = heads.some(function (hd) { return hd[1]; }), subH = hasSub ? 15 : 0;
-      var headH = 18 + subH + maxLines * 15 + 6;
-      var H = side ? headH + ph + 2 : P.length * (headH + ph + 12);
+      /* ارتفاع رأس اللوحات يُحسب لكل صف بعدد سطوره، فلا يبقى فراغ فوق خرائط الصف الأقل سطوراً */
+      var rowLines = [], rowHead = [], rowY = [], yAcc = (G && !side) ? GH : 0;
+      cells.forEach(function (c, pi) { rowLines[c.r] = Math.max(rowLines[c.r] || 0, lines[pi].length); });
+      for (var r = 0; r < nrow; r++) {
+        rowHead[r] = 18 + subH + (rowLines[r] || 0) * 15 + 6;
+        if (G && side) yAcc += GH;
+        rowY[r] = yAcc; yAcc += rowHead[r] + ph + 12;
+      }
+      var H = yAcc - (nrow === 1 ? 10 : 0);
       svg = el("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img" });
       svg.setAttribute("aria-label", cfg.title || L.chart);
       plot.insertBefore(svg, tip.node);
       var defs = el("defs", null, svg);
       P.forEach(function (p, pi) {
-        var ox = side ? (EN ? pi : P.length - 1 - pi) * (pw + gap) : 0, oy0 = side ? 0 : pi * (headH + ph + 12), oy = oy0 + headH;
+        var cell = cells[pi];
+        var ox = (EN ? cell.c : ncol - 1 - cell.c) * (pw + gap);
+        var oy0 = rowY[cell.r], oy = oy0 + rowHead[cell.r];
         var edge = EN ? ox : ox + pw;
         var t = el("text", { class: "viz-panel-title", x: edge, y: oy0 + 13, "text-anchor": "start", direction: EN ? "ltr" : "rtl" }, svg);
         t.textContent = heads[pi][0];
@@ -1007,7 +1030,7 @@
         var g = el("g", { "clip-path": "url(#" + uid + "-" + pi + ")" }, svg);
         el("path", { class: "viz-map-land", d: scalePath(cfg.land, k, ox, oy) }, g);
         if (p.ba) el("path", { class: "viz-map-ba", d: scalePath(p.ba, k, ox, oy) }, g);
-        if (p.pts && p.pts.length) el("path", { class: "viz-map-pt", d: dots(p.pts, k, ox, oy, W < 500 ? 1.5 : 1.25) }, g);
+        if (p.pts && p.pts.length) el("path", { class: "viz-map-pt", d: dots(p.pts, k, ox, oy, G ? (pw < 150 ? 1 : 1.2) : (W < 500 ? 1.5 : 1.25)) }, g);
         var zd = scalePath(cfg.zone, k, ox, oy);                       // حدود المنطقة فوق النقاط، وتحتها خط فاتح يُبقيها مقروءة
         el("path", { class: "viz-map-zone-halo", d: zd }, g);
         el("path", { class: "viz-map-zone", d: zd }, g);
@@ -1033,12 +1056,18 @@
           lt.textContent = pl[2];
         });
         el("rect", { class: "viz-map-frame", x: ox + 0.5, y: oy + 0.5, width: pw - 1, height: ph - 1, rx: 4 }, svg);
-        if (cfg.km) {
+        if (cfg.km && (!G || pi === 0)) {                           // مع الشبكة: مقياس الرسم في اللوحة الأولى فقط
           var bar = cfg.km * (cfg.w / cfg.wkm) * k, sx = cfg.scaleAt === "br" ? ox + pw - 10 - bar : ox + 10, sy = oy + ph - 10;
           el("line", { class: "viz-map-scale", x1: sx, x2: sx + bar, y1: sy, y2: sy }, svg);
           var st = el("text", { class: "viz-map-place", x: sx + bar / 2, y: sy - 4, "text-anchor": "middle", direction: EN ? "ltr" : "rtl" }, svg);
           st.textContent = N.scale || (cfg.km + " km");
         }
+      });
+      if (G) G.forEach(function (g, gi) {                               // عنوان المجموعة وخط تحته بعرضها
+        var gx0 = side ? 0 : (EN ? gi : ncol - 1 - gi) * (pw + gap), gw = side ? W : pw, gy = side ? rowY[gi] - GH : 0;
+        var gt = el("text", { class: "viz-map-group", x: EN ? gx0 : gx0 + gw, y: gy + 13, "text-anchor": "start", direction: EN ? "ltr" : "rtl" }, svg);
+        gt.textContent = g.name;
+        el("line", { class: "viz-map-group-rule", x1: gx0, x2: gx0 + gw, y1: gy + 19.5, y2: gy + 19.5 }, svg);
       });
       svg.addEventListener("pointerleave", function () { if (active) active.classList.remove("is-active"); active = null; tip.hide(); });
     }
@@ -1195,6 +1224,7 @@
     if (cfg && !BUILD[type] && BUILD[cfg.type]) type = cfg.type;
     if (!cfg || !cfg.categories || !BUILD[type]) return;
     if (cfg.type === "maps") type = "maps";
+    fig.classList.add("viz--" + type);
     if (!fig.getAttribute("data-view")) fig.setAttribute("data-view", "chart");
     var title = fig.querySelector(".viz__title");
     if (title && cfg.title) title.textContent = cfg.title;

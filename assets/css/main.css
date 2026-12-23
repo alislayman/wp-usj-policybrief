@@ -486,6 +486,8 @@ details.fold[open] > summary { border-bottom: 1px solid var(--line); margin-bott
 .viz__plot .viz-seg { fill: #fff; font-size: 10px; font-weight: 600; pointer-events: none; }
 .viz__plot .viz-seg--ink { fill: var(--ink); }
 /* الخرائط الصغيرة المتجاورة */
+.viz__plot .viz-map-group { font-size: 13px; font-weight: 700; fill: var(--ink); }
+.viz__plot .viz-map-group-rule { stroke: var(--ink); stroke-width: 1.5; }
 .viz__plot .viz-map-bg { fill: var(--viz-grid); }
 .viz__plot .viz-map-land { fill: var(--viz-surface); stroke: var(--viz-axis); stroke-width: 1; }
 .viz__plot .viz-map-ba { fill: var(--viz-1); fill-opacity: .4; }
@@ -650,6 +652,7 @@ details.fold[open] > summary { border-bottom: 1px solid var(--line); margin-bott
   #brief-view .refs li { margin-block: .15rem; }
   #brief-view .viz--brief { max-width: 150mm; margin: 5pt auto; break-inside: avoid; }
   #brief-view .viz--brief .viz__legend { font-size: 8.5pt; margin: 2pt 0; }
+  #brief-view .viz--brief.viz--maps { max-width: 118mm; }   /* شبكة الخرائط طويلة: تُصغَّر لتتسع الصفحة لها مع نص قبلها */
   .viz--brief { border: 1px solid #bbb; padding: 8pt 10pt; }
   .viz--brief .viz__title { font-size: 10.5pt; }
   .viz--brief .viz__note, .viz--brief .viz__sub { font-size: 8.5pt; }
