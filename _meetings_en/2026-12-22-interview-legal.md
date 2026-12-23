@@ -102,7 +102,7 @@ The record is written in the third person, in the form of an article, and is not
 
 ## What went into the brief
 
-These points went into the [policy brief]({{ '/en/brief/' | relative_url }}) (version 1.0), attributed to the interviewee:
+These points went into the [policy brief]({{ '/en/brief/' | relative_url }}) (the extended version 1.0, with their gist in the short version 1.1), attributed to the interviewee:
 
 - **Section “A gap in the treaty, not a vacuum in the law”:** that use is judged by purpose and results; that the customary rules (70 to 74) and Articles 35 and 55 bind Israel although it is not a party; and the Nicaragua precedent.
 - **Section “Ecocide”:** that burning woodland in war is a war crime and cannot be justified by easing troop movement; his criterion of a civilian population whose life depends on the targeted environment; and the Jiyeh precedent with the General Assembly resolutions.

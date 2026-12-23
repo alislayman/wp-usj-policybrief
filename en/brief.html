@@ -19,7 +19,7 @@ lead: "The policy brief on white phosphorus and fires in south Lebanon."
   read from the Arabic page brief.html (see "mirror" above), so they are edited there only.
 {%- endcomment -%}
 {%- assign src = site.pages | where: "permalink", "/brief/" | first -%}
-<div id="brief" class="brief" data-pub="{{ site.data.platform_pub.publicKey }}" data-version="{{ src.version }}" data-file="brief_enc_en.json" data-title="{{ page.doc_title | escape }}" data-authors="{{ page.authors | escape }}" data-series="{{ page.series | escape }}" data-repo="{{ site.repository }}">
+<div id="brief" class="brief" data-pub="{{ site.data.platform_pub.publicKey }}" data-version="{{ src.version }}" data-version-full="{{ src.version_full }}" data-file="brief_enc_en.json" data-title="{{ page.doc_title | escape }}" data-authors="{{ page.authors | escape }}" data-series="{{ page.series | escape }}" data-repo="{{ site.repository }}">
 
   <p class="brief-lock__msg no-print" id="brief-msg" role="status"></p>
 
@@ -28,6 +28,7 @@ lead: "The policy brief on white phosphorus and fires in south Lebanon."
     <button class="btn btn--ghost" type="button" data-brief="md">Download text (Markdown)</button>
     <button class="btn btn--ghost" type="button" data-brief="print">Print / PDF</button>
     <button class="btn btn--ghost" type="button" data-brief="edit">Edit text</button>
+    <a class="btn btn--ghost" id="brief-switch" href="?v=full" hidden>Extended version</a>
   </div>
 
   <div id="brief-view" hidden></div>
@@ -59,3 +60,4 @@ lead: "The policy brief on white phosphorus and fires in south Lebanon."
   </div>
 </div>
 <script type="application/json" id="brief-enc">{{ site.data.brief_enc_en | jsonify }}</script>
+<script type="application/json" id="brief-enc-full">{{ site.data.brief_full_enc_en | jsonify }}</script>

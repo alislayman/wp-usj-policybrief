@@ -14,6 +14,7 @@
 //   node scripts/seal.mjs brief نص.md --en               يختم النص الإنجليزي في _data/brief_enc_en.json
 //   node scripts/seal.mjs brief نص.md --figs رسوم.json   يختم النص مع رسومه البيانية
 //   node scripts/seal.mjs brief نص.md --stats            يأخذ الرسوم المذكورة في النص من _data/fire_stats.json
+//   node scripts/seal.mjs brief نص.md --full             يختم النسخة الموسّعة في _data/brief_full_enc.json (ومع --en في brief_full_enc_en.json)
 //                                                        (أو fire_stats_en.json مع --en). يحتاج إلى ملفات العمل: evidence.mjs unpack
 //   node scripts/seal.mjs open-brief [--en] ملف.md       يفتح النص المختوم ويكتبه في ملف (يحتاج كلمة المرور)
 //
@@ -101,11 +102,12 @@ export async function platformPassword(envName = "PLATFORM_PASSWORD", label = "�
 export function briefPayload(md, figs) {
   return Buffer.from(JSON.stringify({ v: 1, md: md.replace(/\r\n/g, "\n"), figs: figs || {} }), "utf8");
 }
-export function briefFile(en) { return join(ROOT, "_data", en ? "brief_enc_en.json" : "brief_enc.json"); }
+export function briefFile(en, full) { return join(ROOT, "_data", (full ? "brief_full_enc" : "brief_enc") + (en ? "_en" : "") + ".json"); }
 
 if (process.argv[1] && process.argv[1].endsWith("seal.mjs")) {
   const [cmd, ...rest] = process.argv.slice(2);
   const en = rest.includes("--en");
+  const full = rest.includes("--full");          // النسخة الموسّعة: تُحفظ في ملف مستقل وتُفتح في الصفحة بالرابط ?v=full
   const figsAt = rest.indexOf("--figs");
   const figsFile = figsAt >= 0 ? rest[figsAt + 1] : null;
   const file = rest.find((a, i) => !a.startsWith("--") && !(figsAt >= 0 && i === figsAt + 1));
@@ -123,12 +125,12 @@ if (process.argv[1] && process.argv[1].endsWith("seal.mjs")) {
     }
     const missing = keys.filter((k) => !figs[k]);
     if (missing.length) { console.error("رسوم مذكورة في النص وغير موجودة في ملف الرسوم: " + missing.join(", ")); process.exit(1); }
-    writeFileSync(briefFile(en), JSON.stringify(sealJson(briefPayload(md, figs))) + "\n");
-    console.log("كُتب " + (en ? "_data/brief_enc_en.json" : "_data/brief_enc.json") + " (" + md.length + " حرفاً، " + Object.keys(figs).length + " رسماً)");
+    writeFileSync(briefFile(en, full), JSON.stringify(sealJson(briefPayload(md, figs))) + "\n");
+    console.log("كُتب _data/" + (full ? "brief_full_enc" : "brief_enc") + (en ? "_en" : "") + ".json" + " (" + md.length + " حرفاً، " + Object.keys(figs).length + " رسماً)");
   } else if (cmd === "open-brief" && file) {
-    if (!existsSync(briefFile(en))) { console.error("الملف المختوم غير موجود."); process.exit(1); }
+    if (!existsSync(briefFile(en, full))) { console.error("الملف المختوم غير موجود."); process.exit(1); }
     let plain;
-    try { plain = openJson(JSON.parse(readFileSync(briefFile(en), "utf8")), privateKey(await platformPassword())); }
+    try { plain = openJson(JSON.parse(readFileSync(briefFile(en, full), "utf8")), privateKey(await platformPassword())); }
     catch (e) { console.error(e.message + "."); process.exit(1); }
     const payload = JSON.parse(plain.toString("utf8"));
     writeFileSync(file, payload.md, { mode: 0o600 });

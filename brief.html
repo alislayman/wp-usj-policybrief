@@ -8,7 +8,8 @@ genre: "ورقة سياسات"
 authors: "ميساء حسن عطوي، منير قبلان، سندس شامدين، عباس حايك · إشراف: علي سليمان"
 year: 2026
 status: final
-version: "1.0"
+version: "1.1"
+version_full: "1.0"
 updated: 2026-12-23
 brief: true
 charts: true
@@ -19,7 +20,7 @@ lead: "ورقة السياسات حول الفوسفور الأبيض وحرائ
   نص الورقة غير مكتوب في هذا الملف. هو محفوظ مختوماً في _data/brief_enc.json (مع رسومه البيانية) ويُفتح تلقائياً بعد الدخول بكلمة مرور المنصة.
   من هذا الملف تُعدَّل الحالة (status) ورقم الإصدار (version) وتاريخ التحديث (updated) فقط.
 {%- endcomment -%}
-<div id="brief" class="brief" data-pub="{{ site.data.platform_pub.publicKey }}" data-version="{{ page.version }}" data-title="{{ page.doc_title | escape }}" data-authors="{{ page.authors | escape }}" data-series="{{ page.series | escape }}" data-repo="{{ site.repository }}">
+<div id="brief" class="brief" data-pub="{{ site.data.platform_pub.publicKey }}" data-version="{{ page.version }}" data-version-full="{{ page.version_full }}" data-title="{{ page.doc_title | escape }}" data-authors="{{ page.authors | escape }}" data-series="{{ page.series | escape }}" data-repo="{{ site.repository }}">
 
   <p class="brief-lock__msg no-print" id="brief-msg" role="status"></p>
 
@@ -28,6 +29,7 @@ lead: "ورقة السياسات حول الفوسفور الأبيض وحرائ
     <button class="btn btn--ghost" type="button" data-brief="md">تنزيل النص (Markdown)</button>
     <button class="btn btn--ghost" type="button" data-brief="print">طباعة / PDF</button>
     <button class="btn btn--ghost" type="button" data-brief="edit">تعديل النص</button>
+    <a class="btn btn--ghost" id="brief-switch" href="?v=full" hidden>النسخة الموسّعة</a>
   </div>
 
   <div id="brief-view" hidden></div>
@@ -59,3 +61,4 @@ lead: "ورقة السياسات حول الفوسفور الأبيض وحرائ
   </div>
 </div>
 <script type="application/json" id="brief-enc">{{ site.data.brief_enc | jsonify }}</script>
+<script type="application/json" id="brief-enc-full">{{ site.data.brief_full_enc | jsonify }}</script>

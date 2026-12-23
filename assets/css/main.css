@@ -636,6 +636,17 @@ details.fold[open] > summary { border-bottom: 1px solid var(--line); margin-bott
   .summary-box { background: #fff; break-inside: avoid; }
   .doc__body .recs > li, .fig, .card, .tile { break-inside: avoid; }
   .viz__actions { display: none !important; }
+  /* الورقة مطبوعةً: حجم مضغوط لتقع النسخة المختصرة في أربع صفحات تقريباً */
+  #brief-view { font-size: 10pt; line-height: 1.5; }
+  #brief-view p { margin-bottom: .4em; }
+  #brief-view h2 { font-size: 11.5pt; margin: 8pt 0 3pt; }
+  #brief-view h3 { font-size: 10.5pt; margin: 6pt 0 2pt; }
+  #brief-view .summary-box { padding: 6pt 9pt; margin-bottom: 6pt; }
+  #brief-view .recs > li { margin-block: .3em; }
+  #brief-view .refs { font-size: 8pt; line-height: 1.4; }
+  #brief-view .refs li { margin-block: .15rem; }
+  #brief-view .viz--brief { max-width: 150mm; margin: 5pt auto; break-inside: avoid; }
+  #brief-view .viz--brief .viz__legend { font-size: 8.5pt; margin: 2pt 0; }
   .viz--brief { border: 1px solid #bbb; padding: 8pt 10pt; }
   .viz--brief .viz__title { font-size: 10.5pt; }
   .viz--brief .viz__note, .viz--brief .viz__sub { font-size: 8.5pt; }

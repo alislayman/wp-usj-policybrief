@@ -5,10 +5,24 @@
   "use strict";
   var box = document.getElementById("brief");
   if (!box) return;
-  var enc = null;
+  var enc = null, encFull = null;
   try { enc = JSON.parse(document.getElementById("brief-enc").textContent); } catch (e) {}
+  try { encFull = JSON.parse(document.getElementById("brief-enc-full").textContent); } catch (e) {}
   var EN = document.documentElement.lang === "en";
   var ENC_FILE = box.getAttribute("data-file") || "brief_enc.json";
+  // الصفحة تحمل نصّين مختومين: المختصر (الافتراضي) والموسّع (يُفتح بالرابط ?v=full)
+  var HAS_FULL = !!(encFull && encFull.ct);
+  var FULL = HAS_FULL && /[?&]v=full(?:&|$)/.test(location.search);
+  if (FULL) {
+    enc = encFull;
+    ENC_FILE = ENC_FILE.replace("brief_enc", "brief_full_enc");
+    if (box.getAttribute("data-version-full")) box.setAttribute("data-version", box.getAttribute("data-version-full"));
+  }
+  var sw = document.getElementById("brief-switch");
+  if (sw && HAS_FULL) {
+    sw.hidden = false;
+    if (FULL) { sw.textContent = EN ? "Short version" : "النسخة المختصرة"; sw.setAttribute("href", location.pathname); }
+  }
   // عناوين الأقسام التي يتعرّف عليها العرض، ونصوص الرسائل، بلغة الصفحة.
   var T = EN ? {
     summary: "Executive summary", recs: "Recommendations", refs: "References", caption: /^(Table|Figure)/, source: /^Source/,
@@ -117,7 +131,7 @@
   }
 
   // ---------- التنزيل
-  function fileBase() { return "policy-brief-v" + (box.getAttribute("data-version") || "0").replace(/[^0-9.]/g, "") + (EN ? "-en" : ""); }
+  function fileBase() { return "policy-brief-v" + (box.getAttribute("data-version") || "0").replace(/[^0-9.]/g, "") + (FULL ? "-full" : "") + (EN ? "-en" : ""); }
   function save(blob, name) {
     if (window.Protect && window.Protect.save) return window.Protect.save(blob, name);
     var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
