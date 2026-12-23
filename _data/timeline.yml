@@ -60,17 +60,17 @@
 - date: 2026-12-22
   title: المقابلة مع خبير القانون الدولي
   title_en: Interview with the international law expert
-  desc: الثلاثاء. عُقدت بعد يوم من موعدها المقرَّر. محضرها لم يُرفع بعد، ومكانه جاهز في صفحة المقابلة وفي الورقة.
-  desc_en: Tuesday. Held one day after its planned date. Its record has not been uploaded yet, and the place for it is ready on the interview page and in the brief.
+  desc: الثلاثاء. عُقدت مع أستاذ القانون الدولي حسن جوني بعد يوم من موعدها المقرَّر. ملخصها في صفحة المقابلة، ونصها الكامل في مجلد الفريق، ومادتها دخلت في الإصدار 1.0 من الورقة.
+  desc_en: Tuesday. Held with Hassan Jouni, professor of international law, one day after its planned date. Its summary is on the interview page, its full text is in the team folder, and its material went into version 1.0 of the brief.
   status: done
   type: meeting
 
 - date: 2026-12-22
   title: ملخصا المقابلتين
   title_en: Summaries of the two interviews
-  desc: ملخص مقابلة الباحث البيئي كُتب ودخل في الورقة. ملخص مقابلة خبير القانون الدولي ينتظر رفع محضرها، قبل اجتماع الأربعاء.
-  desc_en: The summary of the interview with the environmental researcher is written and has gone into the brief. The summary of the interview with the international law expert awaits the upload of its record, before Wednesday's meeting.
-  status: current
+  desc: كُتب ملخصا المقابلتين في صفحتيهما، ودخلت مادتهما في الورقة.
+  desc_en: The summaries of the two interviews are written on their pages, and their material has gone into the brief.
+  status: done
   type: deliverable
 
 - date: 2026-12-23
@@ -78,6 +78,14 @@
   title_en: "Version 0.9 of the brief, and the Platform page"
   desc: الورقة تدين الجيش الإسرائيلي وتصف ما يجري بالإبادة البيئية، وفيها رسوم بيانية ونسب مئوية. صفحة الأدلة صارت رسوماً بيانية، والخريطة والفلاتر انتقلت إلى صفحة «المنصة التفاعلية». أُضيف توثيق «الجنوبيون الخضر» لهجمات 2023 إلى 2024، وكل الصفحات تُفتح بكلمة مرور واحدة.
   desc_en: The brief condemns the Israeli army and describes what is happening as ecocide, with charts and percentages. The evidence page is now made of charts, and the map and filters moved to the “Platform” page. The Green Southerners documentation of the attacks of 2023 to 2024 was added, and all pages open with a single password.
+  status: done
+  type: milestone
+
+- date: 2026-12-23
+  title: "الإصدار 1.0 من الورقة: الرأيان البيئي والقانوني"
+  title_en: "Version 1.0 of the brief: the environmental and the legal opinions"
+  desc: دخلت مادة مقابلة خبير القانون الدولي في الورقة وعُدّلت التوصيات الثلاث بحسبها، فلم يبقَ فيها موضع ناقص. كُتبت الأرقام على أعمدة الرسوم لتُقرأ مطبوعة، وأُضيفت خريطتان للحرائق قبل الحرب ومنذ بدئها مع مواقع هجمات الفوسفور الأبيض.
+  desc_en: The material of the interview with the international law expert went into the brief and the three recommendations were revised accordingly, so no gap is left in it. Numbers are now written on the chart bars so that they read in print, and two maps were added showing fires before the war and since it began, with the sites of white phosphorus attacks.
   status: done
   type: milestone
 

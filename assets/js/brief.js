@@ -84,6 +84,7 @@
       }
       var fig = window.Viz.skeleton(m[1], "viz--brief");
       var cfg = JSON.parse(JSON.stringify(def.cfg));
+      if (!cfg.values) cfg.values = "all";                     // الورقة تُطبع: القيمة مكتوبة فوق كل عمود
       if (parts[0]) cfg.title = parts[0];
       if (def.sub && cfg.sub === undefined) cfg.sub = def.sub;
       if (parts[1]) cfg.note = parts[1]; else if (def.note && cfg.note === undefined) cfg.note = def.note;

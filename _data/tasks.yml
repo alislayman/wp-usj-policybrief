@@ -208,22 +208,22 @@
       owners: [maysaa, mounir]
       due: 2026-12-22
       status: done
-      note: عُقدت الثلاثاء 22 كانون الأول. محضرها لم يُرفع بعد.
-      note_en: Held on Tuesday 22 December. Its record has not been uploaded yet.
+      note: عُقدت الثلاثاء 22 كانون الأول مع أستاذ القانون الدولي حسن جوني. ملخصها في صفحتها ضمن «الاجتماعات»، ونصها الكامل في مجلد الفريق.
+      note_en: Held on Tuesday 22 December with Hassan Jouni, professor of international law. Its summary is on its page under “Meetings”, and its full text is in the team folder.
     - title: تلخيص المقابلتين
       title_en: Summarize the two interviews
       owners: [maysaa, mounir]
       due: 2026-12-22
-      status: doing
-      note: ملخص مقابلة الباحث البيئي كُتب في صفحتها. ملخص مقابلة خبير القانون الدولي ينتظر رفع محضرها، قبل اجتماع 23 كانون الأول.
-      note_en: The summary of the interview with the environmental researcher is written on its page. The summary of the interview with the international law expert awaits the upload of its record, before the 23 December meeting.
+      status: done
+      note: ملخصا المقابلتين مكتوبان في صفحتيهما ضمن «الاجتماعات»، مع ما دخل منهما في الورقة وما يحتاج إلى تدقيق.
+      note_en: The summaries of the two interviews are written on their pages under “Meetings”, with what went into the brief and what needs checking.
     - title: دمج مادة المقابلتين في الورقة
       title_en: Integrate the material of the two interviews into the brief
       owners: [maysaa, mounir]
       due: 2026-12-23
-      status: doing
-      note: مادة مقابلة الباحث البيئي دخلت في الورقة منذ الإصدار 0.8. مواضع مقابلة خبير القانون الدولي بين قوسين معقوفين.
-      note_en: The material of the interview with the environmental researcher has been in the brief since version 0.8. The spots for the interview with the international law expert are in square brackets.
+      status: done
+      note: مادة المقابلتين في الإصدار 1.0. الرأي البيئي في قسمَي الإبادة البيئية وحدود الدليل، والرأي القانوني في قسم الثغرة القانونية والخيارات والتوصيات.
+      note_en: The material of both interviews is in version 1.0. The environmental opinion is in the ecocide and limits-of-evidence sections, and the legal opinion is in the legal gap section, the options and the recommendations.
 
 - phase: "5. الصياغة"
   phase_en: "5. Drafting"
@@ -240,21 +240,23 @@
       title_en: The complete first draft for discussion, including the results of the two interviews, the legal review and the fire documentation
       owners: [all]
       due: 2026-12-23
-      status: doing
-      note: الإصدار 0.9 جاهز للنقاش في اجتماع الأربعاء 23 كانون الأول، وتنقصه مادة مقابلة خبير القانون الدولي. الصياغة مشتركة بين الجميع.
-      note_en: Version 0.9 is ready for discussion at the meeting on Wednesday 23 December; the material of the interview with the international law expert is still missing. The drafting is shared by everyone.
+      status: done
+      note: الإصدار 1.0 يتضمن الرأيين البيئي والقانوني وخمسة أشكال، ولا مواضع ناقصة فيه. يُناقَش في اجتماع الأربعاء 23 كانون الأول.
+      note_en: Version 1.0 includes the environmental and the legal opinions and five figures, with no gaps left. It is discussed at the meeting on Wednesday 23 December.
     - title: ضبط التوصيات الثلاث والجهات الموجَّهة إليها
       title_en: Fine-tune the three recommendations and the parties they are addressed to
       owners: [all]
       due: 2026-12-23
-      status: todo
+      status: doing
+      note: عُدّلت التوصيات الثلاث في الإصدار 1.0 بحسب الرأي القانوني. تُحسم صيغتها في الاجتماع.
+      note_en: The three recommendations were revised in version 1.0 in line with the legal opinion. Their wording is settled at the meeting.
     - title: الشكل أو الجدول الرئيسي للورقة وتوثيق المراجع
       title_en: The main figure or table of the brief, and the documentation of the references
       owners: [all]
       due: 2026-12-23
       status: doing
-      note: دخلت الرسوم البيانية في نص الإصدار 0.9، وتُراجَع مع المراجع في الاجتماع.
-      note_en: Charts have entered the text of version 0.9; they will be reviewed with the references at the meeting.
+      note: في الإصدار 1.0 خمسة أشكال تُقرأ مطبوعة، والأرقام مكتوبة على الأعمدة. منها خريطتان للحرائق قبل الحرب ومنذ بدئها مع مواقع هجمات الفوسفور الأبيض. تُراجَع مع المراجع الأربعين في الاجتماع.
+      note_en: Version 1.0 has five figures that read well in print, with the numbers written on the bars. They include two maps of fires before the war and since it began, with the sites of white phosphorus attacks. They are reviewed with the forty references at the meeting.
 
 - phase: "6. المراجعة والتسليم"
   phase_en: "6. Review and submission"
@@ -277,6 +279,8 @@
     - title: اختصار المسودة إلى الحجم المطلوب (3 إلى 4 صفحات، نحو 1,900 كلمة)
       title_en: Shorten the draft to the required length (3 to 4 pages, about 1,900 words)
       status: todo
+      note: نص الإصدار 1.0 نحو 4,500 كلمة من دون المراجع. يُحدَّد في الاجتماع ما يبقى من الأقسام والأشكال في النسخة المختصرة.
+      note_en: The text of version 1.0 runs to about 4,500 words in Arabic without the references. The meeting decides which sections and figures stay in the short version.
     - title: التدقيق اللغوي والإخراج النهائي (3 إلى 4 صفحات)
       title_en: Proofreading and final layout (3 to 4 pages)
       status: todo
