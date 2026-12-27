@@ -370,7 +370,14 @@ details.fold[open] > summary { border-bottom: 1px solid var(--line); margin-bott
 .doc__body .refs { font-family: var(--sans); font-size: .88rem; line-height: 1.75; text-align: start; list-style: none; padding: 0; }
 .doc__body .refs li { margin-block: .55rem; padding-inline-start: 1.4rem; text-indent: -1.4rem; }
 .doc__body .refs em { unicode-bidi: plaintext; }
-.doc__body .refs a { unicode-bidi: isolate; color: inherit; text-decoration-color: var(--line); }
+.doc__body .refs a { unicode-bidi: isolate; direction: ltr; overflow-wrap: anywhere; color: inherit; text-decoration-color: var(--line); }
+.doc__body .refs li[id] { scroll-margin-top: 5.5rem; padding-inline-start: 2.2rem; text-indent: -2.2rem; border-radius: 4px; }
+.doc__body .refs li:target { background: var(--surface-2); box-shadow: 0 0 0 .35rem var(--surface-2); }
+.doc__body .ref-num { display: inline-block; min-width: 2.2rem; text-indent: 0; font-weight: 700; color: var(--ink-2); unicode-bidi: isolate; }
+.doc__body .cite { font-family: var(--sans); unicode-bidi: isolate; white-space: nowrap; }
+.doc__body sup.cite { font-size: .68em; line-height: 0; }
+.doc__body .cite a { text-decoration: none; font-weight: 600; padding-inline: .05em; }
+.doc__body .cite a:hover, .doc__body .cite a:focus-visible { text-decoration: underline; }
 .doc__body .fig { margin: 1.5rem 0; font-family: var(--sans); text-align: start; }
 .doc__body .fig table { font-size: .9rem; margin: 0; }
 .doc__body .fig thead th { white-space: normal; }
@@ -381,6 +388,8 @@ details.fold[open] > summary { border-bottom: 1px solid var(--line); margin-bott
 .viz--brief .viz__title { font-size: 1rem; }
 .viz--brief .viz__note { font-size: .8rem; }
 .brief-figslot { font-family: var(--sans); font-size: .88rem; color: var(--ink-2); text-align: center; border: 1px dashed var(--line-strong); border-radius: 6px; padding: .9rem 1rem; margin-block: 1.5rem; }
+/* الخريطة الكبيرة تتجاوز هامش الورقة لتأخذ عرض الصفحة كله */
+.doc__body .viz--brief.viz--map1 { margin-inline: calc(-1 * clamp(1.25rem, 5vw, 3.5rem) + .5rem); }
 @media (max-width: 640px) { .doc__body .viz--brief { margin-inline: calc(-1 * clamp(1.25rem, 5vw, 3.5rem) + .5rem); padding: .8rem .6rem .7rem; } }
 .doc__body .fig figcaption, .fig__caption { font-size: .9rem; font-weight: 600; margin-bottom: .5rem; }
 .fig__source { font-size: .8rem; color: var(--ink-2); margin-top: .45rem; line-height: 1.6; }
@@ -506,6 +515,17 @@ details.fold[open] > summary { border-bottom: 1px solid var(--line); margin-bott
 .viz__plot .viz-map-num { font-weight: 700; fill: var(--ink); }
 .viz__plot .viz-map-frame { fill: none; stroke: var(--viz-axis); stroke-width: 1; }
 .viz__plot .viz-map-scale { stroke: var(--ink-2); stroke-width: 2; }
+/* الخريطة الكبيرة (لوحة واحدة بعرض الصفحة، في الورقة): خطوط أسمك ونصوص أكبر وتظليل خفيف للمنطقة */
+.viz__plot .viz-map-zone-fill { fill: var(--viz-zone); fill-opacity: .2; stroke: none; }
+.viz__plot .viz-map-box { fill: var(--viz-surface); fill-opacity: .93; stroke: var(--viz-axis); stroke-width: 1; }
+.viz__plot .viz-map-era { font-size: 12px; font-weight: 700; fill: var(--ink-2); }
+.viz__plot .viz-map--big .viz-panel-title { font-size: 15px; font-weight: 700; }
+.viz__plot .viz-map--big .viz-map-stat { font-size: 13px; }
+.viz__plot .viz-map--big .viz-map-place { font-size: 12.5px; stroke-width: 3px; }
+.viz__plot .viz-map--big .viz-map-zone { stroke-width: 2.6; }
+.viz__plot .viz-map--big .viz-map-zone-halo { stroke-width: 4.8; }
+.viz__plot .viz-map--big .viz-map-ba { fill-opacity: .45; }
+.viz__plot .viz-map--big .viz-map-att { stroke-width: 1.2; }
 .viz__key--dot { width: 8px; height: 8px; border-radius: 50%; margin-inline: 2px; }
 .viz__key--area { opacity: .4; }
 .viz__plot .viz-tick-sm { font-size: 10.5px; }
@@ -656,6 +676,9 @@ details.fold[open] > summary { border-bottom: 1px solid var(--line); margin-bott
   #brief-view .viz--brief { max-width: 150mm; margin: 5pt auto; break-inside: avoid; }
   #brief-view .viz--brief .viz__legend { font-size: 8.5pt; margin: 2pt 0; }
   #brief-view .viz--brief.viz--maps { max-width: 118mm; }   /* شبكة الخرائط طويلة: تُصغَّر لتتسع الصفحة لها مع نص قبلها */
+  #brief-view .viz--brief.viz--map1 { max-width: 166mm; break-before: page; break-after: page; }
+  #brief-view .viz--brief.viz--map1:has(.viz__sub:not(:empty)) { max-width: 152mm; }   /* الخريطة الأولى تحمل مفتاح الخريطة ومصدرها الكامل */   /* الخريطة الكبيرة: خريطة واحدة في الصفحة */
+  .doc__body .cite a { color: inherit; }
   .viz--brief { border: 1px solid #bbb; padding: 8pt 10pt; }
   .viz--brief .viz__title { font-size: 10.5pt; }
   .viz--brief .viz__note, .viz--brief .viz__sub { font-size: 8.5pt; }

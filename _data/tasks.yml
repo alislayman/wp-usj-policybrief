@@ -279,8 +279,8 @@
     - title: اختصار المسودة إلى الحجم المطلوب (3 إلى 4 صفحات، نحو 1,900 كلمة)
       title_en: Shorten the draft to the required length (3 to 4 pages, about 1,900 words)
       status: done
-      note: الإصدار 1.4 المختصر نحو 1,800 كلمة من دون المراجع والأشكال، بثلاثة أشكال (ست خرائط للبنان سنةً بسنة، ثلاث قبل الحرب وثلاث منذ بدئها، ورسم حصة منطقة الخط الأصفر من المساحة المحترقة في لبنان، ورسم الهجمات والحرائق) و18 مرجعاً. النسخة الموسّعة (نحو 4,500 كلمة وستة أشكال) باقية في الصفحة نفسها بزر «النسخة الموسّعة».
-      note_en: The short version 1.4 runs to about 1,800 words in Arabic without the references and figures, with three figures (six maps of Lebanon year by year, three before the war and three since it began, the chart of the Yellow Line zone's share of the burnt area in Lebanon, and the attacks and fires chart) and 18 references. The extended version (about 4,500 words and six figures) remains on the same page behind the “Extended version” button.
+      note: الإصدار 1.5 المختصر هو النص كما حرّره المشرف في مستند Google (نحو 1,800 كلمة من دون المراجع والأشكال). الإحالات فيه مرقّمة [1] إلى [17]، وكل رقم رابط إلى مرجعه في القائمة. فيه ثمانية أشكال، وخرائط لبنان الست صارت كبيرة، خريطة واحدة في كل صفحة. النسخة الموسّعة (نحو 4,500 كلمة وستة أشكال و41 مرجعاً مرقّماً) باقية في الصفحة نفسها بزر «النسخة الموسّعة».
+      note_en: The short version 1.5 is the text as edited by the mentor in the Google document (about 1,800 words in Arabic without the references and figures). Its citations are numbered [1] to [17], and each number links to its entry in the reference list. It has eight figures, and the six maps of Lebanon are now large, one map per page. The extended version (about 4,500 words, six figures and 41 numbered references) remains on the same page behind the “Extended version” button.
     - title: التدقيق اللغوي والإخراج النهائي (3 إلى 4 صفحات)
       title_en: Proofreading and final layout (3 to 4 pages)
       status: todo

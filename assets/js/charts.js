@@ -575,9 +575,13 @@
         var y0 = m.t + i * rowH, by = y0 + headH + (k > 1 ? 5 : 4);
         var g = el("g", { class: "viz-col" }, svg);
         var wEnd = 0;
+        /* ملاحظة القيمة (مثلاً حصتها بالنسبة المئوية) تُكتب بين قوسين بعد الرقم، والنسبة معزولة كي لا تنقلب علامتها */
+        var vnote = cfg.valueNotes && cfg.valueNotes[i] ? " (\u2066" + cfg.valueNotes[i] + "\u2069)" : "";
         function valLabel(w, yy, text, small) {
-          var vt = el("text", { class: "viz-val" + (small ? " viz-val--sm" : ""), x: xr + sgn * (w + 6), y: yy, "text-anchor": EN ? "start" : "end" }, g);
-          vt.textContent = text;
+          var at = { class: "viz-val" + (small ? " viz-val--sm" : ""), x: xr + sgn * (w + 6), y: yy, "text-anchor": EN ? "start" : "end" };
+          if (vnote && !small) { at.direction = EN ? "ltr" : "rtl"; at["text-anchor"] = "start"; }
+          var vt = el("text", at, g);
+          vt.textContent = text + (small ? "" : vnote);
         }
         if (stacked) {
           var acc = 0;
@@ -974,14 +978,21 @@
       }
       return d;
     }
-    function attR(nn) { return (nn >= 10 ? 6.2 : nn >= 4 ? 4.6 : 3.2) * (cfg.attScale || 1); }
+    function attR(nn, sc) { return (nn >= 10 ? 6.2 : nn >= 4 ? 4.6 : 3.2) * (sc || cfg.attScale || 1); }
     function sFmt(s) { return (s.decimals || s.suffix) ? makeFmt(s) : fmt; }
     function render() {
       if (svg) plot.removeChild(svg);
       var W = Math.max(280, plot.clientWidth);
+      /* الخريطة الكبيرة (لوحة واحدة، في الورقة): بعرض الرسم كله، والأرقام في إطار فوق البحر حين يتسع العرض */
+      var big = !!cfg.big && P.length === 1, bigW = big ? Math.min(W, cfg.maxW || 680) : 0, boxed = false;
+      if (big && cfg.facts && bigW >= 480) {                           // إطار الأرقام داخل الخريطة: فقط إن اتسع له أقل من نصف عرضها
+        var estW = 0;
+        cfg.facts.forEach(function (f) { var v = f[1] && f[1][0]; if (v != null) estW = Math.max(estW, (String(f[0]).length + String(v).length + 2) * 6.6 + 22); });
+        boxed = estW <= bigW * 0.5;
+      }
       var side = P.length > 1 && W >= (cfg.groups ? 400 : 500), gap = 14;
       /* المجموعات (مثلاً: قبل الحرب، منذ بدء الحرب): على الشاشة العريضة كل مجموعة صف بعنوانه، وعلى الضيقة كل مجموعة عمود */
-      var G = cfg.groups || null, GH = G ? 26 : 0, cells = [], ncol;
+      var G = big ? null : (cfg.groups || null), GH = G ? 26 : 0, cells = [], ncol;
       if (G) {
         gap = 10;
         ncol = side ? Math.max.apply(null, G.map(function (g) { return g.n; })) : G.length;
@@ -991,8 +1002,9 @@
         P.forEach(function (_, pi) { cells.push(side ? { c: pi, r: 0 } : { c: 0, r: pi }); });
       }
       var nrow = Math.max.apply(null, cells.map(function (c) { return c.r; })) + 1;
-      var pw = (W - gap * (ncol - 1)) / ncol, k = pw / cfg.w, ph = cfg.h * k;
+      var pw = big ? bigW : (W - gap * (ncol - 1)) / ncol, k = pw / cfg.w, ph = cfg.h * k, xOff = big ? (W - pw) / 2 : 0;
       var lines = P.map(function (_, pi) {
+        if (big && cfg.facts) return cfg.facts.filter(function (f) { return f[1][pi] !== null && f[1][pi] !== undefined; }).map(function (f) { return [f[0], String(f[1][pi])]; });
         return S.filter(function (s) { return s.head !== false && s.values[pi] !== null && s.values[pi] !== undefined; })
           .map(function (s) { return [s.short || s.name, sFmt(s)(s.values[pi])]; });
       });
@@ -1006,59 +1018,91 @@
       var rowLines = [], rowHead = [], rowY = [], yAcc = (G && !side) ? GH : 0;
       cells.forEach(function (c, pi) { rowLines[c.r] = Math.max(rowLines[c.r] || 0, lines[pi].length); });
       for (var r = 0; r < nrow; r++) {
-        rowHead[r] = 18 + subH + (rowLines[r] || 0) * 15 + 6;
+        rowHead[r] = boxed ? 0 : big ? (cfg.groupName ? 16 : 0) + 13 + (hasSub ? 18 : 0) + 8 + (rowLines[r] || 0) * 18 + 12 : 18 + subH + (rowLines[r] || 0) * 15 + 6;
         if (G && side) yAcc += GH;
         rowY[r] = yAcc; yAcc += rowHead[r] + ph + 12;
       }
       var H = yAcc - (nrow === 1 ? 10 : 0);
       svg = el("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img" });
+      if (big) svg.setAttribute("class", "viz-map--big");
       svg.setAttribute("aria-label", cfg.title || L.chart);
       plot.insertBefore(svg, tip.node);
       var defs = el("defs", null, svg);
+      var aS = big ? 0.9 : (cfg.attScale || 1), places = (big && cfg.placesBig) || cfg.places || [];
       P.forEach(function (p, pi) {
         var cell = cells[pi];
-        var ox = (EN ? cell.c : ncol - 1 - cell.c) * (pw + gap);
+        var ox = xOff + (EN ? cell.c : ncol - 1 - cell.c) * (pw + gap);
         var oy0 = rowY[cell.r], oy = oy0 + rowHead[cell.r];
         var edge = EN ? ox : ox + pw;
-        var t = el("text", { class: "viz-panel-title", x: edge, y: oy0 + 13, "text-anchor": "start", direction: EN ? "ltr" : "rtl" }, svg);
-        t.textContent = heads[pi][0];
-        if (heads[pi][1]) el("text", { class: G ? "viz-panel-title" : "viz-map-stat", x: edge, y: oy0 + 28, "text-anchor": "start", direction: EN ? "ltr" : "rtl" }, svg).textContent = heads[pi][1];
-        lines[pi].forEach(function (ln, li) {
-          var tx = el("text", { class: "viz-map-stat", x: edge, y: oy0 + 30 + subH + li * 15, "text-anchor": "start", direction: EN ? "ltr" : "rtl" }, svg);
-          tx.textContent = ln[0] + ": ";
-          var b = el("tspan", { class: "viz-map-num" }, tx); b.textContent = "\u2066" + ln[1] + "\u2069";
-        });
+        /* رأس اللوحة: اسم المجموعة (في الخريطة الكبيرة)، ثم سطرا الفترة، ثم الأرقام. يُرسم فوق الخريطة، أو داخل إطار في زاويتها */
+        function headBlock(parent, hx, hy) {
+          var dy = 0, tw = [];
+          function line(cls, txt, y, num) {
+            var tx = el("text", { class: cls, x: hx, y: y, "text-anchor": "start", direction: EN ? "ltr" : "rtl" }, parent);
+            tx.textContent = txt;
+            if (num !== undefined) { var b = el("tspan", { class: "viz-map-num" }, tx); b.textContent = /\(/.test(num) ? num.replace(/[\d.,]+%/g, function (x) { return "\u2066" + x + "\u2069"; }) : "\u2066" + num + "\u2069"; }   // «248 (32.2%)» يتبع اتجاه السطر، والنسبة وحدها معزولة
+            tw.push(tx);
+          }
+          if (big && cfg.groupName) { line("viz-map-era", cfg.groupName, hy + 13); dy = 16; }
+          var hstep = big ? 18 : 15, sstep = big ? 18 : 15;
+          line("viz-panel-title", heads[pi][0], hy + dy + 13);
+          if (heads[pi][1]) line(G || big ? "viz-panel-title" : "viz-map-stat", heads[pi][1], hy + dy + 13 + hstep);
+          var y0 = hy + dy + 13 + (heads[pi][1] ? hstep : 0) + (big ? 8 : 2);
+          lines[pi].forEach(function (ln, li) { line("viz-map-stat", ln[0] + ": ", y0 + (li + 1) * sstep, ln[1]); });
+          return { h: y0 + lines[pi].length * sstep + 6 - hy, texts: tw };
+        }
+        if (!boxed) headBlock(svg, edge, oy0);
         var cp = el("clipPath", { id: uid + "-" + pi }, defs);
         el("rect", { x: ox, y: oy, width: pw, height: ph, rx: 4 }, cp);
         el("rect", { class: "viz-map-bg", x: ox, y: oy, width: pw, height: ph, rx: 4 }, svg);
         var g = el("g", { "clip-path": "url(#" + uid + "-" + pi + ")" }, svg);
         el("path", { class: "viz-map-land", d: scalePath(cfg.land, k, ox, oy) }, g);
-        if (p.ba) el("path", { class: "viz-map-ba", d: scalePath(p.ba, k, ox, oy) }, g);
-        if (p.pts && p.pts.length) el("path", { class: "viz-map-pt", d: dots(p.pts, k, ox, oy, G ? (pw < 150 ? 1 : 1.2) : (W < 500 ? 1.5 : 1.25)) }, g);
         var zd = scalePath(cfg.zone, k, ox, oy);                       // حدود المنطقة فوق النقاط، وتحتها خط فاتح يُبقيها مقروءة
+        if (big) el("path", { class: "viz-map-zone-fill", d: zd }, g);   // في الخريطة الكبيرة: تظليل خفيف للمنطقة تحت الحرائق
+        if (p.ba) el("path", { class: "viz-map-ba", d: scalePath(p.ba, k, ox, oy) }, g);
+        if (p.pts && p.pts.length) el("path", { class: "viz-map-pt", d: dots(p.pts, k, ox, oy, big ? Math.max(1.6, +(pw / 280).toFixed(1)) : G ? (pw < 150 ? 1 : 1.2) : (W < 500 ? 1.5 : 1.25)) }, g);
         el("path", { class: "viz-map-zone-halo", d: zd }, g);
         el("path", { class: "viz-map-zone", d: zd }, g);
         (p.att || []).forEach(function (a) {
           var ax = a[0] * k + ox, ay = a[1] * k + oy;
-          var mk = el("path", { class: "viz-map-att" + (cfg.attScale && cfg.attScale < 1 ? " viz-map-att--sm" : ""), d: diamond(ax, ay, attR(a[2])) }, g);
+          var mk = el("path", { class: "viz-map-att" + (aS < 1 ? " viz-map-att--sm" : ""), d: diamond(ax, ay, attR(a[2], aS)) }, g);
           mk.addEventListener("pointerenter", function () {
             if (active) active.classList.remove("is-active");
             active = mk; mk.classList.add("is-active");
             tip.show(a[3] || "", [[N.att || "", intFmt(a[2])]], null, ax, ay - 8);
           });
         });
-        (cfg.places || []).forEach(function (pl) {                   // أسماء البلدات فوق كل شيء، وتُقلب جهتها قرب حافة الإطار
+        var labs = [];
+        places.forEach(function (pl) {                               // أسماء البلدات فوق كل شيء، وتُقلب جهتها قرب حافة الإطار
           var px = pl[0] * k + ox, py = pl[1] * k + oy;
           var flip = EN ? pl[0] > cfg.w * 0.82 : pl[0] < cfg.w * 0.18;
           if (pl[3] === "w") flip = EN; else if (pl[3] === "e") flip = !EN;        // جهة محدَّدة للاسم: غرب البلدة (فوق البحر) أو شرقها
-          else (cfg.places || []).forEach(function (o) {                // بلدة أخرى في جهة الكتابة وعلى السطر نفسه: يُقلب الاسم إلى الجهة الأخرى
+          else places.forEach(function (o) {                            // بلدة أخرى في جهة الكتابة وعلى السطر نفسه: يُقلب الاسم إلى الجهة الأخرى
             var dx = EN ? o[0] - pl[0] : pl[0] - o[0];
             if (o !== pl && dx > 0 && dx < cfg.w * 0.17 && Math.abs(o[1] - pl[1]) < cfg.h * 0.06) flip = true;
           });
-          el("circle", { class: "viz-map-town", cx: px, cy: py, r: 2 }, g);
-          var lt = el("text", { class: "viz-map-place", x: px + ((EN ? !flip : flip) ? 5 : -5), y: py - 4, "text-anchor": flip ? "end" : "start", direction: EN ? "ltr" : "rtl" }, g);
+          el("circle", { class: "viz-map-town", cx: px, cy: py, r: big ? 2.8 : 2 }, g);
+          var lt = el("text", { class: "viz-map-place", x: px + ((EN ? !flip : flip) ? 5 : -5) * (big ? 1.7 : 1), y: py - 4, "text-anchor": flip ? "end" : "start", direction: EN ? "ltr" : "rtl" }, g);
           lt.textContent = pl[2];
+          labs.push({ t: lt, px: px, py: py, flip: flip });
         });
+        if (boxed) {                                                   // إطار الأرقام في الزاوية الشمالية الغربية (فوق البحر)
+          var bg = el("g", null, svg), pad = 11, bx = ox + 10, by = oy + 10;
+          var hb = headBlock(bg, 0, by + pad - 2), bw = 0;
+          hb.texts.forEach(function (tx) {
+            var l = 0; try { l = tx.getComputedTextLength(); } catch (e) { l = 0; }
+            bw = Math.max(bw, l || tx.textContent.length * 6.6);
+          });
+          bw = Math.min(Math.ceil(bw) + pad * 2, pw * 0.52);
+          hb.texts.forEach(function (tx) { tx.setAttribute("x", EN ? bx + pad : bx + bw - pad); });
+          bg.insertBefore(el("rect", { class: "viz-map-box", x: bx, y: by, width: bw, height: hb.h + pad - 2, rx: 6 }), bg.firstChild);
+          labs.forEach(function (L) {                                  // اسم بلدة يقع تحت الإطار: يُنقل إلى الجهة الأخرى من نقطتها
+            var bb = null; try { bb = L.t.getBBox(); } catch (e) { bb = null; }
+            if (!bb || bb.x > bx + bw + 4 || bb.x + bb.width < bx - 4 || bb.y > by + hb.h + pad + 2 || bb.y + bb.height < by - 4) return;
+            var f = !L.flip;
+            L.t.setAttribute("x", L.px + ((EN ? !f : f) ? 5 : -5) * 1.7); L.t.setAttribute("text-anchor", f ? "end" : "start");
+          });
+        }
         el("rect", { class: "viz-map-frame", x: ox + 0.5, y: oy + 0.5, width: pw - 1, height: ph - 1, rx: 4 }, svg);
         if (cfg.km && (!G || pi === 0)) {                           // مع الشبكة: مقياس الرسم في اللوحة الأولى فقط
           var bar = cfg.km * (cfg.w / cfg.wkm) * k, sx = cfg.scaleAt === "br" ? ox + pw - 10 - bar : ox + 10, sy = oy + ph - 10;
@@ -1098,7 +1142,8 @@
     if (line) lines.push(line);
     return lines;
   }
-  function toCanvas(fig) {
+  function toCanvas(fig, opts) {
+    var bare = !!(opts && opts.bare);                        // الصورة بلا عنوان ولا شرح ولا مصدر: تُكتب نصاً في ملف Word
     var svg = fig.querySelector(".viz__plot svg");
     if (!svg) return Promise.reject(new Error("no chart"));
     fig.classList.add("viz--export");                        // ألوان الوضع الفاتح دائماً في الصورة
@@ -1121,9 +1166,9 @@
     });
     fig.classList.remove("viz--export");
     clone.setAttribute("xmlns", NS); clone.setAttribute("width", W); clone.setAttribute("height", H);
-    var title = (fig.querySelector(".viz__title") || {}).textContent || "";
-    var sub = (fig.querySelector(".viz__sub") || {}).textContent || "";
-    var note = (fig.querySelector(".viz__note") || {}).textContent || "";
+    var title = bare ? "" : (fig.querySelector(".viz__title") || {}).textContent || "";
+    var sub = bare ? "" : (fig.querySelector(".viz__sub") || {}).textContent || "";
+    var note = bare ? "" : (fig.querySelector(".viz__note") || {}).textContent || "";
     var scale = 2, pad = 18, font = getComputedStyle(document.body).fontFamily;
     var canvas = document.createElement("canvas"), ctx = canvas.getContext("2d");
     var CW = W + pad * 2;
@@ -1190,8 +1235,8 @@
     });
   }
   /* صورة PNG للرسم كما يظهر (بألوان الوضع الفاتح): رابط data: يصلح للإدراج في ملف Word أو صفحة */
-  function png(fig) {
-    return toCanvas(fig).then(function (canvas) { return canvas.toDataURL("image/png"); });
+  function png(fig, opts) {
+    return toCanvas(fig, opts).then(function (canvas) { return canvas.toDataURL("image/png"); });
   }
   function exportPng(fig) {
     toCanvas(fig).then(function (canvas) {

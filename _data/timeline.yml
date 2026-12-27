@@ -105,3 +105,11 @@
   status: upcoming
   type: deliverable
   final: true
+
+- date: 2026-12-27
+  title: "الإصدار 1.5 من الورقة: النص بعد تحرير المشرف"
+  title_en: "Version 1.5 of the brief: the text after the mentor's edit"
+  desc: اعتُمد النص كما حرّره المشرف في مستند Google. صارت الإحالات مرقّمة، وكل رقم في النص رابط إلى مرجعه في القائمة. كُبّرت الخرائط الست فصارت كل خريطة بعرض الصفحة، خريطة واحدة في كل صفحة، وأُضيفت خمسة رسوم تسند أرقام النص.
+  desc_en: The text as edited by the mentor in the Google document was adopted. Citations are now numbered, and each number in the text links to its entry in the reference list. The six maps were enlarged so that each takes the full page width, one map per page, and five charts were added in support of the figures in the text.
+  status: done
+  type: milestone
