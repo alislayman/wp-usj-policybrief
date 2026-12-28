@@ -1062,10 +1062,16 @@
       if (tx(inc, "what")) h("p", null, tx(inc, "what"), box2);
       h("p", null, EN ? "Within " + R + " km, from the day of the attack to two days after it: " + n0(inc.n || 0) + " thermal detections, " + n0(inc.bp || 0) + " burnt areas (" + n0(inc.ha || 0) + " hectares)."
         : "ضمن " + R + " كلم، من يوم الهجوم إلى يومين بعده: " + n0(inc.n || 0) + " نقطة حرارية، " + n0(inc.bp || 0) + " مساحة محترقة (" + n0(inc.ha || 0) + " هكتار).", box2);
-      var u = safeUrl(inc.url);
+      var u = safeUrl(inc.url), u2 = safeUrl(inc.url2);
       if (u || inc.refs > 0) {
         var p = h("p", null, null, box2);
-        if (u) { var a = h("a", null, EN ? "Open the source" : "فتح المصدر", p); a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer"; }
+        var link = function (label, href) { var a = h("a", null, label, p); a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; };
+        if (u && u2) {                                          // توثيق مشترك: يُذكر المصدران معاً برابطيهما
+          p.appendChild(document.createTextNode(EN ? "Sources: " : "المصدران: "));
+          link(EN ? "Green Southerners" : "«الجنوبيون الخضر»", u);
+          p.appendChild(document.createTextNode(EN ? " and " : " و "));
+          link("WhitePhosphorus.info", u2);
+        } else if (u) link(EN ? "Open the source" : "فتح المصدر", u);
         if (inc.refs > 0) p.appendChild(document.createTextNode((u ? " · " : "") + (EN ? "Supporting posts: " : "منشورات مؤيِّدة: ") + inc.refs));
       }
     }

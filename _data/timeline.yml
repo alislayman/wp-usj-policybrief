@@ -113,3 +113,11 @@
   desc_en: The text as edited by the mentor in the Google document was adopted. Citations are now numbered, and each number in the text links to its entry in the reference list. The six maps were enlarged so that each takes the full page width, one map per page, and five charts were added in support of the figures in the text.
   status: done
   type: milestone
+
+- date: 2026-12-28
+  title: "الإصدار 1.6 من الورقة: النص النهائي الجاهز للنشر"
+  title_en: "Version 1.6 of the brief: the final text, ready for publication"
+  desc: "اعتُمد النص النهائي كما حرّره المشرف في مستند Google. صار عنوان الورقة «الفوسفور الأبيض في جنوب لبنان: إبادة بيئية تستوجب التجريم والمساءلة»، وصارت التوصيات اثنتين: تجريم ذخائر الفوسفور الأبيض ببروتوكول جديد، ومساءلة إسرائيل عن الإبادة البيئية. وتُنسب أرقام الهجمات في النص والرسوم والخرائط إلى «الجنوبيون الخضر» و WhitePhosphorus.info معاً، مع رابطَي المصدرين."
+  desc_en: "The final text as edited by the mentor in the Google document was adopted. The brief is now titled “White phosphorus in south Lebanon: ecocide that demands criminalization and accountability”, and it has two recommendations: criminalizing white phosphorus munitions through a new protocol, and holding Israel accountable for ecocide. Attack figures in the text, charts and maps are credited to Green Southerners and WhitePhosphorus.info together, with links to both sources."
+  status: done
+  type: milestone
