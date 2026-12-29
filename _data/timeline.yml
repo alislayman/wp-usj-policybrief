@@ -123,9 +123,17 @@
   type: milestone
 
 - date: 2026-12-29
-  title: "الإصدار 1.7 من الورقة: تصحيحات المشرف الأخيرة"
-  title_en: "Version 1.7 of the brief: the mentor's last corrections"
+  title: "الإصدار 1.7 من الورقة: تصحيحات المشرف"
+  title_en: "Version 1.7 of the brief: the mentor's corrections"
   desc: "صُحّحت فقرة ترجيح المسار لتطابق التوصيتين: مساران متوازيان، تجريم ذخائر الفوسفور الأبيض ببروتوكول جديد ومساءلة إسرائيل. ووُضّح في الخيار الثاني أن المقصود الدول الكبرى المنتِجة لهذه الذخائر أو المستخدِمة لها، وصُحّحت كلمة «قضاة» في التوصية الثانية."
   desc_en: "The paragraph on the preferred path was corrected to match the two recommendations: two parallel tracks, criminalizing white phosphorus munitions through a new protocol and holding Israel accountable. The second option now names the major states that produce or use these munitions, and the word “judges” was corrected in the second recommendation."
+  status: done
+  type: milestone
+
+- date: 2026-12-29
+  title: "الإصدار 1.8 من الورقة: آخر تعديلات المشرف في مستند Google"
+  title_en: "Version 1.8 of the brief: the mentor's latest edits in the Google document"
+  desc: "أُضيفت إلى خطة التعافي فحوصات مخبرية للتربة والمياه الجوفية قبل استئناف الزراعة، ووُضّحت صياغة العناصر الثلاثة في التوصية الأولى، وصارت المقدمة تذكر توثيق «الجنوبيون الخضر» و WhitePhosphorus.info بين عامَي 2023 و2026."
+  desc_en: "Laboratory tests of soil and groundwater before farming resumes were added to the recovery plan, the wording of the three elements in the first recommendation was made clearer, and the introduction now refers to the Green Southerners and WhitePhosphorus.info documentation between 2023 and 2026."
   status: done
   type: milestone
